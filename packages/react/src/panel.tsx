@@ -51,9 +51,9 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel
 export type MgsTheme = 'mgs1' | 'mgs2' | 'mgs3'
 
 export const MGS_THEMES: ReadonlyArray<{ value: MgsTheme; label: string; year: number; description: string }> = [
-  { value: 'mgs1', label: 'Metal Gear Solid', year: 1998, description: 'PS1 · green phosphor codec, scanlines, pixel type' },
-  { value: 'mgs2', label: 'MGS2: Sons of Liberty', year: 2001, description: 'PS2 · cyan digital HUD, chamfered panels' },
-  { value: 'mgs3', label: 'MGS3: Snake Eater', year: 2004, description: 'PS2 · 1960s jungle, olive field gear, stencil type' },
+  { value: 'mgs1', label: 'Metal Gear Solid', year: 1998, description: 'PS1 · mint-on-black codec, wide square caps, 7-segment readouts' },
+  { value: 'mgs2', label: 'MGS2: Sons of Liberty', year: 2001, description: 'PS2 · steel-teal frames, translucent chamfered panels' },
+  { value: 'mgs3', label: 'MGS3: Snake Eater', year: 2004, description: 'PS2 · olive drab field viewer, cream selection bars' },
 ]
 
 export interface ThemeRootProps extends React.HTMLAttributes<HTMLDivElement> {

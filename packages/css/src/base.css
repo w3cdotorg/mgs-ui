@@ -47,6 +47,7 @@
 /* Typography helpers */
 .mgs-display {
   font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   text-shadow: var(--mgs-text-glow);
@@ -54,10 +55,12 @@
 .mgs-label {
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
 }
 .mgs-mono { font-family: var(--mgs-font-mono); }
+.mgs-digits { font-family: var(--mgs-font-digits); font-weight: 700; letter-spacing: 0.04em; }
 .mgs-muted { color: var(--mgs-ink-muted); }
 .mgs-dim { color: var(--mgs-ink-dim); }
 .mgs-sr-only {
@@ -150,6 +153,7 @@
   background: var(--mgs-accent-soft);
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-font-size-sm);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);

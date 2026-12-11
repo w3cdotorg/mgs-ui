@@ -2,20 +2,19 @@
  * Unofficial fan-made tactical-espionage UI kit. Not affiliated with Konami.
  *
  * Three era themes, switched with the data-mgs-theme attribute on any element:
- *   data-mgs-theme="mgs1"  1998 PS1: green phosphor codec, scanlines, pixel type (default)
- *   data-mgs-theme="mgs2"  2001 PS2: cool cyan/blue digital HUD, cut corners, crisp type
- *   data-mgs-theme="mgs3"  2004 PS2: 1960s jungle, olive & khaki field gear, stencil type
+ *   data-mgs-theme="mgs1"  1998 PS1: mint-on-black codec, wide square caps, 7-segment readouts (default)
+ *   data-mgs-theme="mgs2"  2001 PS2: desaturated steel-teal frames, translucent panels, chamfered corners
+ *   data-mgs-theme="mgs3"  2004 PS2: olive drab field viewer, cream selection bars, plain bold caps
+ *
+ * Palettes were tuned against reference captures of each game's codec, HUD and menus.
  */
 
-@font-face { font-family: "MGS Pixel"; src: url("../fonts/vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MGS Wide"; src: url("../fonts/michroma-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MGS Sans"; src: url("../fonts/arimo-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MGS Sans"; src: url("../fonts/arimo-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "MGS Mono"; src: url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "MGS Digital"; src: url("../fonts/rajdhani-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "MGS Digital"; src: url("../fonts/rajdhani-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "MGS Tech"; src: url("../fonts/chakra-petch-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "MGS Tech"; src: url("../fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "MGS Segment"; src: url("../fonts/dseg7-classic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "MGS Stencil"; src: url("../fonts/saira-stencil-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "MGS Field"; src: url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "MGS Field"; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 /* ---------- MGS1 (default) ---------- */
 :root,
@@ -23,68 +22,80 @@
   color-scheme: dark;
 
   /* Grounds & surfaces */
-  --mgs-bg: #020403;
-  --mgs-surface: rgba(6, 14, 10, 0.92);
-  --mgs-surface-2: rgba(16, 34, 24, 0.95);
-  --mgs-surface-hover: rgba(60, 220, 120, 0.12);
-  --mgs-overlay: rgba(0, 0, 0, 0.72);
+  --mgs-bg: #030807;
+  --mgs-surface: rgba(12, 33, 39, 0.9);          /* navy-teal info box */
+  --mgs-surface-2: rgba(22, 44, 50, 0.95);
+  --mgs-surface-hover: rgba(167, 229, 213, 0.12);
+  --mgs-overlay: rgba(0, 4, 4, 0.74);
 
   /* Lines */
-  --mgs-line: rgba(150, 255, 190, 0.38);
-  --mgs-line-strong: #b8f5c8;
+  --mgs-line: rgba(134, 189, 175, 0.5);
+  --mgs-line-strong: #a7e5d5;
   --mgs-line-width: 1px;
+  --mgs-frame: #86bdaf;                           /* outer screen / portrait frame */
 
   /* Ink */
-  --mgs-ink: #d8ffe2;
-  --mgs-ink-dim: #8fd4a2;
-  --mgs-ink-muted: #5f8c6d;
-  --mgs-label: #f2d14a;           /* yellow item labels */
+  --mgs-ink: #e9edee;
+  --mgs-ink-dim: #a9c4bd;
+  --mgs-ink-muted: #7d9e97;
+  --mgs-label: #b1ddd7;                           /* mint menu captions */
 
   /* Accent & states */
-  --mgs-accent: #3cf07a;
-  --mgs-accent-ink: #021a0a;
-  --mgs-accent-soft: rgba(60, 240, 122, 0.16);
-  --mgs-danger: #ff3b30;
-  --mgs-warning: #ffb020;
-  --mgs-success: #3cf07a;
-  --mgs-info: #6fd6ff;
-  --mgs-focus: #f2d14a;
+  --mgs-accent: #9fe3cf;
+  --mgs-accent-ink: #06201a;
+  --mgs-accent-soft: rgba(159, 227, 207, 0.16);
+  --mgs-select-bg: #c7ede6;                       /* selected menu row */
+  --mgs-select-ink: #0b2a24;
+  --mgs-danger: #ff5a6e;
+  --mgs-warning: #e2d04a;
+  --mgs-success: #5fe0a0;
+  --mgs-info: #7fd0e6;
+  --mgs-focus: #ffffff;
 
   /* Gauges */
-  --mgs-life-start: #1f9e4a;
-  --mgs-life-end: #8dffb0;
-  --mgs-life-low: #ff3b30;
-  --mgs-o2: #5cc8ff;
-  --mgs-stamina: #f2d14a;
-  --mgs-track: rgba(150, 255, 190, 0.12);
+  --mgs-life-start: #1c8f7d;
+  --mgs-life-end: #89e3c9;
+  --mgs-life-low: #ff5a6e;
+  --mgs-o2: #6fb7e8;
+  --mgs-stamina: #e2d04a;
+  --mgs-track: rgba(134, 189, 175, 0.14);
 
   /* Codec screen */
-  --mgs-codec-bg: #031208;
-  --mgs-codec-ink: #5dff8f;
-  --mgs-codec-glow: 0 0 6px rgba(93, 255, 143, 0.65);
+  --mgs-codec-bg: #000500;
+  --mgs-codec-ink: #a7e5d5;
+  --mgs-codec-glow: 0 0 8px rgba(134, 220, 190, 0.6);
+  --mgs-portrait-tint: #79c8a3;                   /* monochrome portrait phosphor */
+
+  /* Radar */
+  --mgs-radar-bg: rgba(6, 20, 22, 0.82);
+  --mgs-radar-line: #2ee06a;
+  --mgs-radar-cone: #e2d04a;
 
   /* Type */
-  --mgs-font: "MGS Pixel", "VT323", ui-monospace, monospace;
-  --mgs-font-display: "MGS Pixel", "VT323", ui-monospace, monospace;
+  --mgs-font: "MGS Sans", "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mgs-font-display: "MGS Wide", "Michroma", "Eurostile", "MGS Sans", sans-serif;
   --mgs-font-mono: "MGS Mono", "Share Tech Mono", ui-monospace, monospace;
-  --mgs-font-size: 22px;
-  --mgs-font-size-sm: 18px;
-  --mgs-font-size-lg: 28px;
-  --mgs-font-size-xl: 40px;
-  --mgs-line-height: 1.1;
-  --mgs-tracking: 0.04em;
-  --mgs-tracking-display: 0.12em;
+  --mgs-font-digits: "MGS Segment", "MGS Mono", ui-monospace, monospace;
+  --mgs-font-stencil: "MGS Stencil", "MGS Wide", sans-serif;
+  --mgs-font-weight-display: 400;
+  --mgs-font-size: 16px;
+  --mgs-font-size-sm: 13px;
+  --mgs-font-size-lg: 19px;
+  --mgs-font-size-xl: 28px;
+  --mgs-line-height: 1.35;
+  --mgs-tracking: 0.01em;
+  --mgs-tracking-display: 0.08em;
   --mgs-text-transform: uppercase;
-  --mgs-text-glow: 0 0 4px rgba(93, 255, 143, 0.45);
+  --mgs-text-glow: 0 0 6px rgba(134, 220, 190, 0.35);
 
   /* Shape & fx */
   --mgs-radius: 0px;
   --mgs-cut: 0px;                 /* corner chamfer size for panels */
   --mgs-bracket: 0px;             /* corner bracket length (0 = off) */
-  --mgs-shadow: 0 0 0 1px #000, 0 8px 24px rgba(0, 0, 0, 0.6);
-  --mgs-glow: 0 0 10px rgba(60, 240, 122, 0.35);
-  --mgs-scanlines: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.28) 2px 3px);
-  --mgs-scanline-opacity: 1;
+  --mgs-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.6);
+  --mgs-glow: 0 0 10px rgba(134, 220, 190, 0.45);
+  --mgs-scanlines: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.22) 2px 3px);
+  --mgs-scanline-opacity: 0.7;
   --mgs-texture: none;
   --mgs-space-1: 4px;
   --mgs-space-2: 8px;
@@ -97,126 +108,126 @@
 
 /* ---------- MGS2 ---------- */
 [data-mgs-theme="mgs2"] {
-  --mgs-bg: #03070d;
-  --mgs-surface: rgba(6, 16, 28, 0.9);
-  --mgs-surface-2: rgba(14, 34, 56, 0.94);
-  --mgs-surface-hover: rgba(80, 200, 255, 0.12);
-  --mgs-overlay: rgba(1, 6, 14, 0.74);
+  --mgs-bg: #060f0e;
+  --mgs-surface: rgba(13, 22, 19, 0.86);
+  --mgs-surface-2: rgba(22, 38, 42, 0.94);
+  --mgs-surface-hover: rgba(108, 192, 208, 0.12);
+  --mgs-overlay: rgba(2, 8, 8, 0.74);
 
-  --mgs-line: rgba(110, 200, 255, 0.42);
-  --mgs-line-strong: #8fe0ff;
+  --mgs-line: rgba(96, 132, 121, 0.7);
+  --mgs-line-strong: #8fb5aa;
   --mgs-line-width: 1px;
+  --mgs-frame: #2b5d78;                           /* blue screen-edge bars */
 
-  --mgs-ink: #e6f6ff;
-  --mgs-ink-dim: #93bdd6;
-  --mgs-ink-muted: #6483a0;
-  --mgs-label: #7ee8ff;
+  --mgs-ink: #e4ecea;
+  --mgs-ink-dim: #a3b8b2;
+  --mgs-ink-muted: #7f9a94;
+  --mgs-label: #8fc0b4;
 
-  --mgs-accent: #29c4ff;
-  --mgs-accent-ink: #001424;
-  --mgs-accent-soft: rgba(41, 196, 255, 0.16);
-  --mgs-danger: #ff4a5a;
-  --mgs-warning: #ffc23d;
-  --mgs-success: #4dffb8;
-  --mgs-info: #29c4ff;
+  --mgs-accent: #6cc0d0;
+  --mgs-accent-ink: #04181c;
+  --mgs-accent-soft: rgba(108, 192, 208, 0.16);
+  --mgs-select-bg: #6cc0d0;
+  --mgs-select-ink: #04181c;
+  --mgs-danger: #ff5a5a;
+  --mgs-warning: #e8c64a;
+  --mgs-success: #66d9a0;
+  --mgs-info: #6cc0d0;
   --mgs-focus: #ffffff;
 
-  --mgs-life-start: #138ad8;
-  --mgs-life-end: #9ef0ff;
-  --mgs-life-low: #ff4a5a;
-  --mgs-o2: #4dffb8;
-  --mgs-stamina: #ffc23d;
-  --mgs-track: rgba(110, 200, 255, 0.12);
+  --mgs-life-start: #2f8f88;
+  --mgs-life-end: #a9e6dc;
+  --mgs-life-low: #ff5a5a;
+  --mgs-o2: #6cc0d0;
+  --mgs-stamina: #e8c64a;
+  --mgs-track: rgba(96, 132, 121, 0.2);
 
-  --mgs-codec-bg: #021220;
-  --mgs-codec-ink: #63e6ff;
-  --mgs-codec-glow: 0 0 8px rgba(99, 230, 255, 0.6);
+  --mgs-codec-bg: #101b18;
+  --mgs-codec-ink: #cfe8e2;
+  --mgs-codec-glow: 0 0 6px rgba(160, 220, 205, 0.4);
+  --mgs-portrait-tint: #86b085;                   /* olive-green portraits */
 
-  --mgs-font: "MGS Digital", "Rajdhani", system-ui, sans-serif;
-  --mgs-font-display: "MGS Tech", "Chakra Petch", system-ui, sans-serif;
-  --mgs-font-mono: "MGS Mono", "Share Tech Mono", ui-monospace, monospace;
-  --mgs-font-size: 17px;
-  --mgs-font-size-sm: 14px;
-  --mgs-font-size-lg: 21px;
-  --mgs-font-size-xl: 32px;
-  --mgs-line-height: 1.25;
-  --mgs-tracking: 0.05em;
-  --mgs-tracking-display: 0.18em;
-  --mgs-text-transform: uppercase;
-  --mgs-text-glow: 0 0 6px rgba(41, 196, 255, 0.35);
+  --mgs-radar-bg: rgba(8, 26, 24, 0.7);
+  --mgs-radar-line: #3be07a;
+  --mgs-radar-cone: #6cc0d0;
+
+  --mgs-font-weight-display: 400;
+  --mgs-tracking-display: 0.1em;
+  --mgs-text-glow: none;
 
   --mgs-radius: 0px;
-  --mgs-cut: 10px;
+  --mgs-cut: 8px;
   --mgs-bracket: 0px;
-  --mgs-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 10, 30, 0.7);
-  --mgs-glow: 0 0 14px rgba(41, 196, 255, 0.35);
-  --mgs-scanlines: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 3px, rgba(0, 20, 40, 0.18) 3px 4px);
-  --mgs-scanline-opacity: 0.6;
-  --mgs-texture: linear-gradient(160deg, rgba(41, 196, 255, 0.07), transparent 45%);
+  --mgs-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 8, 10, 0.7);
+  --mgs-glow: 0 0 12px rgba(108, 192, 208, 0.35);
+  --mgs-scanlines: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 3px, rgba(0, 12, 12, 0.2) 3px 4px);
+  --mgs-scanline-opacity: 0.5;
+  --mgs-texture: linear-gradient(160deg, rgba(108, 192, 208, 0.06), transparent 45%);
   --mgs-duration: 160ms;
   --mgs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* ---------- MGS3 ---------- */
 [data-mgs-theme="mgs3"] {
-  --mgs-bg: #0c0d07;
-  --mgs-surface: rgba(30, 32, 20, 0.93);
-  --mgs-surface-2: rgba(48, 50, 32, 0.96);
-  --mgs-surface-hover: rgba(214, 196, 130, 0.12);
-  --mgs-overlay: rgba(8, 8, 4, 0.76);
+  --mgs-bg: #14150f;
+  --mgs-surface: rgba(25, 26, 16, 0.92);
+  --mgs-surface-2: rgba(39, 40, 29, 0.96);
+  --mgs-surface-hover: rgba(240, 242, 214, 0.1);
+  --mgs-overlay: rgba(8, 8, 4, 0.78);
 
-  --mgs-line: rgba(214, 196, 130, 0.4);
-  --mgs-line-strong: #d9c88f;
+  --mgs-line: rgba(103, 106, 88, 0.85);
+  --mgs-line-strong: #c0c2a8;
   --mgs-line-width: 1px;
+  --mgs-frame: #6f8f45;                           /* green screen border */
 
-  --mgs-ink: #efe6c6;
-  --mgs-ink-dim: #b9ad84;
-  --mgs-ink-muted: #908a60;
-  --mgs-label: #e8a33c;
+  --mgs-ink: #f2f2e6;
+  --mgs-ink-dim: #b9baa6;
+  --mgs-ink-muted: #9a9b86;
+  --mgs-label: #d9dbc0;
 
-  --mgs-accent: #c9b46a;
-  --mgs-accent-ink: #1a1708;
-  --mgs-accent-soft: rgba(201, 180, 106, 0.18);
-  --mgs-danger: #d9482b;
-  --mgs-warning: #e8a33c;
+  --mgs-accent: #d9dbc0;
+  --mgs-accent-ink: #23241a;
+  --mgs-accent-soft: rgba(240, 242, 214, 0.14);
+  --mgs-select-bg: #f0f2d6;                       /* cream selection bar */
+  --mgs-select-ink: #23241a;
+  --mgs-danger: #e0573d;
+  --mgs-warning: #d9a441;
   --mgs-success: #9cc25a;
-  --mgs-info: #8fb3a8;
-  --mgs-focus: #f3e2a0;
+  --mgs-info: #9db8b0;
+  --mgs-focus: #ffffff;
 
-  --mgs-life-start: #5d7a2a;
-  --mgs-life-end: #c4dd7a;
-  --mgs-life-low: #d9482b;
-  --mgs-o2: #8fb3a8;
-  --mgs-stamina: #e8c25a;
-  --mgs-track: rgba(214, 196, 130, 0.12);
+  --mgs-life-start: #b8b8a8;                      /* pale grey life bar */
+  --mgs-life-end: #f0f0e2;
+  --mgs-life-low: #e0573d;
+  --mgs-o2: #9db8b0;
+  --mgs-stamina: #c9cab4;
+  --mgs-track: rgba(103, 106, 88, 0.35);
 
-  --mgs-codec-bg: #0d1209;
-  --mgs-codec-ink: #b7dc7a;
-  --mgs-codec-glow: 0 0 6px rgba(183, 220, 122, 0.45);
+  --mgs-codec-bg: #1e1e16;
+  --mgs-codec-ink: #f2f2e6;
+  --mgs-codec-glow: none;
+  --mgs-portrait-tint: #c9cab4;                   /* near-greyscale photo */
 
-  --mgs-font: "MGS Field", "Barlow Condensed", system-ui, sans-serif;
-  --mgs-font-display: "MGS Stencil", "Saira Stencil One", "MGS Field", sans-serif;
-  --mgs-font-mono: "MGS Mono", "Share Tech Mono", ui-monospace, monospace;
-  --mgs-font-size: 18px;
-  --mgs-font-size-sm: 15px;
-  --mgs-font-size-lg: 22px;
-  --mgs-font-size-xl: 34px;
-  --mgs-line-height: 1.2;
-  --mgs-tracking: 0.03em;
-  --mgs-tracking-display: 0.08em;
-  --mgs-text-transform: uppercase;
+  --mgs-radar-bg: rgba(20, 22, 14, 0.8);
+  --mgs-radar-line: #9cc25a;
+  --mgs-radar-cone: #d9a441;
+
+  --mgs-font-display: "MGS Sans", "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mgs-font-digits: "MGS Sans", "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mgs-font-weight-display: 700;
+  --mgs-tracking-display: 0.03em;
   --mgs-text-glow: none;
 
-  --mgs-radius: 2px;
+  --mgs-radius: 0px;
   --mgs-cut: 0px;
-  --mgs-bracket: 10px;
+  --mgs-bracket: 0px;
   --mgs-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 10px 26px rgba(0, 0, 0, 0.65);
-  --mgs-glow: 0 0 0 1px rgba(201, 180, 106, 0.3);
+  --mgs-glow: 0 0 0 1px rgba(240, 242, 214, 0.35);
   --mgs-scanlines: none;
   --mgs-scanline-opacity: 0;
   --mgs-texture:
-    radial-gradient(120% 80% at 0% 0%, rgba(120, 130, 70, 0.18), transparent 60%),
-    radial-gradient(90% 70% at 100% 100%, rgba(70, 60, 30, 0.25), transparent 60%);
+    radial-gradient(120% 80% at 0% 0%, rgba(84, 107, 53, 0.16), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(70, 60, 30, 0.22), transparent 60%);
   --mgs-duration: 140ms;
   --mgs-ease: cubic-bezier(0.3, 0.7, 0.3, 1);
 }

@@ -3,18 +3,42 @@
   "version": "0.1.0",
   "description": "Unofficial fan-made React component library inspired by the tactical-espionage menus of the Metal Gear Solid series, with accessible keyboard behavior and synthesized SFX.",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/w3cdotorg/mgs-ui.git", "directory": "packages/react" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/w3cdotorg/mgs-ui.git",
+    "directory": "packages/react"
+  },
   "type": "module",
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./styles.css": "./dist/mgs.css",
     "./package.json": "./package.json"
   },
-  "sideEffects": ["*.css"],
-  "keywords": ["react", "ui", "retro", "game-ui", "psx", "ps2", "tactical", "codec", "hud", "components"],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "react",
+    "ui",
+    "retro",
+    "game-ui",
+    "psx",
+    "ps2",
+    "tactical",
+    "codec",
+    "hud",
+    "components"
+  ],
   "scripts": {
     "build": "tsup && node copy-css.mjs",
     "test": "vitest run",
@@ -33,6 +57,7 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.2.10",
     "@types/react-dom": "^19.2.0",
+    "@vitest/coverage-v8": "^3.2.7",
     "jsdom": "^26.1.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
