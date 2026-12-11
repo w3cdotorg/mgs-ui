@@ -1,0 +1,7 @@
+.mgs-panel.mgs-hover-card {
+  z-index: 1200;
+  width: 300px;
+  max-width: calc(100vw - 16px);
+  animation: mgs-pop-in var(--mgs-duration) var(--mgs-ease);
+}
+.mgs-hover-card__trigger { color: var(--mgs-accent); text-decoration: underline dotted; cursor: pointer; }

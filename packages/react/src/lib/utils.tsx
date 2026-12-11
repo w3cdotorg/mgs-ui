@@ -93,14 +93,17 @@ export function Portal({
   /** Element whose closest [data-mgs-theme] decides the theme of the portal. */
   anchor?: React.RefObject<HTMLElement | null>
 }) {
-  const [mounted, setMounted] = React.useState(false)
-  const [theme, setTheme] = React.useState<string | null>(null)
+  // Render synchronously on the client so floating layout and focus traps see the node
+  // in the same commit (no one-frame hidden flash).
+  const canUseDom = typeof document !== 'undefined'
+  const [theme, setTheme] = React.useState<string | null>(() =>
+    canUseDom ? document.documentElement.getAttribute('data-mgs-theme') : null,
+  )
   React.useLayoutEffect(() => {
-    setMounted(true)
     const host = anchor?.current?.closest('[data-mgs-theme]') ?? document.querySelector('[data-mgs-theme]')
     setTheme(host?.getAttribute('data-mgs-theme') ?? null)
   }, [anchor])
-  if (!mounted) return null
+  if (!canUseDom) return null
   return createPortal(
     <div className="mgs-portal" data-mgs-theme={theme ?? undefined}>
       {children}

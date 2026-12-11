@@ -1,0 +1,7 @@
+.mgs-panel.mgs-popover {
+  z-index: 1200;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  animation: mgs-pop-in var(--mgs-duration) var(--mgs-ease);
+}
+.mgs-popover:focus { outline: none; }

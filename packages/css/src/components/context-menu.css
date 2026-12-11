@@ -1,0 +1,15 @@
+.mgs-context-menu__trigger {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  padding: var(--mgs-space-4);
+  color: var(--mgs-ink-dim);
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-sm);
+  text-align: center;
+  border: var(--mgs-line-width) dashed var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  background: repeating-linear-gradient(45deg, transparent 0 10px, var(--mgs-track) 10px 11px);
+  user-select: none;
+}
+.mgs-context-menu__trigger:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }

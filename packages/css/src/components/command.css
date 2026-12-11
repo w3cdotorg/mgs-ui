@@ -1,0 +1,59 @@
+/* Inline command palette — terminal-like search over a list. */
+.mgs-command {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+  color: var(--mgs-ink);
+  background: var(--mgs-texture), var(--mgs-surface);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  box-shadow: var(--mgs-shadow);
+  overflow: hidden;
+}
+.mgs-command__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--mgs-space-2);
+  padding: var(--mgs-space-2) var(--mgs-space-3);
+  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
+  background: var(--mgs-accent-soft);
+}
+.mgs-command__prompt { color: var(--mgs-accent); font-family: var(--mgs-font-mono); text-shadow: var(--mgs-text-glow); }
+.mgs-command__input {
+  flex: 1;
+  min-width: 0;
+  color: var(--mgs-ink);
+  font: inherit;
+  letter-spacing: var(--mgs-tracking);
+  text-transform: var(--mgs-text-transform);
+  background: transparent;
+  border: 0;
+  outline: none;
+  caret-color: transparent;
+}
+.mgs-command__input::placeholder { color: var(--mgs-ink-muted); }
+/* Block caret that blinks while focused */
+.mgs-command__caret {
+  width: 0.55em;
+  height: 1em;
+  background: var(--mgs-accent);
+  opacity: 0;
+}
+.mgs-command__input-wrap:focus-within .mgs-command__caret { opacity: 1; animation: mgs-blink 1s steps(1, end) infinite; }
+.mgs-command__list {
+  max-height: 300px;
+  overflow: auto;
+  padding: var(--mgs-space-1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--mgs-line) transparent;
+}
+.mgs-command__group[hidden] { display: none; }
+.mgs-command__empty {
+  padding: var(--mgs-space-4);
+  color: var(--mgs-ink-muted);
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-sm);
+  text-align: center;
+}

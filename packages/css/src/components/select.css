@@ -1,0 +1,62 @@
+/* Select trigger (listbox reuses .mgs-menu). */
+.mgs-select__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mgs-space-3);
+  min-width: 200px;
+  min-height: 34px;
+  padding: var(--mgs-space-1) var(--mgs-space-3);
+  color: var(--mgs-ink);
+  font: inherit;
+  letter-spacing: var(--mgs-tracking);
+  text-align: left;
+  text-transform: var(--mgs-text-transform);
+  background: var(--mgs-surface);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  cursor: pointer;
+  transition: border-color var(--mgs-duration) var(--mgs-ease), box-shadow var(--mgs-duration) var(--mgs-ease);
+}
+.mgs-select__trigger:hover { border-color: var(--mgs-line-strong); }
+.mgs-select__trigger:focus-visible,
+.mgs-select__trigger[data-state="open"] {
+  outline: none;
+  border-color: var(--mgs-accent);
+  box-shadow: var(--mgs-glow);
+}
+.mgs-select__trigger:disabled { color: var(--mgs-ink-muted); cursor: not-allowed; opacity: 0.6; }
+.mgs-select__trigger-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mgs-select__value--placeholder { color: var(--mgs-ink-muted); }
+
+/* Chevron: small solid triangle (also used by Combobox) */
+.mgs-select__chevron {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-top: 6px solid var(--mgs-accent);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  transition: transform var(--mgs-duration) var(--mgs-ease);
+}
+.mgs-select__trigger[data-state="open"] .mgs-select__chevron { transform: rotate(180deg); }
+
+.mgs-select__content { padding: var(--mgs-space-1); }
+.mgs-select__item { padding-right: calc(var(--mgs-space-3) + 16px); }
+.mgs-select__item-text { flex: 1; min-width: 0; }
+.mgs-select__indicator {
+  position: absolute;
+  right: var(--mgs-space-3);
+  width: 8px;
+  height: 8px;
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  transform: rotate(45deg);
+}
+.mgs-select__item[aria-selected="true"] { color: var(--mgs-label); }
+.mgs-select__item[aria-selected="true"] .mgs-select__indicator {
+  background: var(--mgs-accent);
+  border-color: var(--mgs-accent);
+  box-shadow: var(--mgs-glow);
+}
+.mgs-select__group + .mgs-select__group { border-top: var(--mgs-line-width) dashed var(--mgs-line); margin-top: var(--mgs-space-1); }

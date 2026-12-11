@@ -1,0 +1,32 @@
+.mgs-menubar {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 2px;
+  background: var(--mgs-surface);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+}
+.mgs-menubar__trigger {
+  padding: var(--mgs-space-1) var(--mgs-space-3);
+  color: var(--mgs-ink-dim);
+  font-family: var(--mgs-font-display);
+  font-size: var(--mgs-font-size-sm);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+  background: transparent;
+  border: 0;
+  border-radius: var(--mgs-radius);
+  cursor: pointer;
+}
+.mgs-menubar__trigger:hover,
+.mgs-menubar__trigger:focus-visible {
+  color: var(--mgs-ink);
+  background: var(--mgs-surface-hover);
+  outline: none;
+}
+.mgs-menubar__trigger[data-state="open"] {
+  color: var(--mgs-accent-ink);
+  background: var(--mgs-accent);
+  text-shadow: none;
+}
