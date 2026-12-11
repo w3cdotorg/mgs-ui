@@ -1,0 +1,39 @@
+/* Input / Textarea / InputGroup */
+.mgs-input {
+  width: 100%;
+  min-height: 2.1em;
+  padding: var(--mgs-space-1) var(--mgs-space-3);
+  font-family: var(--mgs-font-mono);
+  font-size: calc(var(--mgs-font-size-sm) * 0.95);
+  letter-spacing: 0.04em;
+  color: var(--mgs-ink);
+  caret-color: var(--mgs-accent);
+  background: rgba(0, 0, 0, 0.45);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  transition: border-color var(--mgs-duration) var(--mgs-ease), box-shadow var(--mgs-duration) var(--mgs-ease);
+}
+.mgs-input::placeholder { color: var(--mgs-ink-muted); text-transform: uppercase; }
+.mgs-input:hover:not(:disabled) { border-color: var(--mgs-line-strong); }
+.mgs-input:focus { outline: none; border-color: var(--mgs-accent); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), var(--mgs-glow); }
+.mgs-input:disabled { opacity: 0.45; cursor: not-allowed; }
+.mgs-input--invalid, .mgs-input[aria-invalid="true"] { border-color: var(--mgs-danger); }
+.mgs-input--invalid:focus, .mgs-input[aria-invalid="true"]:focus { box-shadow: 0 0 0 1px var(--mgs-danger); }
+.mgs-input::selection { background: var(--mgs-accent); color: var(--mgs-accent-ink); }
+.mgs-textarea { min-height: 5em; resize: vertical; line-height: 1.45; padding-block: var(--mgs-space-2); }
+
+.mgs-input-group { display: flex; align-items: stretch; width: 100%; }
+.mgs-input-group > .mgs-input { flex: 1; min-width: 0; }
+.mgs-input-group > * + * { margin-left: calc(var(--mgs-line-width) * -1); }
+.mgs-input-group__addon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--mgs-space-3);
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-sm);
+  color: var(--mgs-label);
+  background: var(--mgs-accent-soft);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  white-space: nowrap;
+}

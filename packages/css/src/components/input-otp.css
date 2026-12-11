@@ -1,0 +1,53 @@
+/* InputOTP / FrequencyInput */
+.mgs-otp { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: text; }
+.mgs-otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  font-size: 16px;
+  caret-color: transparent;
+  cursor: text;
+}
+.mgs-otp--disabled { opacity: 0.45; cursor: not-allowed; }
+.mgs-otp__slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 2em;
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-lg);
+  color: var(--mgs-ink);
+  background: rgba(0, 0, 0, 0.5);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+}
+.mgs-otp__slot--filled { color: var(--mgs-codec-ink); text-shadow: var(--mgs-codec-glow); }
+.mgs-otp__slot--active { border-color: var(--mgs-accent); box-shadow: var(--mgs-glow); }
+.mgs-otp__caret { width: 2px; height: 1em; background: var(--mgs-accent); animation: mgs-blink 1s steps(1) infinite; }
+.mgs-otp__separator { color: var(--mgs-ink-muted); font-family: var(--mgs-font-mono); font-size: var(--mgs-font-size-lg); }
+
+.mgs-frequency {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--mgs-space-2);
+  padding: var(--mgs-space-2) var(--mgs-space-3);
+  background: var(--mgs-codec-bg);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+}
+.mgs-otp--frequency { gap: 2px; }
+.mgs-otp--frequency .mgs-otp__slot {
+  width: 1.05em;
+  height: 1.5em;
+  font-size: calc(var(--mgs-font-size-xl) * 0.95);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--mgs-line);
+  color: var(--mgs-codec-ink);
+  text-shadow: var(--mgs-codec-glow);
+}
+.mgs-otp--frequency .mgs-otp__slot--active { border-bottom-color: var(--mgs-codec-ink); box-shadow: none; }
+.mgs-otp--frequency .mgs-otp__separator { color: var(--mgs-codec-ink); font-size: calc(var(--mgs-font-size-xl) * 0.95); text-shadow: var(--mgs-codec-glow); }
+.mgs-frequency__unit { margin-bottom: 0.3em; font-family: var(--mgs-font-mono); font-size: var(--mgs-font-size-sm); color: var(--mgs-ink-dim); }

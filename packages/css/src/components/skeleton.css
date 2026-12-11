@@ -1,0 +1,12 @@
+/* Skeleton */
+@keyframes mgs-skeleton-scan { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.mgs-skeleton {
+  display: block;
+  min-height: 1em;
+  background:
+    linear-gradient(90deg, transparent 0%, var(--mgs-accent-soft) 45%, var(--mgs-accent-soft) 55%, transparent 100%) 0 0 / 200% 100%,
+    var(--mgs-track);
+  border: 1px solid var(--mgs-track);
+  animation: mgs-skeleton-scan 1.6s linear infinite;
+}
+.mgs-skeleton--text { height: 0.8em; min-height: 0; margin: 0.25em 0; }

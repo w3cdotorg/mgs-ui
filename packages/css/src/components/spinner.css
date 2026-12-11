@@ -1,0 +1,44 @@
+/* Spinner */
+.mgs-spinner { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; --_s: 24px; }
+.mgs-spinner--sm { --_s: 16px; }
+.mgs-spinner--lg { --_s: 40px; }
+
+@keyframes mgs-spinner-bar { 0%, 100% { transform: scaleY(0.25); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
+.mgs-spinner__bars { display: inline-flex; align-items: center; gap: calc(var(--_s) / 12); height: var(--_s); }
+.mgs-spinner__bars > span {
+  width: calc(var(--_s) / 7);
+  height: 100%;
+  background: var(--mgs-accent);
+  box-shadow: 0 0 4px var(--mgs-accent);
+  animation: mgs-spinner-bar 0.9s steps(6) infinite;
+}
+
+.mgs-spinner__radar {
+  position: relative;
+  width: var(--_s);
+  height: var(--_s);
+  border-radius: 50%;
+  border: 1px solid var(--mgs-line-strong);
+  background:
+    radial-gradient(circle, transparent 0 32%, var(--mgs-line) 33% 34%, transparent 35% 65%, var(--mgs-line) 66% 67%, transparent 68%),
+    var(--mgs-codec-bg);
+  overflow: hidden;
+}
+.mgs-spinner__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 75%, color-mix(in srgb, var(--mgs-accent) 70%, transparent) 100%);
+  animation: mgs-sweep 1.2s linear infinite;
+}
+.mgs-spinner__blip {
+  position: absolute;
+  top: 28%;
+  left: 62%;
+  width: calc(var(--_s) / 9);
+  height: calc(var(--_s) / 9);
+  border-radius: 50%;
+  background: var(--mgs-danger);
+  box-shadow: 0 0 4px var(--mgs-danger);
+  animation: mgs-pulse 1.2s steps(3) infinite;
+}

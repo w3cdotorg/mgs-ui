@@ -1,0 +1,18 @@
+/* Kbd */
+.mgs-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding: 0 0.4em;
+  font-family: var(--mgs-font-mono);
+  font-size: 0.75em;
+  line-height: 1;
+  color: var(--mgs-ink);
+  background: var(--mgs-surface-2);
+  border: 1px solid var(--mgs-line-strong);
+  border-bottom-width: 2px;
+  border-radius: max(var(--mgs-radius), 2px);
+  vertical-align: middle;
+}
