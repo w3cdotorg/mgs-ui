@@ -35,7 +35,7 @@ function format(s: number) {
   return `${String(whole).padStart(2, '0')}.${String(cs).padStart(2, '0')}`
 }
 
-/** HUD status banner with countdown: ALERT / EVASION / CAUTION / CLEAR. */
+/** HUD status panel with a 7-segment countdown: ALERT / EVASION / CAUTION / CLEAR. */
 export function AlertStatus({
   mode,
   seconds = 99.99,
@@ -77,15 +77,45 @@ export function AlertStatus({
   const remaining = remainingProp ?? inner
   const text = label ?? mode
 
+  const shown = format(remaining)
+
   return (
     <div className={cn('mgs-alert-status', `mgs-alert-status--${mode}`, className)} role="status" {...rest}>
-      {mode === 'alert' && <AlertMark />}
-      <span className="mgs-alert-status__label">{text}</span>
+      <div className="mgs-alert-status__header">
+        <span className="mgs-alert-status__label">{text}</span>
+      </div>
       {mode !== 'clear' && (
-        <span className="mgs-alert-status__timer" aria-label={`${Math.ceil(remaining)} seconds`}>
-          {format(remaining)}
-        </span>
+        <>
+          <div className="mgs-alert-status__data" aria-hidden="true">
+            {mode === 'alert' ? <AlertMark /> : <ModeGlyph mode={mode} />}
+            <span className="mgs-alert-status__lines">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div className="mgs-alert-status__timer" role="timer" aria-label={`${Math.ceil(remaining)} seconds`}>
+            <span className="mgs-alert-status__ghost" aria-hidden="true">
+              88.88
+            </span>
+            <span className="mgs-alert-status__value">{shown}</span>
+          </div>
+        </>
       )}
     </div>
+  )
+}
+
+/** Original mode pictograms: chevrons (evasion) and a hollow diamond (caution). */
+function ModeGlyph({ mode }: { mode: AlertMode }) {
+  return (
+    <svg viewBox="0 0 40 32" className="mgs-alert-status__glyph" aria-hidden="true" focusable="false">
+      {mode === 'evasion' ? (
+        <path d="M4 6l10 10L4 26h7l10-10L11 6zM19 6l10 10-10 10h7l10-10L26 6z" />
+      ) : (
+        <path d="M20 2l14 14-14 14L6 16zM20 9l-7 7 7 7 7-7z" fillRule="evenodd" />
+      )}
+    </svg>
   )
 }

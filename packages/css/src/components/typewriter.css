@@ -22,9 +22,14 @@
 .mgs-subtitle__speaker {
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
-  letter-spacing: var(--mgs-tracking-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
   text-transform: var(--mgs-text-transform);
   white-space: nowrap;
 }
 .mgs-subtitle__speaker::after { content: ":"; }
 .mgs-subtitle__text { flex: 1; min-width: 12ch; }
+@media (prefers-reduced-motion: reduce) {
+  .mgs-typewriter__caret { animation: none; }
+}

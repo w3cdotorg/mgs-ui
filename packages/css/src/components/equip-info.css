@@ -1,0 +1,24 @@
+/* EquipInfo — item / weapon description box with a caption tab */
+.mgs-equip-info { display: inline-block; width: 100%; max-width: 420px; color: var(--mgs-ink); }
+.mgs-equip-info__caption {
+  position: relative;
+  display: inline-block;
+  padding: 2px 14px 1px 6px;
+  background: var(--mgs-surface);
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 100%, 0 100%);
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+.mgs-equip-info__box { padding: var(--mgs-space-3) var(--mgs-space-4) var(--mgs-space-4); background: var(--mgs-surface); }
+.mgs-equip-info__title { margin: 0 0 var(--mgs-space-1); font: inherit; font-size: var(--mgs-font-size-lg); font-weight: 400; color: var(--mgs-ink); }
+.mgs-equip-info__body { font-size: var(--mgs-font-size-lg); line-height: 1.45; color: var(--mgs-ink); }
+.mgs-equip-info__body > p { margin: 0; }
+[data-mgs-theme="mgs2"] .mgs-equip-info__box { border: 1px solid var(--mgs-line); }
+[data-mgs-theme="mgs3"] .mgs-equip-info__caption { clip-path: none; padding: 2px 8px; background: var(--mgs-select-bg); color: var(--mgs-select-ink); font-size: 11px; }
+[data-mgs-theme="mgs3"] .mgs-equip-info__title { font-weight: 700; text-transform: uppercase; }
+[data-mgs-theme="mgs3"] .mgs-equip-info__body { font-size: var(--mgs-font-size); color: var(--mgs-ink-dim); }

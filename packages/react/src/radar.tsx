@@ -25,8 +25,16 @@ export interface RadarProps extends Omit<React.SVGProps<SVGSVGElement>, 'ref'> {
   facing?: number
   /** Radar disabled: shows static and a JAMMING label. */
   jammed?: boolean
-  /** Show the rotating sweep line (default true). */
+  /** Show a rotating sweep line (default false). */
   sweep?: boolean
+  /**
+   * Room outline drawn as a wireframe: a list of polylines, each a list of [x, y]
+   * points in world units relative to the player. Defaults to a sample floor plan;
+   * pass [] for an empty radar.
+   */
+  walls?: ReadonlyArray<ReadonlyArray<readonly [number, number]>>
+  /** Draw the faint background grid (default true). */
+  grid?: boolean
   /** Accessible label. */
   label?: string
 }
@@ -41,14 +49,26 @@ function conePath(cx: number, cy: number, angle: number, length: number, spread:
   return `M${cx} ${cy}L${x1.toFixed(2)} ${y1.toFixed(2)}A${length} ${length} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z`
 }
 
-/** Top-down minimap with enemy markers and vision cones. */
+/** Sample floor plan: a room, a corridor going east and a side passage. */
+export const RADAR_SAMPLE_WALLS: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
+  [[-70, -55], [20, -55], [20, -20], [95, -20]],
+  [[95, 15], [20, 15], [20, 60], [-25, 60], [-25, 95]],
+  [[-60, 95], [-60, 60], [-70, 60], [-70, -55]],
+  [[45, -95], [45, -55]],
+  [[70, -95], [70, -20]],
+  [[-40, -25], [-10, -25], [-10, 5], [-40, 5], [-40, -25]],
+]
+
+/** Top-down soliton-style minimap: wireframe walls, enemy markers and vision cones. */
 export function Radar({
   enemies = [],
   range = 100,
   size = 220,
   facing = 0,
   jammed = false,
-  sweep = true,
+  sweep = false,
+  walls = RADAR_SAMPLE_WALLS,
+  grid = true,
   label = 'Radar',
   className,
   ...rest
@@ -70,16 +90,16 @@ export function Radar({
       {...rest}
     >
       <rect className="mgs-radar__bg" x="0" y="0" width="100" height="100" />
-      <g className="mgs-radar__grid">
-        {[12.5, 25, 37.5, 62.5, 75, 87.5].map((p) => (
-          <React.Fragment key={p}>
-            <line x1={p} y1="0" x2={p} y2="100" />
-            <line x1="0" y1={p} x2="100" y2={p} />
-          </React.Fragment>
-        ))}
-        <line className="mgs-radar__axis" x1="50" y1="0" x2="50" y2="100" />
-        <line className="mgs-radar__axis" x1="0" y1="50" x2="100" y2="50" />
-      </g>
+      {grid && (
+        <g className="mgs-radar__grid">
+          {[25, 50, 75].map((p) => (
+            <React.Fragment key={p}>
+              <line x1={p} y1="0" x2={p} y2="100" />
+              <line x1="0" y1={p} x2="100" y2={p} />
+            </React.Fragment>
+          ))}
+        </g>
+      )}
       {jammed ? (
         <g className="mgs-radar__jam">
           <rect className="mgs-radar__noise" x="0" y="0" width="100" height="100" />
@@ -89,6 +109,11 @@ export function Radar({
         </g>
       ) : (
         <>
+          <g className="mgs-radar__walls">
+            {walls.map((line, i) => (
+              <polyline key={i} points={line.map(([x, y]) => `${half + x * scale},${half + y * scale}`).join(' ')} />
+            ))}
+          </g>
           {sweep && (
             <g className="mgs-radar__sweep">
               <path d="M50 50L50 0A50 50 0 0 1 85.36 14.64Z" />
@@ -103,12 +128,13 @@ export function Radar({
                 {e.cone !== false && (
                   <path className="mgs-radar__cone" d={conePath(cx, cy, e.angle ?? 0, state === 'alert' ? 22 : 16, 28)} />
                 )}
-                <rect x={cx - 2} y={cy - 2} width="4" height="4" className="mgs-radar__dot" />
+                <circle cx={cx} cy={cy} r="2.2" className="mgs-radar__dot" />
               </g>
             )
           })}
           <g className="mgs-radar__player" transform={`rotate(${facing} 50 50)`}>
-            <path d="M50 45L54 54L50 52L46 54Z" />
+            <path className="mgs-radar__player-cone" d="M50 50L44 36A16 16 0 0 1 56 36Z" />
+            <circle cx="50" cy="50" r="2.4" />
           </g>
         </>
       )}

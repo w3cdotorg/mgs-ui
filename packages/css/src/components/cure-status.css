@@ -1,0 +1,54 @@
+/* CureStatus — injury report: header bar, conditions, treatment percentage */
+.mgs-cure {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 330px;
+  min-height: 240px;
+  color: var(--mgs-ink);
+  background: color-mix(in srgb, var(--mgs-bg) 45%, #000);
+}
+.mgs-cure__header {
+  margin: 0;
+  padding: 2px var(--mgs-space-4);
+  background: color-mix(in srgb, var(--mgs-select-bg) 62%, var(--mgs-bg));
+  color: var(--mgs-select-ink);
+  font-family: var(--mgs-font-display);
+  font-weight: 700;
+  font-size: var(--mgs-font-size-lg);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+}
+.mgs-cure__body { flex: 1; padding: var(--mgs-space-1) var(--mgs-space-4) var(--mgs-space-3); }
+.mgs-cure__label {
+  margin: 0 calc(var(--mgs-space-4) * -1) var(--mgs-space-2);
+  padding: 2px var(--mgs-space-4);
+  background: #000;
+  font-family: var(--mgs-font-display);
+  font-weight: 700;
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+}
+.mgs-cure__conditions { list-style: none; margin: 0; padding: 0; font-size: var(--mgs-font-size-lg); line-height: 1.25; color: var(--mgs-ink-dim); }
+.mgs-cure__footer {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding: 2px var(--mgs-space-4);
+  background: #000;
+  font-family: var(--mgs-font-display);
+  font-weight: 700;
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+  overflow: hidden;
+}
+.mgs-cure__fill { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--mgs-success) 40%, transparent); transition: width 0.3s var(--mgs-ease); }
+.mgs-cure__footer-label, .mgs-cure__footer-value { position: relative; }
+.mgs-cure.is-cured .mgs-cure__footer-value { color: var(--mgs-success); }
+[data-mgs-theme="mgs1"] .mgs-cure__header,
+[data-mgs-theme="mgs2"] .mgs-cure__header,
+[data-mgs-theme="mgs1"] .mgs-cure__label,
+[data-mgs-theme="mgs2"] .mgs-cure__label,
+[data-mgs-theme="mgs1"] .mgs-cure__footer,
+[data-mgs-theme="mgs2"] .mgs-cure__footer { font-weight: var(--mgs-font-weight-display); font-size: var(--mgs-font-size-sm); }
+@media (prefers-reduced-motion: reduce) { .mgs-cure__fill { transition: none; } }

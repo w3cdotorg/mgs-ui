@@ -3,18 +3,31 @@ import {
   AlertStatus,
   type AlertMode,
   Banner,
+  Button,
+  CAMO_PATTERNS,
+  CamoIndex,
+  CamoList,
+  type CamoEntry,
   Codec,
   CodecPortrait,
   type CodecStatus,
+  CureStatus,
+  EquipInfo,
   type InventoryItem,
   ItemSelector,
+  ItemSlot,
   MgsIcons,
   MissionBriefing,
+  OptionAction,
+  OptionMenu,
+  OptionRow,
+  PauseOverlay,
   Radar,
   type RadarEnemy,
   SaveList,
   StatusHUD,
   Subtitle,
+  SurvivalMenu,
   Typewriter,
 } from '@w3cdotorg/mgs-ui'
 import type { Demo } from '../registry'
@@ -31,6 +44,7 @@ function CodecDemo() {
   const [status, setStatus] = React.useState<CodecStatus>('ringing')
   const [line, setLine] = React.useState(0)
   const [typed, setTyped] = React.useState(false)
+  const [single, setSingle] = React.useState(false)
   const current = CALL[line]
 
   const next = () => {
@@ -53,14 +67,15 @@ function CodecDemo() {
       <Codec
         frequency={141.12}
         status={status}
-        speaker={status === 'connected' ? current.speaker : null}
-        left={{ name: 'Kestrel' }}
-        right={{ name: 'Overwatch' }}
+        speaker={status === 'connected' ? (single ? 'left' : current.speaker) : null}
+        left={single ? { name: 'Overwatch' } : { name: 'Kestrel' }}
+        right={single ? undefined : { name: 'Overwatch' }}
+        pager={single ? '02/04' : undefined}
       >
         {status === 'connected' ? (
           <Subtitle
             key={line}
-            speaker={current.speaker === 'left' ? 'Kestrel' : 'Overwatch'}
+            speaker={single ? undefined : current.speaker === 'left' ? 'Kestrel' : 'Overwatch'}
             text={current.text}
             onDone={() => setTyped(true)}
           />
@@ -71,14 +86,17 @@ function CodecDemo() {
         )}
       </Codec>
       <div className="demo-row">
-        <button type="button" className="demo-btn" onClick={next}>
+        <Button size="sm" onClick={next}>
           {status === 'ringing' ? 'Answer' : status === 'idle' ? 'Call again' : typed ? (line < CALL.length - 1 ? 'Next line' : 'Hang up') : 'Skip'}
-        </button>
+        </Button>
         {status === 'idle' && (
-          <button type="button" className="demo-btn" onClick={() => setStatus('ringing')}>
+          <Button size="sm" variant="outline" onClick={() => setStatus('ringing')}>
             Ring
-          </button>
+          </Button>
         )}
+        <Button size="sm" variant="ghost" aria-pressed={single} onClick={() => setSingle((s) => !s)}>
+          {single ? 'Two portraits' : 'Single portrait'}
+        </Button>
       </div>
     </div>
   )
@@ -91,22 +109,21 @@ function RadarDemo() {
     const id = setInterval(() => setT((v) => v + 1), 120)
     return () => clearInterval(id)
   }, [])
-  const a = (t * 4) % 360
   const enemies: RadarEnemy[] = [
-    { id: 1, x: Math.sin(t / 15) * 50, y: -40, angle: Math.cos(t / 15) > 0 ? 90 : 270, state: 'patrol' },
-    { id: 2, x: 45, y: 30, angle: a, state: 'caution' },
-    { id: 3, x: -55, y: 50, angle: 45, state: 'alert' },
+    { id: 1, x: -25 + Math.sin(t / 15) * 35, y: -40, angle: Math.cos(t / 15) > 0 ? 90 : 270, state: 'patrol' },
+    { id: 2, x: 60, y: -2, angle: 270 + Math.sin(t / 9) * 25, state: 'caution' },
+    { id: 3, x: -42, y: 78, angle: 20, state: 'alert' },
   ]
   return (
     <div className="demo-row" style={{ alignItems: 'center' }}>
-      <Radar enemies={enemies} jammed={jammed} facing={0} />
-      <Radar enemies={enemies.slice(0, 1)} size={140} range={140} sweep={false} />
-      <label className="demo-col">
+      <Radar enemies={enemies} jammed={jammed} />
+      <Radar enemies={enemies.slice(0, 1)} size={130} range={140} walls={[]} sweep />
+      <div className="demo-col">
         <span className="mgs-label">Jammer</span>
-        <button type="button" className="demo-btn" onClick={() => setJammed((j) => !j)} aria-pressed={jammed}>
+        <Button size="sm" onClick={() => setJammed((j) => !j)} aria-pressed={jammed}>
           {jammed ? 'Disable chaff' : 'Deploy chaff'}
-        </button>
-      </label>
+        </Button>
+      </div>
     </div>
   )
 }
@@ -116,16 +133,20 @@ function AlertDemo() {
   const nextMode: Record<AlertMode, AlertMode> = { alert: 'evasion', evasion: 'caution', caution: 'clear', clear: 'clear' }
   return (
     <div className="demo-col">
-      <AlertStatus
-        mode={mode}
-        seconds={mode === 'alert' ? 9.99 : mode === 'evasion' ? 14.99 : 19.99}
-        onExpire={() => setMode((m) => nextMode[m])}
-      />
+      <div className="demo-row" style={{ alignItems: 'flex-start' }}>
+        <AlertStatus
+          mode={mode}
+          seconds={mode === 'alert' ? 12 : mode === 'evasion' ? 20 : 30}
+          onExpire={() => setMode((m) => nextMode[m])}
+        />
+        <AlertStatus mode="evasion" remaining={43.35} sound={false} />
+        <AlertStatus mode="caution" remaining={99.99} sound={false} />
+      </div>
       <div className="demo-row">
         {(['alert', 'evasion', 'caution', 'clear'] as AlertMode[]).map((m) => (
-          <button key={m} type="button" className="demo-btn" aria-pressed={mode === m} onClick={() => setMode(m)}>
+          <Button key={m} size="sm" variant={m === mode ? 'primary' : 'default'} aria-pressed={m === mode} onClick={() => setMode(m)}>
             {m}
-          </button>
+          </Button>
         ))}
       </div>
     </div>
@@ -133,68 +154,211 @@ function AlertDemo() {
 }
 
 const ITEMS: InventoryItem[] = [
+  { id: 'card', name: 'Card', icon: <MgsIcons.Keycard />, countLabel: 'LV.4' },
   { id: 'ration', name: 'Ration', icon: <MgsIcons.Ration />, count: 3, max: 5 },
-  { id: 'box', name: 'Cardboard box', icon: <MgsIcons.Box /> },
-  { id: 'card', name: 'Keycard L4', icon: <MgsIcons.Keycard /> },
-  { id: 'scope', name: 'Binoculars', icon: <MgsIcons.Binoculars /> },
-  { id: 'goggles', name: 'Thermal goggles', icon: <MgsIcons.Goggles />, equipped: true },
   { id: 'pack', name: 'Smokes', icon: <MgsIcons.Pack />, count: 12 },
+  { id: 'goggles', name: 'Thermal.G', icon: <MgsIcons.Goggles />, equipped: true },
+  { id: 'box', name: 'C.Box', icon: <MgsIcons.Box /> },
+  { id: 'scope', name: 'Scope', icon: <MgsIcons.Binoculars /> },
 ]
+
+const ITEM_NOTES: Record<string, { title: string; lines: string[] }> = {
+  card: { title: 'Security card', lines: ['Opens level 4 doors.', 'Works while equipped.'] },
+  ration: { title: 'Ration', lines: ['Field meal.', 'Restores life when used.'] },
+  pack: { title: 'Smokes', lines: ['Reveals infrared beams.', 'Slowly drains life.'] },
+  goggles: { title: 'Thermal goggles', lines: ['Shows heat sources in the dark.'] },
+  box: { title: 'Cardboard box', lines: ['Hold still inside it.', 'Guards rarely look twice.'] },
+  scope: { title: 'Scope', lines: ['Zoom on distant areas.', 'Cannot move while in use.'] },
+}
 
 function ItemDemo() {
   const [value, setValue] = React.useState<string | null>('ration')
   const [equipped, setEquipped] = React.useState<string | null>('goggles')
   const items = ITEMS.map((i) => ({ ...i, equipped: i.id === equipped }))
+  const note = value ? ITEM_NOTES[value] : null
   return (
-    <div className="demo-col">
-      <ItemSelector items={items} value={value} onValueChange={setValue} onEquip={setEquipped} label="Items" />
-      <span className="mgs-dim">
-        ← → to cycle, Enter to equip. Equipped: <span className="mgs-label">{items.find((i) => i.id === equipped)?.name ?? 'None'}</span>
-      </span>
+    <div className="demo-col" style={{ width: '100%' }}>
+      <div className="demo-row" style={{ alignItems: 'flex-end' }}>
+        <ItemSelector
+          layout="corner"
+          columnCount={3}
+          items={items}
+          value={value}
+          onValueChange={setValue}
+          onEquip={setEquipped}
+        />
+        <EquipInfo caption="Equip" title={note ? note.title : '?'} style={{ maxWidth: 320 }}>
+          {note ? note.lines.map((l) => <p key={l}>{l}</p>) : <p>Nothing equipped.</p>}
+        </EquipInfo>
+      </div>
+      <ItemSelector items={items.slice(0, 4)} defaultValue="card" label="Quick select" />
+      <div className="mgs-dim">
+        Arrow keys to cycle, <span className="mgs-label">Enter</span> to equip. Equipped:{' '}
+        <span className="mgs-label">{items.find((i) => i.equipped)?.name ?? 'None'}</span>
+      </div>
     </div>
   )
 }
 
 function HudDemo() {
   const [life, setLife] = React.useState(72)
+  const [paused, setPaused] = React.useState(false)
   return (
     <div className="demo-col" style={{ width: '100%' }}>
-      <div style={{ position: 'relative', height: 200, width: '100%', border: '1px solid var(--mgs-line)', background: 'var(--mgs-codec-bg)' }}>
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: 240,
+          background: 'linear-gradient(160deg, var(--mgs-surface-2), var(--mgs-bg))',
+          border: '1px solid var(--mgs-line)',
+          overflow: 'hidden',
+        }}
+      >
+        <StatusHUD corner="top-left" life={life} secondary={64} />
         <StatusHUD
-          corner="top-left"
-          name="Life"
+          corner="bottom-left"
           life={life}
-          secondary={58}
-          secondaryLabel="O2"
+          name="Kestrel"
+          secondary={55}
+          secondaryVariant="stamina"
+          item={{ id: 'r', name: 'Ration', icon: <MgsIcons.Ration />, count: 1, max: 2 }}
         />
-        <StatusHUD
-          corner="bottom-right"
-          life={life}
-          weapon={{ id: 'p', name: 'Sidearm', icon: <MgsIcons.Pistol />, count: 11, max: 15 }}
-          item={{ id: 'r', name: 'Ration', icon: <MgsIcons.Ration />, count: 2 }}
-        />
+        <div style={{ position: 'absolute', right: 12, bottom: 12 }}>
+          <ItemSlot item={{ id: 'p', name: 'Sidearm', icon: <MgsIcons.Pistol />, count: 11, max: 25, ticks: true }} />
+        </div>
+        <div style={{ position: 'absolute', right: 12, top: 12 }}>
+          <CamoIndex value={life > 40 ? 85 : -10} uniform="Woodland" face="Stripe" swatch={CAMO_PATTERNS.woodland} />
+        </div>
+        <PauseOverlay open={paused} location="Cargo dock" />
       </div>
       <div className="demo-row">
-        <button type="button" className="demo-btn" onClick={() => setLife((l) => Math.max(0, l - 15))}>
+        <Button size="sm" variant="danger" onClick={() => setLife((l) => Math.max(0, l - 17))}>
           Take damage
-        </button>
-        <button type="button" className="demo-btn" onClick={() => setLife(100)}>
+        </Button>
+        <Button size="sm" onClick={() => setLife(100)}>
           Use ration
-        </button>
+        </Button>
+        <Button size="sm" variant="outline" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+          {paused ? 'Resume' : 'Pause'}
+        </Button>
       </div>
     </div>
   )
 }
 
-const btnStyle = `
-.demo-btn {
-  font: inherit; font-size: var(--mgs-font-size-sm); text-transform: uppercase; letter-spacing: var(--mgs-tracking-display);
-  color: var(--mgs-ink); background: var(--mgs-surface-2); border: 1px solid var(--mgs-line); padding: 2px 12px; cursor: pointer;
+function OptionDemo() {
+  const [caption, setCaption] = React.useState('on')
+  const [exited, setExited] = React.useState(false)
+  return (
+    <div className="demo-col" style={{ width: '100%', alignItems: 'center' }}>
+      <OptionMenu title="Option">
+        <OptionRow
+          label="Caption"
+          options={[
+            { value: 'on', label: 'On' },
+            { value: 'off', label: 'Off' },
+          ]}
+          value={caption}
+          onValueChange={setCaption}
+        />
+        <OptionRow label="Sound" options={['Stereo', 'Monaural']} defaultValue="Stereo" />
+        <OptionRow label="Vibration" options={['On', 'Off']} defaultValue="Off" />
+        <OptionRow label="Radar" options={['Type 1', 'Type 2', 'Off']} defaultValue="Type 1" />
+        <OptionAction>Screen</OptionAction>
+        <OptionAction>Key config</OptionAction>
+        <OptionAction boxed onClick={() => setExited(true)}>
+          Exit
+        </OptionAction>
+      </OptionMenu>
+      <div className="mgs-dim" aria-live="polite">
+        Captions: <span className="mgs-label">{caption}</span>
+        {exited ? ' · Exit pressed' : ''}
+      </div>
+    </div>
+  )
 }
-.demo-btn:hover, .demo-btn[aria-pressed="true"] { border-color: var(--mgs-line-strong); background: var(--mgs-accent-soft); }`
 
-function DemoStyles() {
-  return <style>{btnStyle}</style>
+const CAMOS: CamoEntry[] = [
+  { id: 'bare', name: 'Bare', value: -20, swatch: 'linear-gradient(135deg, #c9a577, #b08a5c)', description: 'No uniform on the upper body. Offers very little concealment.' },
+  { id: 'olive', name: 'Olive drab', value: -5, swatch: CAMO_PATTERNS.oliveDrab, description: 'Standard issue. Unremarkable everywhere.' },
+  { id: 'tiger', name: 'Tiger', value: 0, swatch: CAMO_PATTERNS.tigerStripe, description: 'Striped pattern for tall grass and reeds.' },
+  { id: 'leaf', name: 'Leaf', value: 0, swatch: CAMO_PATTERNS.leaf, isNew: true, description: 'Bright foliage pattern for sunlit undergrowth.' },
+  { id: 'woodland', name: 'Woodland', value: 20, swatch: CAMO_PATTERNS.woodland, isNew: true, description: 'Dark blotches that vanish against tree trunks.' },
+  { id: 'desert', name: 'Desert', value: -30, swatch: CAMO_PATTERNS.desert, description: 'Sand pattern. Stands out badly in the jungle.' },
+  { id: 'splinter', name: 'Splinter', value: -5, swatch: CAMO_PATTERNS.splinter, description: 'Angular grey pattern for rock and concrete.' },
+]
+
+function SurvivalDemo() {
+  const [screen, setScreen] = React.useState('camo')
+  const [worn, setWorn] = React.useState('tiger')
+  const [picked, setPicked] = React.useState('woodland')
+  const current = CAMOS.find((c) => c.id === worn)!
+  return (
+    <div className="demo-row" style={{ width: '100%', alignItems: 'flex-start' }}>
+      <div className="demo-col" style={{ flex: '1 1 240px' }}>
+        <div className="demo-row" style={{ width: '100%', justifyContent: 'space-between' }}>
+          <StatusHUD life={62} name="Kestrel" secondary={70} secondaryVariant="stamina" />
+          <CamoIndex value={30 + current.value * 2} uniform={current.name} face="Stripe" swatch={current.swatch} />
+        </div>
+        <SurvivalMenu
+          value={screen}
+          onValueChange={setScreen}
+          items={[
+            { id: 'camo', label: 'Camouflage', description: 'Choose a uniform and face paint.' },
+            { id: 'pack', label: 'Backpack', description: 'Sort the gear you carry.' },
+            { id: 'food', label: 'Food', description: 'Eat to recover stamina.' },
+            { id: 'cure', label: 'Cure', description: 'Treat injuries and illness.' },
+            { id: 'opt', label: 'Options', description: 'Change settings.' },
+            { id: 'map', label: 'Map', description: 'Check the area map.', disabled: true },
+          ]}
+        />
+      </div>
+      <div style={{ flex: '1 1 280px', paddingLeft: 14 }}>
+        {screen === 'cure' ? (
+          <CureStatus
+            injury="Cut"
+            conditions={['Deep cut on the forearm.', 'Bleeding.', 'No bandage applied.', 'Not yet disinfected.']}
+            cure={25}
+          />
+        ) : (
+          <CamoList items={CAMOS} value={picked} onValueChange={setPicked} equipped={worn} onEquip={(c) => setWorn(c.id)} />
+        )}
+      </div>
+    </div>
+  )
+}
+
+function TypewriterDemo() {
+  const [n, setN] = React.useState(0)
+  return (
+    <div className="demo-col" style={{ width: '100%' }}>
+      <Typewriter key={n} text="Signal acquired. Stand by for encrypted burst transmission." speed={40} />
+      <Subtitle speaker="Overwatch" text="Shift change in ninety seconds. Make it count." key={`s${n}`} />
+      <Button size="sm" onClick={() => setN((v) => v + 1)}>
+        Replay
+      </Button>
+    </div>
+  )
+}
+
+function SaveDemo() {
+  const [msg, setMsg] = React.useState('Arrow keys to move, Enter to save.')
+  return (
+    <div className="demo-col" style={{ width: '100%' }}>
+      <SaveList
+        saves={[
+          { id: 's1', slot: 1, location: 'Cargo lift B2', playTime: '03:42:17', date: '1998-09-03', difficulty: 'Hard' },
+          { id: 's2', slot: 2, location: 'Comms tower roof', playTime: '05:10:02', date: '1998-09-04', difficulty: 'Normal' },
+          { id: 's3', slot: 3, empty: true },
+        ]}
+        onConfirm={(s) => setMsg(`Saved to slot ${String(s.slot).padStart(2, '0')}.`)}
+      />
+      <div className="mgs-dim" aria-live="polite">
+        {msg}
+      </div>
+    </div>
+  )
 }
 
 export const demos: Demo[] = [
@@ -203,13 +367,8 @@ export const demos: Demo[] = [
     name: 'Codec',
     group: 'Tactical',
     description:
-      'Radio-call screen: two portrait slots around a frequency readout with signal bars, PTT and MEMORY labels, and a subtitle area. Ringing, connected and idle states with synthesized ring and open sounds. Default portraits are featureless original silhouettes; pass your own art via `portrait`.',
-    render: () => (
-      <>
-        <DemoStyles />
-        <CodecDemo />
-      </>
-    ),
+      'Radio-call screen whose layout follows the era: twin tall portraits around a framed tuner (MGS1), bracketed portraits with a boxed subtitle (MGS2), a single portrait over a meter band (MGS3). Ringing, connected and idle states with synthesized sounds. Default portraits are featureless original silhouettes; pass your own art via `portrait`.',
+    render: () => <CodecDemo />,
     code: `<Codec
   frequency={141.12}
   status="connected"
@@ -218,27 +377,31 @@ export const demos: Demo[] = [
   right={{ name: 'Overwatch', portrait: <img src="/my-art.png" alt="" /> }}
 >
   <Subtitle speaker="Overwatch" text="You're inside the perimeter." />
-</Codec>`,
+</Codec>
+
+{/* single-portrait call with a pager caption */}
+<Codec frequency="140.85" left={{ name: 'Overwatch' }} pager="02/04" />`,
   },
   {
     id: 'codec-portrait',
     name: 'Codec Portrait',
     group: 'Tactical',
-    description: 'Standalone portrait frame with CSS-only static and flicker. Speaking, idle and no-signal states.',
+    description: 'Standalone portrait frame with CSS-only scanlines and flicker. Speaking, idle and no-signal states.',
     render: () => (
       <div className="demo-row">
-        <div style={{ width: 140 }}>
+        <div style={{ width: 120 }}>
           <CodecPortrait name="Speaking" speaking />
         </div>
-        <div style={{ width: 140 }}>
+        <div style={{ width: 120 }}>
           <CodecPortrait name="Idle" variant={1} />
         </div>
-        <div style={{ width: 140 }}>
+        <div style={{ width: 120 }}>
           <CodecPortrait name="Lost" noSignal />
         </div>
       </div>
     ),
-    code: `<CodecPortrait name="Overwatch" speaking />
+    code: `<CodecPortrait name="Speaking" speaking />
+<CodecPortrait name="Idle" variant={1} />
 <CodecPortrait name="Lost" noSignal />`,
   },
   {
@@ -246,7 +409,7 @@ export const demos: Demo[] = [
     name: 'Typewriter & Subtitle',
     group: 'Tactical',
     description:
-      'Reveals text character by character with throttled blips. Click or press Enter to skip. The full text is always available to screen readers, and reduced-motion users get it instantly.',
+      'Reveals text character by character with throttled blips. Click or press Enter to skip. Screen readers get the full line at once, and reduced-motion users see it instantly.',
     render: () => <TypewriterDemo />,
     code: `<Typewriter text="Signal acquired. Stand by." speed={40} onDone={() => {}} />
 <Subtitle speaker="Overwatch" text="Shift change in ninety seconds." />`,
@@ -256,14 +419,14 @@ export const demos: Demo[] = [
     name: 'Radar',
     group: 'Tactical',
     description:
-      'Top-down SVG minimap: grid, rotating sweep, player marker and enemy dots with vision cones coloured by state (patrol / caution / alert). Jammed mode replaces the picture with static.',
+      'Translucent square minimap: wireframe walls, the player at the centre and enemy dots with vision cones coloured by state (patrol, caution, alert). `jammed` replaces it with static.',
     render: () => <RadarDemo />,
     code: `<Radar
   range={100}
-  facing={0}
+  walls={[[[-70, -55], [20, -55], [20, -20], [95, -20]]]}
   enemies={[
     { x: 20, y: -40, angle: 90, state: 'patrol' },
-    { x: -55, y: 50, angle: 45, state: 'alert' },
+    { x: -42, y: 78, angle: 20, state: 'alert' },
   ]}
 />
 <Radar jammed />`,
@@ -273,52 +436,83 @@ export const demos: Demo[] = [
     name: 'Alert Status',
     group: 'Tactical',
     description:
-      'HUD status banner with countdown: ALERT → EVASION → CAUTION → CLEAR. Plays an original stinger when entering alert. Here each phase hands over to the next when its timer runs out.',
-    render: () => (
-      <>
-        <DemoStyles />
-        <AlertDemo />
-      </>
-    ),
-    code: `<AlertStatus mode="alert" seconds={9.99} onExpire={() => setMode('evasion')} />
-<AlertStatus mode="caution" remaining={12.5} />`,
+      'HUD panel with the mode word, data lines and a 7-segment countdown. Alert, evasion, caution and clear modes; counts down on its own or follows `remaining`.',
+    render: () => <AlertDemo />,
+    code: `<AlertStatus mode="alert" seconds={12} onExpire={() => setMode('evasion')} />
+<AlertStatus mode="evasion" remaining={43.35} />
+<AlertStatus mode="clear" />`,
   },
   {
     id: 'item-selector',
-    name: 'Item Selector',
+    name: 'Item Selector & Equip Info',
     group: 'Tactical',
     description:
-      'Equipment quick-select strip with a NONE slot, counts and an equipped marker. Arrow keys cycle, Enter equips. Ships with a set of original line icons (`MgsIcons`).',
+      'Equipment boxes with the count top-left, icon and name. `layout="corner"` draws the L-shaped item menu; the default is a strip. Pair it with EquipInfo, the captioned description box.',
     render: () => <ItemDemo />,
     code: `<ItemSelector
+  layout="corner"
+  columnCount={3}
   items={[
+    { id: 'card', name: 'Card', icon: <MgsIcons.Keycard />, countLabel: 'LV.4' },
     { id: 'ration', name: 'Ration', icon: <MgsIcons.Ration />, count: 3, max: 5 },
-    { id: 'box', name: 'Cardboard box', icon: <MgsIcons.Box /> },
   ]}
-  value={value}
-  onValueChange={setValue}
-  onEquip={setEquipped}
-/>`,
+  onEquip={(id) => equip(id)}
+/>
+
+<EquipInfo caption="Equip" title="Ration">
+  <p>Field meal.</p>
+  <p>Restores life when used.</p>
+</EquipInfo>`,
   },
   {
     id: 'status-hud',
     name: 'Status HUD',
     group: 'Tactical',
-    description: 'Composite overlay: life gauge (flashes when low), optional O2 / stamina gauge, weapon and item slots. Pin it to a corner.',
-    render: () => (
-      <>
-        <DemoStyles />
-        <HudDemo />
-      </>
-    ),
-    code: `<StatusHUD
+    description:
+      'Composite overlay built from LifeBar and ItemSlot: life gauge, optional O2 or stamina, equipped item and weapon (with an ammo tick strip). Shown here with CamoIndex and PauseOverlay.',
+    render: () => <HudDemo />,
+    code: `<StatusHUD corner="top-left" life={72} secondary={64} />
+<StatusHUD
   corner="bottom-right"
   life={72}
-  secondary={58}
-  secondaryLabel="O2"
-  weapon={{ id: 'p', name: 'Sidearm', icon: <MgsIcons.Pistol />, count: 11, max: 15 }}
-  item={{ id: 'r', name: 'Ration', icon: <MgsIcons.Ration />, count: 2 }}
-/>`,
+  weapon={{ id: 'p', name: 'Sidearm', icon: <MgsIcons.Pistol />, count: 11, max: 25, ticks: true }}
+  item={{ id: 'r', name: 'Ration', icon: <MgsIcons.Ration />, count: 1, max: 2 }}
+/>
+<CamoIndex value={85} uniform="Woodland" face="Stripe" swatch={CAMO_PATTERNS.woodland} />
+<PauseOverlay open={paused} location="Cargo dock" />`,
+  },
+  {
+    id: 'option-menu',
+    name: 'Option Menu',
+    group: 'Tactical',
+    description:
+      'Options screen: each caption sits in an elongated hexagon, the chosen value is boxed and wired to it. Up / Down move between rows, Left / Right change the value. Each row is a radio group.',
+    render: () => <OptionDemo />,
+    code: `<OptionMenu title="Option">
+  <OptionRow label="Caption" options={['On', 'Off']} value={caption} onValueChange={setCaption} />
+  <OptionRow label="Sound" options={['Stereo', 'Monaural']} />
+  <OptionAction>Key config</OptionAction>
+  <OptionAction boxed>Exit</OptionAction>
+</OptionMenu>`,
+  },
+  {
+    id: 'survival-viewer',
+    name: 'Survival Viewer',
+    group: 'Tactical',
+    description:
+      'Field-viewer pieces designed for the MGS3 theme: SurvivalMenu (cream selection bar), CamoList (swatch, signed bonus, equipped check), CamoIndex and CureStatus. Pick "Cure" in the menu to see the injury report.',
+    render: () => <SurvivalDemo />,
+    code: `<SurvivalMenu items={[{ id: 'camo', label: 'Camouflage', description: 'Choose a uniform.' }]} onSelect={open} />
+
+<CamoList
+  items={[{ id: 'woodland', name: 'Woodland', value: 20, swatch: CAMO_PATTERNS.woodland }]}
+  equipped="woodland"
+  onEquip={(camo) => wear(camo.id)}
+/>
+
+<CamoIndex value={-10} uniform="Desert" face="None" swatch={CAMO_PATTERNS.desert} />
+
+<CureStatus injury="Cut" conditions={['Bleeding.', 'No bandage applied.']} cure={25} />`,
   },
   {
     id: 'mission-briefing',
@@ -345,31 +539,34 @@ export const demos: Demo[] = [
     code: `<MissionBriefing
   title="Operation Glass Heron"
   stamp
+  meta={[{ label: 'Location', value: 'Offshore relay station' }]}
   objectives={[
     { label: 'Infiltrate the lower dock', status: 'done' },
     { label: 'Recover the encrypted drive', status: 'active' },
   ]}
-/>`,
+>
+  Retrieve the drive before the relay transmits.
+</MissionBriefing>`,
   },
   {
     id: 'save-list',
     name: 'Save List',
     group: 'Tactical',
-    description: 'Save-file slots with location, play time, date and difficulty. Arrow keys move, Enter (or double-click) confirms with a save jingle.',
+    description: 'Save-file entries with slot number, location, play time, date and difficulty. Roving focus; Enter or double-click confirms.',
     render: () => <SaveDemo />,
     code: `<SaveList
   saves={[
-    { id: 'a', slot: 1, location: 'Cargo lift B2', playTime: '03:42:17', date: '1998-09-03', difficulty: 'Hard' },
-    { id: 'b', slot: 2, empty: true },
+    { id: 's1', slot: 1, location: 'Cargo lift B2', playTime: '03:42:17', date: '1998-09-03', difficulty: 'Hard' },
+    { id: 's3', slot: 3, empty: true },
   ]}
-  onConfirm={(save) => console.log(save)}
+  onConfirm={(save) => write(save)}
 />`,
   },
   {
     id: 'banner',
     name: 'Banner',
     group: 'Tactical',
-    description: 'Status ticker line, static or scrolling. Uses role="status"; the marquee stops under reduced motion.',
+    description: 'Status ticker line. Variants for danger, warning and info; `marquee` scrolls long messages (static under reduced motion).',
     render: () => (
       <div className="demo-col" style={{ width: '100%' }}>
         <Banner variant="danger" marquee>
@@ -380,38 +577,6 @@ export const demos: Demo[] = [
       </div>
     ),
     code: `<Banner variant="danger" marquee>Intruder detected · Sector 4</Banner>
-<Banner variant="info">Checkpoint reached</Banner>`,
+<Banner variant="warning">Radio silence in effect</Banner>`,
   },
 ]
-
-function TypewriterDemo() {
-  const [n, setN] = React.useState(0)
-  return (
-    <div className="demo-col">
-      <DemoStyles />
-      <Typewriter key={n} text="Signal acquired. Stand by for encrypted burst transmission." speed={40} />
-      <Subtitle speaker="Overwatch" text="Shift change in ninety seconds. Make it count." key={`s${n}`} />
-      <button type="button" className="demo-btn" onClick={() => setN((v) => v + 1)}>
-        Replay
-      </button>
-    </div>
-  )
-}
-
-function SaveDemo() {
-  const [saved, setSaved] = React.useState<string | null>(null)
-  return (
-    <div className="demo-col" style={{ width: '100%' }}>
-      <SaveList
-        saves={[
-          { id: 'a', slot: 1, location: 'Cargo lift B2', playTime: '03:42:17', date: '1998-09-03', difficulty: 'Hard' },
-          { id: 'b', slot: 2, location: 'Comms tower roof', playTime: '05:10:02', date: '1998-09-04', difficulty: 'Normal' },
-          { id: 'c', slot: 3, empty: true },
-        ]}
-        onConfirm={(s) => setSaved(`Slot ${String(s.slot).padStart(2, '0')}`)}
-        style={{ width: '100%' }}
-      />
-      {saved && <span className="mgs-dim">Saved to {saved}.</span>}
-    </div>
-  )
-}

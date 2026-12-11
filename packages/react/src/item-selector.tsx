@@ -11,6 +11,10 @@ export interface InventoryItem {
   count?: number
   /** Max count; shows "count / max" style when set. */
   max?: number
+  /** Replaces the computed count text, e.g. "LV.6". */
+  countLabel?: React.ReactNode
+  /** Draw an ammo tick strip under the icon (uses count / max). */
+  ticks?: boolean
   equipped?: boolean
   disabled?: boolean
 }
@@ -19,20 +23,24 @@ export interface ItemSlotProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   item?: InventoryItem | null
   /** Enlarged, highlighted slot. */
   selected?: boolean
-  /** Show the name label under the slot (default: when selected). */
+  /** Show the name inside the box, bottom-right (default true). */
   showName?: boolean
+  /** Name used for the empty slot (default "None"). */
+  emptyLabel?: string
   size?: 'sm' | 'md' | 'lg'
 }
 
 /** A single equipment slot. `item` null/undefined renders the NONE slot. */
 export const ItemSlot = React.forwardRef<HTMLDivElement, ItemSlotProps>(function ItemSlot(
-  { item, selected, showName, size = 'md', className, ...rest },
+  { item, selected, showName = true, emptyLabel = 'None', size = 'md', className, ...rest },
   ref,
 ) {
   const empty = !item
-  const name = item?.name ?? 'None'
+  const name = item?.name ?? emptyLabel
   const countText =
-    item?.count != null ? (item.max != null ? `${item.count}/${item.max}` : `x ${item.count}`) : null
+    item?.countLabel ?? (item?.count != null ? (item.max != null ? `${item.count}/${item.max}` : `${item.count}`) : null)
+  const tickTotal = item?.ticks && item.max != null ? Math.min(item.max, 30) : 0
+  const tickOn = tickTotal && item?.count != null && item.max ? Math.round((item.count / item.max) * tickTotal) : 0
   const low = item?.count != null && item.max != null && item.count <= Math.ceil(item.max * 0.2)
   return (
     <div
@@ -44,16 +52,24 @@ export const ItemSlot = React.forwardRef<HTMLDivElement, ItemSlotProps>(function
         empty && 'is-empty',
         item?.equipped && 'is-equipped',
         item?.disabled && 'is-disabled',
+        tickTotal > 0 && 'mgs-item-slot--ticks',
         className,
       )}
       {...rest}
     >
       <div className="mgs-item-slot__box">
+        {countText != null && <span className={cn('mgs-item-slot__count', low && 'is-low')}>{countText}</span>}
         <span className="mgs-item-slot__icon">{empty ? <MgsIcons.None /> : item.icon ?? <MgsIcons.Box />}</span>
-        {countText && <span className={cn('mgs-item-slot__count', low && 'is-low')}>{countText}</span>}
+        {tickTotal > 0 && (
+          <span className="mgs-item-slot__ticks" aria-hidden="true">
+            {Array.from({ length: tickTotal }, (_, i) => (
+              <i key={i} className={i < tickOn ? 'is-on' : undefined} />
+            ))}
+          </span>
+        )}
         {item?.equipped && <span className="mgs-item-slot__eq">EQ</span>}
+        {showName && <span className="mgs-item-slot__name">{name}</span>}
       </div>
-      {(showName ?? selected) && <div className="mgs-item-slot__name">{name}</div>}
     </div>
   )
 })
@@ -67,12 +83,19 @@ export interface ItemSelectorProps extends Omit<React.HTMLAttributes<HTMLDivElem
   /** Called on Enter / click on the selected slot. */
   onEquip?: (id: string | null) => void
   orientation?: 'horizontal' | 'vertical'
+  /**
+   * `strip` (default): a single row / column. `corner`: an L shape like an in-game item
+   * menu — the first `columnCount` items stack upwards, the rest run along the bottom.
+   */
+  layout?: 'strip' | 'corner'
+  /** Items in the vertical arm of the corner layout (default: half of them). */
+  columnCount?: number
   /** Prepend a NONE slot (default true). */
   allowNone?: boolean
   label?: string
 }
 
-/** Equipment / weapon quick-select strip with arrow-key cycling. */
+/** Equipment / weapon quick-select (strip or L-shaped corner menu) with arrow-key cycling. */
 export function ItemSelector({
   items,
   value,
@@ -80,6 +103,8 @@ export function ItemSelector({
   onValueChange,
   onEquip,
   orientation = 'horizontal',
+  layout = 'strip',
+  columnCount,
   allowNone = true,
   label = 'Equipment',
   className,
@@ -94,6 +119,9 @@ export function ItemSelector({
   })
   const index = Math.max(0, slots.findIndex((s) => (s?.id ?? null) === selected))
   const refs = React.useRef<Array<HTMLDivElement | null>>([])
+
+  const corner = layout === 'corner'
+  const arm = corner ? Math.max(0, Math.min(slots.length - 1, columnCount ?? Math.floor(slots.length / 2))) : 0
 
   const move = (i: number) => {
     const target = slots[i]
@@ -114,7 +142,7 @@ export function ItemSelector({
       onEquip?.(item?.id ?? null)
       return
     }
-    const n = nextIndex(e.key, index, slots.length, { orientation })
+    const n = nextIndex(e.key, index, slots.length, { orientation: corner ? 'both' : orientation })
     if (n >= 0) {
       e.preventDefault()
       move(n)
@@ -125,8 +153,9 @@ export function ItemSelector({
     <div
       role="listbox"
       aria-label={label}
-      aria-orientation={orientation}
-      className={cn('mgs-item-selector', `mgs-item-selector--${orientation}`, className)}
+      tabIndex={-1}
+      aria-orientation={corner ? undefined : orientation}
+      className={cn('mgs-item-selector', corner ? 'mgs-item-selector--corner' : `mgs-item-selector--${orientation}`, className)}
       onKeyDown={onKeyDown}
       {...rest}
     >
@@ -145,7 +174,14 @@ export function ItemSelector({
             tabIndex={isSel ? 0 : -1}
             item={item}
             selected={isSel}
-            size={isSel ? 'lg' : 'md'}
+            size={isSel && !corner ? 'lg' : 'md'}
+            style={
+              corner
+                ? i < arm
+                  ? { gridColumn: 1, gridRow: i + 1 }
+                  : { gridColumn: i - arm + 1, gridRow: arm + 1 }
+                : undefined
+            }
             data-mgs-sound="cursor"
             onClick={() => {
               if (isSel) {

@@ -16,6 +16,10 @@ export interface LifeBarProps extends React.HTMLAttributes<HTMLDivElement> {
   showValue?: boolean
   /** Shows the previous value as a fading "damage" ghost. */
   ghost?: boolean
+  /** Split the bar into equal segments (default 4 for stamina, 1 otherwise). */
+  segments?: number
+  /** Keep the label for assistive tech only (e.g. a stamina bar stacked under LIFE). */
+  hideLabel?: boolean
 }
 
 const LABELS: Record<LifeBarVariant, string> = { life: 'Life', o2: 'O2', stamina: 'Stamina' }
@@ -29,9 +33,13 @@ export function LifeBar({
   lowThreshold = 0.25,
   showValue,
   ghost = true,
+  segments,
+  hideLabel,
   className,
+  style,
   ...rest
 }: LifeBarProps) {
+  const parts = Math.max(1, Math.round(segments ?? (variant === 'stamina' ? 4 : 1)))
   const labelId = React.useId()
   const clamped = Math.min(max, Math.max(0, value))
   const ratio = max > 0 ? clamped / max : 0
@@ -47,8 +55,19 @@ export function LifeBar({
   }, [clamped, ghostValue])
 
   return (
-    <div className={cn('mgs-life-bar', `mgs-life-bar--${variant}`, low && 'is-low', className)} {...rest}>
-      <span className="mgs-life-bar__label" id={labelId}>
+    <div
+      className={cn(
+        'mgs-life-bar',
+        `mgs-life-bar--${variant}`,
+        low && 'is-low',
+        parts > 1 && 'mgs-life-bar--segmented',
+        hideLabel && 'mgs-life-bar--no-label',
+        className,
+      )}
+      style={parts > 1 ? ({ '--_segments': parts, ...style } as React.CSSProperties) : style}
+      {...rest}
+    >
+      <span className={cn('mgs-life-bar__label', hideLabel && 'mgs-sr-only')} id={labelId}>
         {label ?? LABELS[variant]}
       </span>
       <div

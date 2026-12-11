@@ -77,7 +77,7 @@ describe('batch D — tactical', () => {
     expect(options[0]).toHaveAttribute('aria-selected', 'true')
     fireEvent.keyDown(screen.getByRole('listbox'), { key: 'ArrowRight' })
     expect(screen.getAllByRole('option')[1]).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByText('x 3')).toBeInTheDocument()
+    expect(screen.getByText('3')).toHaveClass('mgs-item-slot__count')
     fireEvent.keyDown(screen.getByRole('listbox'), { key: 'ArrowLeft' })
     fireEvent.keyDown(screen.getByRole('listbox'), { key: 'ArrowLeft' })
     expect(screen.getAllByRole('option')[2]).toHaveAttribute('aria-selected', 'true')
@@ -90,7 +90,8 @@ describe('batch D — tactical', () => {
     expect(screen.getByRole('meter', { name: 'Life' })).toHaveAttribute('aria-valuenow', '20')
     expect(screen.getByRole('meter', { name: 'O2' })).toBeInTheDocument()
     expect(screen.getByText('Ration')).toBeInTheDocument()
-    expect(screen.getByText('None')).toBeInTheDocument()
+    expect(screen.getByText('No weapon')).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Weapon' })).toBeInTheDocument()
   })
 
   it('MissionBriefing lists objectives with status text', () => {

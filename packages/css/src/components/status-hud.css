@@ -1,46 +1,19 @@
-/* StatusHUD — composite game overlay */
+/* StatusHUD — composite game overlay: gauges + equipped boxes */
 .mgs-status-hud {
   display: inline-flex;
   align-items: flex-end;
   gap: var(--mgs-space-4);
-  padding: var(--mgs-space-2) var(--mgs-space-3);
-  background: color-mix(in srgb, var(--mgs-bg) 55%, transparent);
-  border: var(--mgs-line-width) solid var(--mgs-line);
+  max-width: 100%;
   color: var(--mgs-ink);
 }
-.mgs-status-hud--top-left { position: absolute; top: var(--mgs-space-3); left: var(--mgs-space-3); }
-.mgs-status-hud--top-right { position: absolute; top: var(--mgs-space-3); right: var(--mgs-space-3); }
+.mgs-status-hud--top-left { position: absolute; top: var(--mgs-space-3); left: var(--mgs-space-3); align-items: flex-start; }
+.mgs-status-hud--top-right { position: absolute; top: var(--mgs-space-3); right: var(--mgs-space-3); align-items: flex-start; flex-direction: row-reverse; }
 .mgs-status-hud--bottom-left { position: absolute; bottom: var(--mgs-space-3); left: var(--mgs-space-3); }
-.mgs-status-hud--bottom-right { position: absolute; bottom: var(--mgs-space-3); right: var(--mgs-space-3); }
-.mgs-status-hud__gauges { display: flex; flex-direction: column; gap: var(--mgs-space-2); min-width: 180px; }
-.mgs-status-hud__gauge-label {
-  display: block;
-  font-family: var(--mgs-font-display);
-  font-size: var(--mgs-font-size-sm);
-  letter-spacing: var(--mgs-tracking-display);
-  text-transform: var(--mgs-text-transform);
-  color: var(--mgs-label);
-}
-.mgs-status-hud__track {
-  height: 10px;
-  background: var(--mgs-track);
-  border: 1px solid var(--mgs-line);
-  overflow: hidden;
-}
-.mgs-status-hud__fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--mgs-life-start), var(--mgs-life-end));
-  transition: width 300ms var(--mgs-ease);
-}
-.mgs-status-hud__gauge--secondary .mgs-status-hud__fill { background: var(--mgs-o2); }
-.mgs-status-hud__gauge.is-low .mgs-status-hud__fill { background: var(--mgs-life-low); animation: mgs-pulse 0.6s steps(2, end) infinite; }
-.mgs-status-hud__slots { display: flex; gap: var(--mgs-space-3); }
-.mgs-status-hud__slot { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.mgs-status-hud__slot-label {
-  font-family: var(--mgs-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--mgs-ink-muted);
-}
+.mgs-status-hud--bottom-right { position: absolute; bottom: var(--mgs-space-3); right: var(--mgs-space-3); flex-direction: row-reverse; }
+.mgs-status-hud__gauges { display: flex; flex-direction: column; gap: 3px; width: 190px; max-width: 100%; }
+.mgs-status-hud__slots { display: flex; gap: var(--mgs-space-1); }
 .mgs-status-hud .mgs-item-slot { cursor: default; }
+.mgs-status-hud .mgs-item-slot:hover .mgs-item-slot__box { border-color: color-mix(in srgb, var(--mgs-line) 45%, transparent); }
+@media (max-width: 420px) {
+  .mgs-status-hud { flex-wrap: wrap; }
+}

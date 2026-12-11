@@ -1,116 +1,142 @@
-/* Codec — radio-call screen */
+/* Codec — radio-call screen. Base rules draw the MGS1 layout; MGS2 / MGS3 override below. */
 .mgs-codec {
-  display: flex;
-  flex-direction: column;
-  gap: var(--mgs-space-3);
-  padding: var(--mgs-space-4);
-  background: var(--mgs-codec-bg);
-  border: var(--mgs-line-width) solid var(--mgs-line);
-  box-shadow: var(--mgs-shadow);
-  color: var(--mgs-codec-ink);
-  font-family: var(--mgs-font-display);
-  text-transform: var(--mgs-text-transform);
+  --_ink: var(--mgs-codec-ink);
+  --_dim: color-mix(in srgb, var(--mgs-codec-ink) 22%, var(--mgs-codec-bg));
   position: relative;
+  width: 100%;
   max-width: 640px;
-}
-.mgs-codec::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--mgs-scanlines);
-  opacity: var(--mgs-scanline-opacity);
+  padding: var(--mgs-space-4);
+  color: var(--_ink);
+  background: var(--mgs-codec-bg);
+  container-type: inline-size;
 }
 .mgs-codec__screen {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--mgs-space-4);
-}
-.mgs-codec__center {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--mgs-space-2);
-  min-width: 140px;
 }
-.mgs-codec__labels {
-  display: flex;
-  gap: var(--mgs-space-3);
-  font-size: var(--mgs-font-size-sm);
-  letter-spacing: var(--mgs-tracking-display);
+.mgs-codec--single .mgs-codec__screen { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.mgs-codec__party { display: flex; flex-direction: column; align-items: center; gap: var(--mgs-space-1); min-width: 0; }
+.mgs-codec__pager {
+  font-family: var(--mgs-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--mgs-ink-dim);
+  white-space: nowrap;
+}
+
+/* ---- centre unit ---- */
+.mgs-codec__center {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--mgs-space-2);
+  padding: var(--mgs-space-2);
+  border: 2px solid color-mix(in srgb, var(--mgs-frame) 85%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--mgs-frame) 35%, transparent);
+  outline-offset: 2px;
+  box-shadow: var(--mgs-codec-glow), inset 0 0 12px rgba(0, 0, 0, 0.8);
+  background: var(--mgs-codec-bg);
+  min-width: 0;
 }
 .mgs-codec__ptt,
 .mgs-codec__memory {
-  padding: 0 var(--mgs-space-1);
-  border: 1px solid currentColor;
-  opacity: 0.45;
+  justify-self: center;
+  width: 62%;
+  padding: 1px 0;
+  text-align: center;
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--_ink) 72%, var(--mgs-codec-bg));
+  background: color-mix(in srgb, var(--mgs-codec-ink) 15%, var(--mgs-codec-bg));
 }
-.mgs-codec__ptt.is-on { opacity: 1; text-shadow: var(--mgs-codec-glow); box-shadow: var(--mgs-codec-glow); }
-.mgs-codec__memory { opacity: 0.8; }
+.mgs-codec__ptt.is-on { color: var(--mgs-codec-bg); background: var(--_ink); box-shadow: var(--mgs-codec-glow); }
+.mgs-codec__tuner {
+  position: relative;
+  min-height: clamp(84px, 24cqw, 150px);
+  border-top: 1px solid var(--_dim);
+  border-bottom: 1px solid var(--_dim);
+  overflow: hidden;
+}
+/* Signal: a stack of horizontal bars clipped by a curved envelope. */
 .mgs-codec__signal {
-  display: flex;
-  align-items: flex-end;
+  position: absolute;
+  inset: 4px 4px 4px 4px;
+  display: grid;
+  grid-auto-rows: 1fr;
   gap: 3px;
-  width: 100%;
-  height: 28px;
-  padding: 0 var(--mgs-space-2);
+  clip-path: polygon(0 0, 100% 0, 100% 16%, 70% 18%, 48% 24%, 35% 33%, 27% 46%, 23% 64%, 21% 100%, 0 100%);
 }
-.mgs-codec__bar {
-  flex: 1;
-  background: currentColor;
-  opacity: 0.15;
-}
-.mgs-codec__bar.is-on { opacity: 1; box-shadow: var(--mgs-codec-glow); }
+.mgs-codec__bar { background: var(--_dim); }
+.mgs-codec__bar.is-on { background: var(--_ink); box-shadow: 0 0 4px color-mix(in srgb, var(--_ink) 60%, transparent); }
 .mgs-codec__freq {
-  font-family: var(--mgs-font-mono);
-  font-size: calc(var(--mgs-font-size-xl) * 1.1);
+  position: absolute;
+  right: 8px;
+  bottom: 12%;
+  font-family: var(--mgs-font-digits);
+  font-weight: 700;
+  font-size: clamp(18px, 5.6cqw, 34px);
   line-height: 1;
-  letter-spacing: 0.06em;
-  padding: var(--mgs-space-1) var(--mgs-space-3);
-  border: 1px solid currentColor;
-  text-shadow: var(--mgs-codec-glow);
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
-.mgs-codec__state { font-size: var(--mgs-font-size-sm); letter-spacing: var(--mgs-tracking-display); opacity: 0.85; }
-.mgs-codec__call {
-  color: var(--mgs-label);
-  animation: mgs-blink 0.7s steps(1, end) infinite;
+.mgs-codec__freq-ghost { color: color-mix(in srgb, var(--mgs-codec-ink) 9%, var(--mgs-codec-bg)); }
+.mgs-codec__freq-value { position: absolute; inset: 0; text-align: right; color: var(--_ink); text-shadow: var(--mgs-codec-glow); }
+.mgs-codec__meter,
+.mgs-codec__captions { display: none; }
+.mgs-codec__state {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  text-align: center;
+  font-family: var(--mgs-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--_ink) 60%, var(--mgs-codec-bg));
 }
-.mgs-codec--idle .mgs-codec__freq { opacity: 0.5; }
+.mgs-codec__call { color: var(--_ink); animation: mgs-blink 0.7s steps(1, end) infinite; }
+.mgs-codec--idle .mgs-codec__freq-value { opacity: 0.55; text-shadow: none; }
+
 .mgs-codec__subtitles {
-  min-height: 3.4em;
+  margin-top: var(--mgs-space-4);
+  min-height: 3.2em;
   padding: var(--mgs-space-2) var(--mgs-space-3);
-  border-top: 1px solid var(--mgs-line);
-  color: var(--mgs-ink);
   font-family: var(--mgs-font);
-  text-transform: none;
-  letter-spacing: var(--mgs-tracking);
+  color: var(--mgs-ink);
 }
 
-/* CodecPortrait */
+/* ---- portrait ---- */
 .mgs-codec-portrait {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--mgs-space-1);
-  color: var(--mgs-codec-ink);
+  width: 100%;
   min-width: 0;
+  color: var(--mgs-codec-ink);
 }
 .mgs-codec-portrait__frame {
+  --_tint: var(--mgs-portrait-tint);
   position: relative;
   width: 100%;
-  max-width: 180px;
-  aspect-ratio: 5 / 6;
+  max-width: 190px;
+  aspect-ratio: 3 / 5;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--mgs-codec-ink) 22%, transparent), transparent 70%),
-    var(--mgs-codec-bg);
-  border: 2px solid color-mix(in srgb, var(--mgs-codec-ink) 55%, transparent);
-  filter: saturate(0.9);
-  opacity: 0.72;
-  transition: opacity var(--mgs-duration) var(--mgs-ease), box-shadow var(--mgs-duration) var(--mgs-ease);
+    radial-gradient(120% 80% at 50% 30%, color-mix(in srgb, var(--_tint) 55%, #000), color-mix(in srgb, var(--_tint) 16%, #000) 75%);
+  border: 2px solid color-mix(in srgb, var(--mgs-line-strong) 80%, transparent);
+  box-shadow: 0 0 0 2px #000, 0 0 10px color-mix(in srgb, var(--_tint) 55%, transparent);
+  filter: brightness(0.78);
+  transition: filter var(--mgs-duration) var(--mgs-ease), box-shadow var(--mgs-duration) var(--mgs-ease);
 }
+/* custom art is forced to the theme's monochrome phosphor look */
 .mgs-codec-portrait__frame > img,
 .mgs-codec-portrait__frame > svg:not(.mgs-codec-portrait__silhouette) {
   width: 100%;
@@ -120,44 +146,44 @@
 }
 .mgs-codec-portrait__silhouette {
   position: absolute;
-  inset: 8% 0 0;
-  width: 100%;
-  height: 92%;
-  fill: color-mix(in srgb, var(--mgs-codec-ink) 55%, var(--mgs-codec-bg));
-  stroke: var(--mgs-codec-ink);
-  stroke-width: 1.2;
+  inset: 10% -8% 0;
+  width: 116%;
+  height: 90%;
+  fill: color-mix(in srgb, var(--_tint) 72%, #000);
+  stroke: color-mix(in srgb, var(--_tint) 90%, #fff);
+  stroke-width: 0.8;
 }
 .mgs-codec-portrait__static {
   position: absolute;
-  inset: 0;
+  inset: -2px 0;
   pointer-events: none;
-  background:
-    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.35) 2px 3px),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--mgs-codec-ink) 8%, transparent) 0 1px, transparent 1px 3px);
-  mix-blend-mode: screen;
-  animation: mgs-codec-static 0.18s steps(2, end) infinite;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.38) 2px 4px);
+  animation: mgs-codec-static 0.24s steps(2, end) infinite;
 }
 @keyframes mgs-codec-static {
-  0% { transform: translateY(0); opacity: 0.8; }
+  0% { transform: translateY(0); opacity: 0.85; }
   50% { transform: translateY(1px); opacity: 1; }
-  100% { transform: translateY(-1px); opacity: 0.7; }
+  100% { transform: translateY(-1px); opacity: 0.75; }
 }
 .mgs-codec-portrait.is-speaking .mgs-codec-portrait__frame {
-  opacity: 1;
-  box-shadow: var(--mgs-codec-glow);
-  border-color: var(--mgs-codec-ink);
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 2px #000, 0 0 16px color-mix(in srgb, var(--_tint) 85%, transparent);
   animation: mgs-codec-flicker 0.9s steps(1, end) infinite;
 }
 @keyframes mgs-codec-flicker {
-  0%, 100% { filter: brightness(1); }
-  40% { filter: brightness(1.15); }
-  42% { filter: brightness(0.85); }
+  0%, 100% { filter: brightness(1.08); }
+  40% { filter: brightness(1.22); }
+  42% { filter: brightness(0.92); }
+}
+.mgs-codec-portrait.is-no-signal .mgs-codec-portrait__frame {
+  background: color-mix(in srgb, var(--_tint) 10%, #000);
+  box-shadow: 0 0 0 2px #000;
 }
 .mgs-codec-portrait.is-no-signal .mgs-codec-portrait__static {
   background:
-    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--mgs-codec-ink) 25%, transparent) 0 1px, transparent 1px 2px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.4) 0 2px, transparent 2px 5px);
-  animation-duration: 0.08s;
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--_tint) 30%, transparent) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0 2px, transparent 2px 5px);
+  animation-duration: 0.09s;
 }
 .mgs-codec-portrait__nosignal {
   position: absolute;
@@ -170,17 +196,208 @@
   letter-spacing: 0.12em;
   white-space: nowrap;
   text-transform: uppercase;
-  text-shadow: var(--mgs-codec-glow);
+  color: color-mix(in srgb, var(--_tint) 80%, #fff);
 }
 .mgs-codec-portrait__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--mgs-font-display);
-  font-size: var(--mgs-font-size-sm);
-  letter-spacing: var(--mgs-tracking-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: 10px;
+  letter-spacing: 0.14em;
   text-transform: var(--mgs-text-transform);
   color: var(--mgs-label);
 }
 
-@media (max-width: 520px) {
-  .mgs-codec__screen { grid-template-columns: 1fr 1fr; }
-  .mgs-codec__center { grid-column: 1 / -1; order: -1; }
+/* ================= MGS2: bracketed portraits, captions, boxed subtitles ================= */
+[data-mgs-theme="mgs2"] .mgs-codec {
+  padding: var(--mgs-space-3) var(--mgs-space-6);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--mgs-codec-bg) 80%, #000), var(--mgs-codec-bg));
+  border-left: 4px solid var(--mgs-frame);
+  border-right: 4px solid var(--mgs-frame);
+}
+[data-mgs-theme="mgs2"] .mgs-codec__screen {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr) minmax(0, 0.7fr);
+  gap: var(--mgs-space-4);
+  padding: var(--mgs-space-2) 0;
+  border-top: 1px solid var(--mgs-line);
+  border-bottom: 1px solid var(--mgs-line);
+}
+[data-mgs-theme="mgs2"] .mgs-codec--single .mgs-codec__screen { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr); }
+[data-mgs-theme="mgs2"] .mgs-codec__center {
+  grid-template-rows: auto 1fr auto;
+  gap: 2px;
+  padding: var(--mgs-space-1) var(--mgs-space-2);
+  border: 0;
+  border-left: 1px solid var(--mgs-line);
+  border-right: 1px solid var(--mgs-line);
+  outline: 0;
+  box-shadow: none;
+  background: transparent;
+}
+[data-mgs-theme="mgs2"] .mgs-codec__ptt {
+  justify-self: start;
+  width: auto;
+  padding: 0;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  background: none;
+  color: color-mix(in srgb, var(--_ink) 55%, var(--mgs-codec-bg));
+}
+[data-mgs-theme="mgs2"] .mgs-codec__ptt.is-on { color: var(--_ink); background: none; box-shadow: none; text-shadow: var(--mgs-codec-glow); }
+[data-mgs-theme="mgs2"] .mgs-codec__tuner { min-height: 72px; height: auto; border: 0; border-top: 1px solid var(--mgs-line); }
+[data-mgs-theme="mgs2"] .mgs-codec__signal {
+  inset: 4px 0 2px 2px;
+  gap: 2px;
+  clip-path: polygon(0 0, 100% 0, 100% 9%, 60% 10%, 38% 14%, 27% 22%, 21% 36%, 18% 60%, 17% 100%, 0 100%);
+  border-left: 2px solid color-mix(in srgb, var(--_ink) 70%, transparent);
+  padding-left: 2px;
+}
+[data-mgs-theme="mgs2"] .mgs-codec__bar.is-on { background: color-mix(in srgb, var(--_ink) 85%, transparent); box-shadow: none; }
+[data-mgs-theme="mgs2"] .mgs-codec__freq { right: 10%; bottom: 22%; font-size: clamp(16px, 5cqw, 26px); letter-spacing: 0.12em; }
+[data-mgs-theme="mgs2"] .mgs-codec__freq-ghost { visibility: hidden; }
+[data-mgs-theme="mgs2"] .mgs-codec__memory { display: none; }
+[data-mgs-theme="mgs2"] .mgs-codec__captions {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2px;
+  border-top: 1px solid var(--mgs-line);
+  font-family: var(--mgs-font-display);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--_ink) 55%, var(--mgs-codec-bg));
+}
+[data-mgs-theme="mgs2"] .mgs-codec__caption-send { display: none; }
+[data-mgs-theme="mgs2"] .mgs-codec__state { position: static; order: 9; font-size: 9px; text-align: right; }
+[data-mgs-theme="mgs2"] .mgs-codec__subtitles {
+  margin-top: var(--mgs-space-3);
+  padding: var(--mgs-space-3) var(--mgs-space-6);
+  border: 1px solid var(--mgs-line);
+  background: color-mix(in srgb, var(--mgs-codec-bg) 70%, #000);
+  min-height: 4.4em;
+}
+[data-mgs-theme="mgs2"] .mgs-codec-portrait__frame {
+  max-width: 120px;
+  aspect-ratio: 7 / 10;
+  border: 0;
+  box-shadow: none;
+  outline: 0;
+  background:
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top left / 10px 1px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top right / 10px 1px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top right / 1px 10px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom left / 10px 1px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom left / 1px 10px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom right / 10px 1px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom right / 1px 10px no-repeat,
+    radial-gradient(120% 80% at 50% 30%, color-mix(in srgb, var(--_tint) 50%, #000), color-mix(in srgb, var(--_tint) 20%, #000) 75%);
+}
+[data-mgs-theme="mgs2"] .mgs-codec-portrait.is-speaking .mgs-codec-portrait__frame { box-shadow: 0 0 12px color-mix(in srgb, var(--_tint) 45%, transparent); }
+[data-mgs-theme="mgs2"] .mgs-codec-portrait.is-no-signal .mgs-codec-portrait__frame { box-shadow: none; }
+
+/* ================= MGS3: single portrait over a meter band ================= */
+[data-mgs-theme="mgs3"] .mgs-codec {
+  padding: 0;
+  border: 1px solid var(--mgs-frame);
+  background: var(--mgs-codec-bg);
+}
+[data-mgs-theme="mgs3"] .mgs-codec__screen {
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "left . right" "center center center";
+  align-items: end;
+  gap: 0;
+  padding-top: var(--mgs-space-3);
+  background:
+    radial-gradient(90% 120% at 70% 0%, color-mix(in srgb, var(--mgs-frame) 22%, transparent), transparent 70%),
+    color-mix(in srgb, var(--mgs-codec-bg) 55%, var(--mgs-line));
+}
+[data-mgs-theme="mgs3"] .mgs-codec--single .mgs-codec__screen { grid-template-columns: auto 1fr auto; }
+[data-mgs-theme="mgs3"] .mgs-codec__left { grid-area: left; padding: 0 var(--mgs-space-6) var(--mgs-space-2); }
+[data-mgs-theme="mgs3"] .mgs-codec__right { grid-area: right; padding: 0 var(--mgs-space-6) var(--mgs-space-2); }
+[data-mgs-theme="mgs3"] .mgs-codec__pager { font-family: var(--mgs-font); font-weight: 700; font-size: 10px; color: var(--mgs-ink); }
+[data-mgs-theme="mgs3"] .mgs-codec__center {
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--mgs-codec-bg) 80%, #000);
+}
+[data-mgs-theme="mgs3"] .mgs-codec__ptt,
+[data-mgs-theme="mgs3"] .mgs-codec__memory,
+[data-mgs-theme="mgs3"] .mgs-codec__freq-ghost { display: none; }
+[data-mgs-theme="mgs3"] .mgs-codec__tuner { width: 100%; min-height: 0; border: 0; overflow: visible; display: flex; justify-content: center; }
+[data-mgs-theme="mgs3"] .mgs-codec__signal {
+  position: absolute;
+  inset: auto 18% -9px 18%;
+  height: 8px;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 3px;
+  clip-path: none;
+  align-items: flex-end;
+}
+[data-mgs-theme="mgs3"] .mgs-codec__bar { flex: 1; height: 3px; background: color-mix(in srgb, var(--_ink) 22%, transparent); }
+[data-mgs-theme="mgs3"] .mgs-codec__bar.is-on { height: 6px; background: color-mix(in srgb, var(--_ink) 75%, transparent); box-shadow: none; }
+[data-mgs-theme="mgs3"] .mgs-codec__freq { position: static; font-size: 17px; letter-spacing: 0.04em; padding-top: 2px; }
+[data-mgs-theme="mgs3"] .mgs-codec__freq-value { position: static; text-shadow: none; }
+[data-mgs-theme="mgs3"] .mgs-codec__meter {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border-bottom: 2px solid color-mix(in srgb, var(--_ink) 65%, transparent);
+}
+[data-mgs-theme="mgs3"] .mgs-codec__captions {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 10cqw, 72px);
+  width: 100%;
+  padding: 2px 0 3px;
+  font-family: var(--mgs-font);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--_ink) 62%, var(--mgs-codec-bg));
+}
+[data-mgs-theme="mgs3"] .mgs-codec__state { position: absolute; right: var(--mgs-space-3); top: 4px; bottom: auto; left: auto; font-size: 9px; }
+[data-mgs-theme="mgs3"] .mgs-codec__subtitles {
+  margin: 0;
+  padding: var(--mgs-space-3) 22% var(--mgs-space-4);
+  min-height: 5.2em;
+  background: var(--mgs-codec-bg);
+  font-size: var(--mgs-font-size-lg);
+  line-height: 1.2;
+}
+[data-mgs-theme="mgs3"] .mgs-codec-portrait { width: 76px; }
+[data-mgs-theme="mgs3"] .mgs-codec-portrait__frame {
+  aspect-ratio: 5 / 7;
+  border: 2px solid color-mix(in srgb, var(--_tint) 75%, transparent);
+  box-shadow: 0 0 0 1px #000;
+  filter: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--_tint) 55%, #000), color-mix(in srgb, var(--_tint) 28%, #000));
+}
+[data-mgs-theme="mgs3"] .mgs-codec-portrait__static { opacity: 0.35; animation: none; }
+[data-mgs-theme="mgs3"] .mgs-codec-portrait.is-speaking .mgs-codec-portrait__frame { box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--_tint); animation: none; filter: none; }
+[data-mgs-theme="mgs3"] .mgs-codec-portrait__name { font-size: 10px; letter-spacing: 0.04em; color: var(--mgs-ink); }
+
+@container (max-width: 380px) {
+  .mgs-codec__ptt, .mgs-codec__memory { width: 80%; letter-spacing: 0.1em; }
+  .mgs-codec__tuner { min-height: 60px; }
+  .mgs-codec__freq { font-size: 15px; right: 4px; }
+  .mgs-codec { padding: var(--mgs-space-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mgs-codec__call,
+  .mgs-codec-portrait__static,
+  .mgs-codec-portrait.is-speaking .mgs-codec-portrait__frame { animation: none; }
 }

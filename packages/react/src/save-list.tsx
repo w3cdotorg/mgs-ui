@@ -87,6 +87,7 @@ export function SaveList({
     <div
       role="listbox"
       aria-label={label}
+      tabIndex={-1}
       className={cn('mgs-save-list', className)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

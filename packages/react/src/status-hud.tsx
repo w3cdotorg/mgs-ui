@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { cn } from './lib/utils'
 import { ItemSlot, type InventoryItem } from './item-selector'
+import { LifeBar } from './life-bar'
 
 export interface StatusHUDProps extends React.HTMLAttributes<HTMLDivElement> {
   life: number
@@ -9,51 +10,26 @@ export interface StatusHUDProps extends React.HTMLAttributes<HTMLDivElement> {
   secondary?: number
   secondaryMax?: number
   secondaryLabel?: string
-  /** Callsign shown above the gauge. */
+  /** Flavour of the second gauge (default 'o2'). 'stamina' stacks a segmented bar under LIFE. */
+  secondaryVariant?: 'o2' | 'stamina'
+  /** Gauge caption: "Life" by default, or a callsign. */
   name?: React.ReactNode
+  /** Equipped weapon. `null` shows the empty box, `undefined` hides the slot. */
   weapon?: InventoryItem | null
+  /** Equipped item. `null` shows the empty box, `undefined` hides the slot. */
   item?: InventoryItem | null
   /** Corner placement when used as an overlay (adds absolute positioning). */
   corner?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 }
 
-function HudGauge({
-  label,
-  value,
-  max,
-  kind,
-}: {
-  label: string
-  value: number
-  max: number
-  kind: 'life' | 'secondary'
-}) {
-  const pct = Math.max(0, Math.min(100, (value / max) * 100))
-  const low = kind === 'life' && pct <= 25
-  return (
-    <div className={cn('mgs-status-hud__gauge', `mgs-status-hud__gauge--${kind}`, low && 'is-low')}>
-      <span className="mgs-status-hud__gauge-label">{label}</span>
-      <div
-        className="mgs-status-hud__track"
-        role="meter"
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={max}
-        aria-valuenow={value}
-      >
-        <div className="mgs-status-hud__fill" style={{ width: `${pct}%` }} />
-      </div>
-    </div>
-  )
-}
-
-/** Composite game HUD: life gauge (+ optional O2/stamina), weapon and item slots. */
+/** Composite game HUD: LIFE gauge (+ optional O2 / stamina) with the equipped item and weapon boxes. */
 export function StatusHUD({
   life,
   maxLife = 100,
   secondary,
   secondaryMax = 100,
-  secondaryLabel = 'O2',
+  secondaryLabel,
+  secondaryVariant = 'o2',
   name = 'Life',
   weapon,
   item,
@@ -61,22 +37,36 @@ export function StatusHUD({
   className,
   ...rest
 }: StatusHUDProps) {
+  const label2 = secondaryLabel ?? (secondaryVariant === 'stamina' ? 'Stamina' : 'O2')
   return (
     <div className={cn('mgs-status-hud', corner && `mgs-status-hud--${corner}`, className)} {...rest}>
       <div className="mgs-status-hud__gauges">
-        <HudGauge label={typeof name === 'string' ? name : 'Life'} value={life} max={maxLife} kind="life" />
-        {secondary != null && <HudGauge label={secondaryLabel} value={secondary} max={secondaryMax} kind="secondary" />}
+        <LifeBar value={life} max={maxLife} label={name} />
+        {secondary != null && (
+          <LifeBar
+            value={secondary}
+            max={secondaryMax}
+            variant={secondaryVariant}
+            label={label2}
+            hideLabel={secondaryVariant === 'stamina'}
+            ghost={false}
+          />
+        )}
       </div>
-      <div className="mgs-status-hud__slots">
-        <div className="mgs-status-hud__slot">
-          <span className="mgs-status-hud__slot-label">Weapon</span>
-          <ItemSlot item={weapon} showName size="sm" />
+      {(item !== undefined || weapon !== undefined) && (
+        <div className="mgs-status-hud__slots">
+          {item !== undefined && (
+            <div className="mgs-status-hud__slot" role="group" aria-label="Item">
+              <ItemSlot item={item} emptyLabel="No item" size="sm" />
+            </div>
+          )}
+          {weapon !== undefined && (
+            <div className="mgs-status-hud__slot" role="group" aria-label="Weapon">
+              <ItemSlot item={weapon} emptyLabel="No weapon" size="sm" />
+            </div>
+          )}
         </div>
-        <div className="mgs-status-hud__slot">
-          <span className="mgs-status-hud__slot-label">Item</span>
-          <ItemSlot item={item} showName size="sm" />
-        </div>
-      </div>
+      )}
     </div>
   )
 }

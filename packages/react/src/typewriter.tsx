@@ -81,6 +81,9 @@ export function Typewriter({
   }
 
   return (
+    // Skippable text, not a control: it stays plain text for assistive tech (which already
+    // gets the full line) and only takes a temporary tab stop while it is still typing.
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <span
       className={cn('mgs-typewriter', done && 'is-done', className)}
       tabIndex={skippable && !done ? 0 : undefined}

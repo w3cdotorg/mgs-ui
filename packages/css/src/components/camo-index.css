@@ -1,0 +1,46 @@
+/* CamoIndex — pattern names, swatch and camouflage percentage */
+.mgs-camo-index {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "names swatch" "names value";
+  align-items: end;
+  column-gap: var(--mgs-space-2);
+  color: var(--mgs-ink);
+  font-family: var(--mgs-font);
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+}
+.mgs-camo-index__names {
+  grid-area: names;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 12px;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mgs-camo-index__swatch {
+  grid-area: swatch;
+  justify-self: start;
+  width: 34px;
+  height: 22px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mgs-ink) 40%, transparent);
+}
+.mgs-camo-index__swatch > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mgs-camo-index__value { grid-area: value; display: flex; align-items: baseline; justify-content: flex-end; margin-top: -6px; white-space: nowrap; }
+.mgs-camo-index__number { font-size: 19px; line-height: 1; letter-spacing: 0.02em; }
+.mgs-camo-index__unit { font-size: 11px; margin-left: 1px; }
+.mgs-camo-index__arrow { margin-right: 2px; font-size: 11px; color: var(--mgs-danger); }
+.mgs-camo-index.is-negative .mgs-camo-index__number { color: var(--mgs-danger); }
+/* earlier eras: draw it as a small boxed readout */
+[data-mgs-theme="mgs1"] .mgs-camo-index__names,
+[data-mgs-theme="mgs2"] .mgs-camo-index__names {
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}

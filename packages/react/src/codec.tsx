@@ -64,6 +64,7 @@ export interface CodecProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   /** Frequency, e.g. 140.85 or "140.85". */
   frequency: number | string
   left?: CodecParty
+  /** Second party. Omit for a single-portrait call (the MGS3 layout expects one portrait). */
   right?: CodecParty
   /** Which side is talking. */
   speaker?: 'left' | 'right' | null
@@ -72,11 +73,22 @@ export interface CodecProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   signal?: number
   /** Play ring / open sounds on status change (default true). */
   sound?: boolean
+  /** Small pager caption under the left portrait, e.g. "02/04". */
+  pager?: React.ReactNode
   /** Subtitle area content (e.g. <Subtitle/> or <Typewriter/>). */
   children?: React.ReactNode
 }
 
-/** Radio-call screen: two portraits, central frequency readout, subtitles below. */
+const SIGNAL_ROWS = 8
+/** The two top rows are the unlit header of the meter; signal fills the rows below. */
+const SIGNAL_LIVE_ROWS = 6
+
+/**
+ * Radio-call screen: portraits, tuner (signal bars + frequency readout) and subtitles.
+ * The layout follows the active theme: twin tall portraits around a framed tuner (mgs1),
+ * bracketed portraits with a separate subtitle box (mgs2), or a single portrait over a
+ * meter band (mgs3).
+ */
 export function Codec({
   frequency,
   left,
@@ -85,6 +97,7 @@ export function Codec({
   status = 'connected',
   signal,
   sound = true,
+  pager,
   className,
   children,
   ...rest
@@ -106,50 +119,73 @@ export function Codec({
   }, [status])
 
   const freq = typeof frequency === 'number' ? frequency.toFixed(2) : frequency
-  const bars = signal ?? (status === 'connected' ? 5 : status === 'ringing' ? 3 : 0)
+  const bars = Math.max(0, Math.min(5, signal ?? (status === 'connected' ? 5 : status === 'ringing' ? 3 : 0)))
+  const lit = Math.round((bars / 5) * SIGNAL_LIVE_ROWS)
   const connected = status === 'connected'
+  // In single-portrait calls the missing side is simply not rendered.
+  const single = right === undefined && left !== undefined
 
   return (
     <div
-      className={cn('mgs-codec', `mgs-codec--${status}`, className)}
+      className={cn('mgs-codec', `mgs-codec--${status}`, single && 'mgs-codec--single', className)}
       role="group"
       aria-label={`Codec ${freq}`}
       {...rest}
     >
       <div className="mgs-codec__screen">
-        <CodecPortrait
-          className="mgs-codec__left"
-          name={left?.name}
-          portrait={left?.portrait}
-          speaking={connected && speaker === 'left'}
-          noSignal={!left}
-          variant={0}
-        />
+        <div className="mgs-codec__party mgs-codec__left">
+          <CodecPortrait
+            name={left?.name}
+            portrait={left?.portrait}
+            speaking={connected && speaker === 'left'}
+            noSignal={!left}
+            variant={0}
+          />
+          {pager != null && (
+            <div className="mgs-codec__pager">
+              <span aria-hidden="true">◄</span> {pager} <span aria-hidden="true">►</span>
+            </div>
+          )}
+        </div>
         <div className="mgs-codec__center">
-          <div className="mgs-codec__labels">
-            <span className={cn('mgs-codec__ptt', connected && 'is-on')}>PTT</span>
-            <span className="mgs-codec__memory">Memory</span>
+          <div className={cn('mgs-codec__ptt', connected && speaker != null && 'is-on')}>PTT</div>
+          <div className="mgs-codec__tuner">
+            <div className="mgs-codec__signal" aria-label={`Signal ${bars} of 5`} role="img">
+              {Array.from({ length: SIGNAL_ROWS }, (_, i) => (
+                <span key={i} className={cn('mgs-codec__bar', SIGNAL_ROWS - i <= lit && 'is-on')} />
+              ))}
+            </div>
+            <div className="mgs-codec__freq">
+              <span className="mgs-codec__freq-ghost" aria-hidden="true">
+                {freq.replace(/\d/g, '8')}
+              </span>
+              <span className="mgs-codec__freq-value" aria-live="polite">
+                {freq}
+              </span>
+            </div>
           </div>
-          <div className="mgs-codec__signal" aria-label={`Signal ${bars} of 5`} role="img">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <span key={n} className={cn('mgs-codec__bar', n <= bars && 'is-on')} style={{ height: `${n * 20}%` }} />
-            ))}
-          </div>
-          <div className="mgs-codec__freq" aria-live="polite">
-            {freq}
+          <div className="mgs-codec__meter" aria-hidden="true" />
+          <div className="mgs-codec__memory">Memory</div>
+          <div className="mgs-codec__captions" aria-hidden="true">
+            <span>▼Mem.</span>
+            <span className="mgs-codec__caption-send">◄Send</span>
+            <span>◄ Tune ►</span>
           </div>
           <div className="mgs-codec__state">
             {status === 'ringing' ? <span className="mgs-codec__call">Call</span> : status === 'idle' ? 'Standby' : 'Connected'}
           </div>
         </div>
-        <CodecPortrait
-          className="mgs-codec__right"
-          name={right?.name}
-          portrait={right?.portrait}
-          speaking={connected && speaker === 'right'}
-          noSignal={!right || status === 'ringing'}
-          variant={1}
-        />
+        {!single && (
+          <div className="mgs-codec__party mgs-codec__right">
+            <CodecPortrait
+              name={right?.name}
+              portrait={right?.portrait}
+              speaking={connected && speaker === 'right'}
+              noSignal={!right || status === 'ringing'}
+              variant={1}
+            />
+          </div>
+        )}
       </div>
       {children != null && <div className="mgs-codec__subtitles">{children}</div>}
     </div>
