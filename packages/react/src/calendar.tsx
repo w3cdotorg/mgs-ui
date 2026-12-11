@@ -88,6 +88,8 @@ export function Calendar({
       return
     }
     if (selectedProp === undefined) setInnerSelected(d)
+    // Picking a day of a neighbouring month re-lays the grid out: keep keyboard focus on that day.
+    if (d.getMonth() !== focused.getMonth()) shouldFocus.current = true
     setFocused(d)
     play('confirm')
     onSelect?.(d)
@@ -166,7 +168,9 @@ export function Calendar({
                       )}
                       onClick={() => select(d)}
                       onFocus={() => {
-                        if (!isFocused) setFocused(d)
+                        // Not for days of a neighbouring month: switching month on pointer-down would move
+                        // the pressed button away before its click fires. The click handler follows instead.
+                        if (!isFocused && !outside) setFocused(d)
                       }}
                     >
                       {d.getDate()}

@@ -5,3 +5,4 @@ dist
 .vite
 references/*
 !references/README.md
+coverage

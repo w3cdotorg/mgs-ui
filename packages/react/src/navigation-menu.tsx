@@ -104,6 +104,8 @@ export const NavigationMenuTrigger = React.forwardRef<HTMLButtonElement, React.B
     const item = React.useContext(NavItemCtx)!
     const { play } = useSound()
     const open = nav.openValue === item.value
+    // A mouse opens the panel on hover; the click that follows must not toggle it closed again.
+    const openedByHover = React.useRef(false)
     return (
       <button
         ref={(node) => {
@@ -119,12 +121,20 @@ export const NavigationMenuTrigger = React.forwardRef<HTMLButtonElement, React.B
         className={cn('mgs-nav-menu__trigger', className)}
         onClick={(e) => {
           onClick?.(e)
+          if (open && openedByHover.current) {
+            openedByHover.current = false
+            return
+          }
+          openedByHover.current = false
           if (!open) play('open')
           nav.setOpenValue(open ? null : item.value)
         }}
         onPointerEnter={(e) => {
           onPointerEnter?.(e)
-          if (e.pointerType === 'mouse' && !open) nav.setOpenValue(item.value)
+          if (e.pointerType === 'mouse' && !open) {
+            openedByHover.current = true
+            nav.setOpenValue(item.value)
+          }
         }}
         onKeyDown={(e) => {
           onKeyDown?.(e)

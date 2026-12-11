@@ -124,6 +124,8 @@ export function Combobox({
         }}
         onClick={openList}
         onKeyDown={(e) => {
+          // Typing while closed starts a fresh query instead of appending to the selected label.
+          if (!open && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) openList()
           if (e.key === 'ArrowDown') {
             e.preventDefault()
             if (!open) openList()

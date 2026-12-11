@@ -47,7 +47,7 @@ export function Progress({
         aria-labelledby={label ? labelId : undefined}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-valuenow={indeterminate ? undefined : value}
+        aria-valuenow={indeterminate ? undefined : Math.min(max, Math.max(0, value))}
         aria-busy={indeterminate || undefined}
         className={cn('mgs-progress__track', !!segments && 'mgs-progress__track--segmented')}
       >
