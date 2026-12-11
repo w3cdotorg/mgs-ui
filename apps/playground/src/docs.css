@@ -138,3 +138,7 @@ a { color: var(--mgs-accent); }
   .docs-sidebar { position: static; max-height: none; }
   .docs-theme-trigger { min-width: 220px; }
 }
+
+/* Demos never push the stage wider than the page. */
+.docs-demo-stage > * { max-width: 100%; min-width: 0; }
+.demo-row > *, .demo-col > * { max-width: 100%; }

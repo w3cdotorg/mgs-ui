@@ -245,7 +245,7 @@ export const demos: Demo[] = [
         <Avatar><AvatarFallback>HQ</AvatarFallback></Avatar>
         <Avatar size="lg" shape="portrait"><AvatarFallback><Silhouette /></AvatarFallback></Avatar>
         <Avatar size="lg">
-          <AvatarImage src="/does-not-exist.png" alt="" />
+          <AvatarImage src="data:image/png;base64,AA==" alt="" />
           <AvatarFallback><Silhouette /></AvatarFallback>
         </Avatar>
       </div>
@@ -267,7 +267,7 @@ export const demos: Demo[] = [
         <Input placeholder="Invalid" invalid defaultValue="???" />
         <InputGroup>
           <InputGroupAddon>FREQ</InputGroupAddon>
-          <Input defaultValue="141.12" />
+          <Input defaultValue="141.12" aria-label="Frequency" />
           <InputGroupAddon>MHz</InputGroupAddon>
         </InputGroup>
         <Textarea placeholder="Transmission log…" rows={3} />
@@ -276,7 +276,7 @@ export const demos: Demo[] = [
     code: `<Input placeholder="Codename" />
 <InputGroup>
   <InputGroupAddon>FREQ</InputGroupAddon>
-  <Input defaultValue="141.12" />
+  <Input defaultValue="141.12" aria-label="Frequency" />
   <InputGroupAddon>MHz</InputGroupAddon>
 </InputGroup>
 <Textarea placeholder="Transmission log…" />`,

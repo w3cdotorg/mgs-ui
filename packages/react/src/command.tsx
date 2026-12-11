@@ -231,7 +231,7 @@ export const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(fu
 export function CommandSeparator({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   const { search } = useCommand()
   if (search) return null
-  return <div role="separator" className={cn('mgs-menu__separator', className)} {...rest} />
+  return <div role="none" aria-hidden="true" className={cn('mgs-menu__separator', className)} {...rest} />
 }
 
 export function CommandShortcut({ className, ...rest }: React.HTMLAttributes<HTMLSpanElement>) {

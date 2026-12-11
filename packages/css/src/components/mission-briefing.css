@@ -69,7 +69,7 @@
 .mgs-mission__stamp {
   position: absolute;
   right: var(--mgs-space-4);
-  top: var(--mgs-space-4);
+  bottom: var(--mgs-space-4);
   padding: 2px var(--mgs-space-2);
   border: 3px double var(--mgs-danger);
   color: var(--mgs-danger);

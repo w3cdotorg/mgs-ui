@@ -291,5 +291,5 @@ export function SelectLabel({ className, ...rest }: React.HTMLAttributes<HTMLDiv
 export function SelectSeparator({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   const collecting = React.useContext(CollectCtx)
   if (collecting) return null
-  return <div role="separator" className={cn('mgs-menu__separator', className)} {...rest} />
+  return <div role="none" aria-hidden="true" className={cn('mgs-menu__separator', className)} {...rest} />
 }

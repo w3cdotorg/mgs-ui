@@ -54,7 +54,6 @@ export const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(fu
     <div
       ref={ref}
       role="group"
-      aria-orientation={orientation}
       className={cn('mgs-button-group', orientation === 'vertical' && 'mgs-button-group--vertical', className)}
       {...rest}
     />
