@@ -24,8 +24,8 @@
 }
 .mgs-radar__frame {
   fill: none;
-  stroke: color-mix(in srgb, var(--mgs-radar-line) 35%, var(--mgs-line));
-  stroke-width: 0.8;
+  stroke: color-mix(in srgb, var(--mgs-radar-line) 22%, #000);
+  stroke-width: 1.2;
 }
 .mgs-radar__sweep {
   transform-origin: 50px 50px;

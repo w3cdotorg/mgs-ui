@@ -70,7 +70,6 @@
 .mgs-menu__item:focus .mgs-menu__shortcut,
 .mgs-menu__item[data-highlighted] .mgs-menu__shortcut {
   color: inherit;
-  opacity: 0.75;
 }
 .mgs-menu__item:focus .mgs-menu__check,
 .mgs-menu__item[data-highlighted] .mgs-menu__check {

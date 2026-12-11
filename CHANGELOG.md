@@ -10,3 +10,4 @@ Both packages are always released together under the same version.
 - Base, form, overlay, menu, navigation and data components, plus tactical components
   (codec, radar, alert status, item selector, HUD, survival viewer...).
 - Synthesized sound effects (`SoundProvider`, `useSound`).
+- Themes tuned side by side against reference captures of each game's codec, HUD and menus.

@@ -22,6 +22,7 @@ import {
   OptionMenu,
   OptionRow,
   PauseOverlay,
+  TitleScreen,
   Radar,
   type RadarEnemy,
   SaveList,
@@ -444,6 +445,23 @@ function SaveDemo() {
   )
 }
 
+function TitleScreenDemo() {
+  const [started, setStarted] = React.useState(0)
+  return (
+    <div className="demo-col" style={{ width: '100%' }}>
+      <TitleScreen
+        kicker="Tactical espionage UI"
+        title="Glass Heron"
+        footer="Fan-made demo screen"
+        onStart={() => setStarted((n) => n + 1)}
+      />
+      <p className="mgs-dim" aria-live="polite">
+        {started ? `Start pressed ${started}×` : 'Press the prompt (or Enter on it).'}
+      </p>
+    </div>
+  )
+}
+
 export const demos: Demo[] = [
   {
     id: 'codec',
@@ -563,6 +581,20 @@ export const demos: Demo[] = [
 />
 <CamoIndex value={85} uniform="Woodland" face="Stripe" swatch={CAMO_PATTERNS.woodland} />
 <PauseOverlay open={paused} location="Cargo dock" />`,
+  },
+  {
+    id: 'title-screen',
+    name: 'Title Screen',
+    group: 'Tactical',
+    description:
+      'Attract screen: your own title over a CSS-only backdrop of scrolling data lines, with a blinking prompt. Pass `onStart` to make the prompt a button.',
+    render: () => <TitleScreenDemo />,
+    code: `<TitleScreen
+  kicker="Tactical espionage UI"
+  title="Glass Heron"
+  footer="Fan-made demo screen"
+  onStart={() => start()}
+/>`,
   },
   {
     id: 'option-menu',

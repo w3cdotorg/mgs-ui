@@ -55,6 +55,11 @@
   font-variant-numeric: tabular-nums;
   color: var(--mgs-ink-dim);
 }
+/* The field viewer sets names and values in the regular weight. */
+[data-mgs-theme='mgs3'] .mgs-camo-list__row,
+[data-mgs-theme='mgs3'] .mgs-camo-list__value {
+  font-weight: 400;
+}
 .mgs-camo-list__check {
   display: grid;
   place-items: center;

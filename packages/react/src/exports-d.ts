@@ -49,3 +49,5 @@ export type { CamoListProps, CamoEntry } from './camo-list'
 
 export { CureStatus } from './cure-status'
 export type { CureStatusProps } from './cure-status'
+export { TitleScreen } from './title-screen'
+export type { TitleScreenProps } from './title-screen'

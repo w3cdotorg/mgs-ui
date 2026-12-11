@@ -2,7 +2,7 @@
  * Unofficial fan-made tactical-espionage UI kit. Not affiliated with Konami.
  *
  * Three era themes, switched with the data-mgs-theme attribute on any element:
- *   data-mgs-theme="mgs1"  1998 PS1: mint-on-black codec, wide square caps, 7-segment readouts (default)
+ *   data-mgs-theme="mgs1"  1998 PS1: mint-on-black codec, heavy wide caps, 7-segment readouts (default)
  *   data-mgs-theme="mgs2"  2001 PS2: desaturated steel-teal frames, translucent panels, chamfered corners
  *   data-mgs-theme="mgs3"  2004 PS2: olive drab field viewer, cream selection bars, plain bold caps
  *
@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: 'MGS Wide';
-  src: url('../fonts/michroma-latin-400-normal.woff2') format('woff2');
+  src: url('../fonts/days-one-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -74,8 +74,8 @@
   --mgs-accent: #9fe3cf;
   --mgs-accent-ink: #06201a;
   --mgs-accent-soft: rgba(159, 227, 207, 0.16);
-  --mgs-select-bg: #c7ede6; /* selected menu row */
-  --mgs-select-ink: #0b2a24;
+  --mgs-select-bg: #357a69; /* selected menu row: lit mint with light text, as in the option menu */
+  --mgs-select-ink: #ffffff;
   --mgs-danger: #ff5a6e;
   --mgs-warning: #e2d04a;
   --mgs-success: #5fe0a0;
@@ -103,11 +103,11 @@
 
   /* Type */
   --mgs-font: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --mgs-font-display: 'MGS Wide', 'Michroma', 'Eurostile', 'MGS Sans', sans-serif;
+  --mgs-font-display: 'MGS Wide', 'Days One', 'Eurostile', 'MGS Sans', sans-serif;
   --mgs-font-mono: 'MGS Mono', 'Share Tech Mono', ui-monospace, monospace;
   --mgs-font-digits: 'MGS Segment', 'MGS Mono', ui-monospace, monospace;
   --mgs-font-stencil: 'MGS Stencil', 'MGS Wide', sans-serif;
-  --mgs-font-weight-display: 400;
+  --mgs-font-weight-display: 400; /* Days One is a single heavy cut */
   --mgs-font-size: 16px;
   --mgs-font-size-sm: 13px;
   --mgs-font-size-lg: 19px;

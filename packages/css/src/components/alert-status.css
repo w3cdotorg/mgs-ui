@@ -4,18 +4,23 @@
   --_ink: color-mix(in srgb, #000 76%, var(--mgs-o2));
   --_band: color-mix(in srgb, #000 84%, var(--mgs-o2));
   display: inline-grid;
-  width: 190px;
+  width: 200px;
   max-width: 100%;
   color: var(--_ink);
-  background: color-mix(in srgb, var(--_c) 62%, transparent);
-  border: 2px solid color-mix(in srgb, var(--_c) 80%, #000);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, 0.07) 3px 4px),
+    color-mix(in srgb, var(--_c) 62%, transparent);
+  border: 3px solid var(--_band);
   box-shadow: 0 0 0 1px #000;
   overflow: hidden;
 }
 .mgs-alert-status--evasion {
   --_c: var(--mgs-warning);
   --_ink: color-mix(in srgb, #000 74%, var(--mgs-success));
-  --_band: color-mix(in srgb, var(--mgs-warning) 80%, #fff);
+  --_band: color-mix(in srgb, #000 45%, var(--mgs-success));
+}
+.mgs-alert-status--evasion .mgs-alert-status__label {
+  color: color-mix(in srgb, var(--mgs-warning) 70%, #fff);
 }
 .mgs-alert-status--caution {
   --_c: color-mix(in srgb, var(--mgs-warning) 55%, var(--mgs-info));
@@ -33,7 +38,7 @@
   padding: 1px var(--mgs-space-2);
   background: var(--_band);
   border-bottom: 2px solid color-mix(in srgb, var(--_c) 80%, #000);
-  text-align: right;
+  text-align: center;
 }
 .mgs-alert-status--clear .mgs-alert-status__header {
   background: none;
@@ -43,13 +48,11 @@
 .mgs-alert-status__label {
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: 15px;
-  letter-spacing: 0.1em;
+  font-size: 19px;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--_c);
-}
-.mgs-alert-status--evasion .mgs-alert-status__label {
-  color: var(--_ink);
 }
 .mgs-alert-status--clear .mgs-alert-status__label {
   color: inherit;
@@ -73,8 +76,8 @@
 .mgs-alert-mark,
 .mgs-alert-status__glyph {
   flex: none;
-  width: 34px;
-  height: 28px;
+  width: 56px;
+  height: 40px;
 }
 .mgs-alert-mark__burst {
   fill: var(--_ink);
@@ -92,8 +95,15 @@
 }
 .mgs-alert-status__lines > i {
   display: block;
-  height: 2px;
-  background: var(--_ink);
+  height: 3px;
+  /* broken "data" dashes rather than solid rules */
+  background: repeating-linear-gradient(
+    to right,
+    var(--_ink) 0 14px,
+    transparent 14px 17px,
+    var(--_ink) 17px 23px,
+    transparent 23px 26px
+  );
   opacity: 0.85;
 }
 .mgs-alert-status__lines > i:nth-child(2) {
@@ -113,9 +123,9 @@
   border-bottom: 2px solid var(--_ink);
   font-family: var(--mgs-font-digits);
   font-weight: 700;
-  font-size: 34px;
+  font-size: 46px;
   line-height: 1;
-  text-align: right;
+  text-align: center;
   white-space: nowrap;
 }
 .mgs-alert-status__ghost {
@@ -125,6 +135,7 @@
 .mgs-alert-status__value {
   position: absolute;
   inset: 4px 0;
+  text-align: center;
 }
 [data-mgs-theme='mgs3'] .mgs-alert-status__ghost {
   visibility: hidden;

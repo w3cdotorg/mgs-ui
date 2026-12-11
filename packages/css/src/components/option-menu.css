@@ -21,7 +21,7 @@
   padding: 3px var(--mgs-space-6);
   text-align: center;
   background: var(--mgs-label);
-  color: var(--mgs-select-ink);
+  color: var(--mgs-accent-ink);
   font-size: var(--mgs-font-size);
 }
 .mgs-option-menu__rows {

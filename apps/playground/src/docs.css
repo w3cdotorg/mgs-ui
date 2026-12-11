@@ -366,13 +366,11 @@ code {
   overflow: visible;
 }
 /* Demos never push the stage wider than the page. */
-.docs-demo-stage > * {
+/* Demos never push the stage wider than the page. :where() keeps the specificity at zero so a
+ * component's own max-width still wins. */
+:where(.docs-demo-stage, .demo-row, .demo-col) > * {
   max-width: 100%;
   min-width: 0;
-}
-.demo-row > *,
-.demo-col > * {
-  max-width: 100%;
 }
 .demo-row {
   display: flex;

@@ -6,11 +6,11 @@ An **unofficial, fan-made** UI kit for React 19 and plain CSS, inspired by the t
 menus, codec screens and HUDs of the _Metal Gear Solid_ series. A game selector switches between
 three era themes:
 
-| Theme  | Game (inspiration)           | Look                                                      |
-| ------ | ---------------------------- | --------------------------------------------------------- |
-| `mgs1` | Metal Gear Solid (PS1, 1998) | Mint-on-black codec, wide square caps, 7-segment readouts |
-| `mgs2` | MGS2: Sons of Liberty (2001) | Steel-teal frames, translucent chamfered panels           |
-| `mgs3` | MGS3: Snake Eater (2004)     | Olive drab field viewer, cream selection bars             |
+| Theme  | Game (inspiration)           | Look                                                     |
+| ------ | ---------------------------- | -------------------------------------------------------- |
+| `mgs1` | Metal Gear Solid (PS1, 1998) | Mint-on-black codec, heavy wide caps, 7-segment readouts |
+| `mgs2` | MGS2: Sons of Liberty (2001) | Steel-teal frames, translucent chamfered panels          |
+| `mgs3` | MGS3: Snake Eater (2004)     | Olive drab field viewer, cream selection bars            |
 
 Structure and approach follow [materia-ui](https://github.com/bruceblay/materia-ui) (the FF7 equivalent).
 

@@ -1,18 +1,21 @@
 /* LifeBar — LIFE / O2 / STAMINA gauge.
- * mgs1 / mgs2: a small caption tab followed by a slim bar. mgs3: name above a thin pale bar. */
+ * mgs1 / mgs2: a dark-framed bar with the caption box hanging over its lower-left corner.
+ * mgs3: name above a thin pale bar. */
 .mgs-life-bar {
   --_start: var(--mgs-life-start);
   --_end: var(--mgs-life-end);
   --_segments: 1;
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(60px, 1fr) auto;
+  grid-template-columns: minmax(60px, 1fr) auto;
   align-items: center;
   gap: 0;
   width: 100%;
   max-width: 260px;
+  padding-bottom: 8px; /* room for the hanging caption */
 }
 .mgs-life-bar--no-label {
-  grid-template-columns: minmax(60px, 1fr) auto;
+  padding-bottom: 0;
 }
 .mgs-life-bar--o2 {
   --_start: color-mix(in srgb, var(--mgs-o2) 55%, var(--mgs-bg));
@@ -27,37 +30,30 @@
   --_end: var(--mgs-life-low);
 }
 .mgs-life-bar__label {
-  position: relative;
-  padding: 1px 6px 1px 12px;
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+  top: 5px;
+  padding: 0 5px 0 4px;
   color: var(--mgs-ink);
-  background: color-mix(in srgb, var(--mgs-bg) 80%, #000);
+  background: color-mix(in srgb, var(--mgs-bg) 55%, #000);
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: 10px;
-  line-height: 1.3;
+  font-size: 11px;
+  line-height: 1.15;
   letter-spacing: 0.06em;
   text-transform: var(--mgs-text-transform);
   white-space: nowrap;
-}
-/* coloured cap on the left of the caption tab */
-.mgs-life-bar__label::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 7px;
-  background: linear-gradient(to bottom, var(--_end), var(--_start));
 }
 .mgs-life-bar.is-low .mgs-life-bar__label {
   color: var(--mgs-life-low);
 }
 .mgs-life-bar__track {
   position: relative;
-  height: 9px;
+  height: 12px;
   background: color-mix(in srgb, var(--mgs-bg) 70%, #000);
-  border: 1px solid color-mix(in srgb, var(--mgs-bg) 60%, #000);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--_end) 22%, transparent);
+  border: 2px solid color-mix(in srgb, var(--mgs-bg) 45%, #000);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--_end) 18%, transparent);
   overflow: hidden;
 }
 .mgs-life-bar__ghost,
@@ -106,6 +102,7 @@
 
 /* MGS3: name above a thin pale bar */
 [data-mgs-theme='mgs3'] .mgs-life-bar {
+  padding-bottom: 0;
   grid-template-columns: 1fr auto;
   grid-template-areas: 'label value' 'track track';
   row-gap: 1px;
@@ -115,14 +112,12 @@
 }
 [data-mgs-theme='mgs3'] .mgs-life-bar__label {
   grid-area: label;
+  position: static;
   padding: 0;
   background: none;
   font-size: 11px;
   letter-spacing: 0.04em;
   text-shadow: 0 1px 0 #000;
-}
-[data-mgs-theme='mgs3'] .mgs-life-bar__label::before {
-  content: none;
 }
 [data-mgs-theme='mgs3'] .mgs-life-bar__track {
   grid-area: track;

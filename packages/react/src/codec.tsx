@@ -73,6 +73,8 @@ export interface CodecProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   signal?: number
   /** Play ring / open sounds on status change (default true). */
   sound?: boolean
+  /** Draw the names under the portraits (they are always exposed to assistive tech). Default false. */
+  showNames?: boolean
   /** Small pager caption under the left portrait, e.g. "02/04". */
   pager?: React.ReactNode
   /** Subtitle area content (e.g. <Subtitle/> or <Typewriter/>). */
@@ -97,6 +99,7 @@ export function Codec({
   status = 'connected',
   signal,
   sound = true,
+  showNames = false,
   pager,
   className,
   children,
@@ -127,7 +130,13 @@ export function Codec({
 
   return (
     <div
-      className={cn('mgs-codec', `mgs-codec--${status}`, single && 'mgs-codec--single', className)}
+      className={cn(
+        'mgs-codec',
+        `mgs-codec--${status}`,
+        single && 'mgs-codec--single',
+        showNames && 'mgs-codec--names',
+        className,
+      )}
       role="group"
       aria-label={`Codec ${freq}`}
       {...rest}
