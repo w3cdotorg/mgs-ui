@@ -1,0 +1,29 @@
+/* Resizable — split panes */
+.mgs-resizable { display: flex; width: 100%; min-height: 0; border: var(--mgs-line-width) solid var(--mgs-line); background: var(--mgs-surface); }
+.mgs-resizable--vertical { flex-direction: column; }
+.mgs-resizable__panel { flex-grow: 0; flex-shrink: 0; min-width: 0; min-height: 0; overflow: auto; }
+.mgs-resizable__handle {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--mgs-line);
+  touch-action: none;
+}
+.mgs-resizable--horizontal > .mgs-resizable__handle { width: 3px; cursor: col-resize; }
+.mgs-resizable--vertical > .mgs-resizable__handle { height: 3px; cursor: row-resize; }
+.mgs-resizable__handle:hover,
+.mgs-resizable__handle[data-dragging],
+.mgs-resizable__handle:focus-visible { background: var(--mgs-accent); box-shadow: var(--mgs-glow); outline: none; }
+.mgs-resizable__grip {
+  z-index: 1;
+  width: 9px;
+  height: 22px;
+  background: var(--mgs-surface-2);
+  border: var(--mgs-line-width) solid var(--mgs-line-strong);
+  background-image: repeating-linear-gradient(to bottom, var(--mgs-line-strong) 0 1px, transparent 1px 4px);
+  background-size: 3px 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.mgs-resizable--vertical .mgs-resizable__grip { width: 22px; height: 9px; background-image: repeating-linear-gradient(to right, var(--mgs-line-strong) 0 1px, transparent 1px 4px); background-size: 100% 3px; }

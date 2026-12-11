@@ -1,0 +1,29 @@
+/* DatePicker — trigger + calendar popover */
+.mgs-date-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mgs-space-2);
+  min-width: 200px;
+  padding: var(--mgs-space-1) var(--mgs-space-3);
+  background: var(--mgs-surface);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  color: var(--mgs-ink);
+  font: inherit;
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.mgs-date-picker__trigger:hover:not(:disabled) { border-color: var(--mgs-line-strong); background: var(--mgs-surface-hover); }
+.mgs-date-picker__trigger[aria-expanded="true"] { border-color: var(--mgs-accent); box-shadow: var(--mgs-glow); }
+.mgs-date-picker__trigger:disabled { opacity: 0.4; cursor: not-allowed; }
+.mgs-date-picker__trigger.is-placeholder .mgs-date-picker__value { color: var(--mgs-ink-muted); }
+.mgs-date-picker__icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: var(--mgs-line-width) solid var(--mgs-accent);
+  border-top-width: 3px;
+}
+.mgs-date-picker__popover { z-index: 1000; animation: mgs-pop-in var(--mgs-duration) var(--mgs-ease); }

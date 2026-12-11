@@ -1,0 +1,26 @@
+/* Pagination — numbered page selector */
+.mgs-pagination__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mgs-space-1); margin: 0; padding: 0; list-style: none; }
+.mgs-pagination__item {
+  min-width: 2.4em;
+  padding: var(--mgs-space-1) var(--mgs-space-2);
+  background: var(--mgs-surface);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  color: var(--mgs-ink-dim);
+  font: inherit;
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-sm);
+  letter-spacing: var(--mgs-tracking);
+  cursor: pointer;
+}
+.mgs-pagination__item:hover:not(:disabled) { color: var(--mgs-ink); background: var(--mgs-surface-hover); border-color: var(--mgs-line-strong); }
+.mgs-pagination__item[aria-current="page"] {
+  background: var(--mgs-accent);
+  border-color: var(--mgs-accent);
+  color: var(--mgs-accent-ink);
+  box-shadow: var(--mgs-glow);
+}
+.mgs-pagination__item:disabled { opacity: 0.35; cursor: not-allowed; }
+.mgs-pagination__nav { text-transform: var(--mgs-text-transform); }
+.mgs-pagination__gap { padding: 0 var(--mgs-space-1); color: var(--mgs-ink-muted); }
+@media (max-width: 480px) { .mgs-pagination__nav-text { display: none; } }

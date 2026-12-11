@@ -1,0 +1,60 @@
+/* Calendar — mission date grid */
+.mgs-calendar {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--mgs-space-2);
+  padding: var(--mgs-space-3);
+  background: var(--mgs-texture), var(--mgs-surface);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  box-shadow: var(--mgs-shadow);
+}
+.mgs-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--mgs-space-2); }
+.mgs-calendar__month {
+  color: var(--mgs-label);
+  font-family: var(--mgs-font-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+  font-size: var(--mgs-font-size-sm);
+}
+.mgs-calendar__nav {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  color: var(--mgs-accent);
+  font-size: 10px;
+  cursor: pointer;
+}
+.mgs-calendar__nav:hover:not(:disabled) { background: var(--mgs-surface-hover); border-color: var(--mgs-line-strong); }
+.mgs-calendar__nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.mgs-calendar__grid { border-collapse: separate; border-spacing: 2px; }
+.mgs-calendar__grid td { padding: 0; }
+.mgs-calendar__weekday {
+  padding-bottom: var(--mgs-space-1);
+  color: var(--mgs-ink-muted);
+  font-family: var(--mgs-font-mono);
+  font-size: 11px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.mgs-calendar__day {
+  width: 2.1em;
+  height: 2.1em;
+  padding: 0;
+  background: transparent;
+  border: var(--mgs-line-width) solid transparent;
+  color: var(--mgs-ink);
+  font: inherit;
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-sm);
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.mgs-calendar__day:hover { background: var(--mgs-surface-hover); border-color: var(--mgs-line); }
+.mgs-calendar__day.is-outside { color: var(--mgs-ink-muted); }
+.mgs-calendar__day.is-today { border-color: var(--mgs-label); color: var(--mgs-label); }
+.mgs-calendar__day.is-selected { background: var(--mgs-accent); border-color: var(--mgs-accent); color: var(--mgs-accent-ink); box-shadow: var(--mgs-glow); }
+.mgs-calendar__day.is-disabled { opacity: 0.25; cursor: not-allowed; text-decoration: line-through; }
+.mgs-calendar__day:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 1px; }

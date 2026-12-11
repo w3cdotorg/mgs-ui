@@ -1,0 +1,47 @@
+/* DataTable — sortable, selectable table */
+.mgs-data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mgs-space-1);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.mgs-data-table__sort:hover { color: var(--mgs-ink); }
+.mgs-data-table__sort-icon {
+  display: inline-block;
+  width: 8px;
+  height: 10px;
+  opacity: 0.4;
+  background:
+    linear-gradient(to top right, transparent 50%, currentColor 50%) left top / 50% 40% no-repeat,
+    linear-gradient(to top left, transparent 50%, currentColor 50%) right top / 50% 40% no-repeat,
+    linear-gradient(to bottom right, transparent 50%, currentColor 50%) left bottom / 50% 40% no-repeat,
+    linear-gradient(to bottom left, transparent 50%, currentColor 50%) right bottom / 50% 40% no-repeat;
+}
+.mgs-data-table__sort-icon.is-asc { opacity: 1; color: var(--mgs-accent); background-size: 50% 40%, 50% 40%, 0 0, 0 0; }
+.mgs-data-table__sort-icon.is-desc { opacity: 1; color: var(--mgs-accent); background-size: 0 0, 0 0, 50% 40%, 50% 40%; }
+.mgs-data-table__select { width: 1%; }
+.mgs-data-table__checkbox {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: var(--mgs-line-width) solid var(--mgs-line-strong);
+  background: var(--mgs-bg);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.mgs-data-table__checkbox:checked::before,
+.mgs-data-table__checkbox:indeterminate::before { content: ""; width: 8px; height: 8px; background: var(--mgs-accent); box-shadow: var(--mgs-glow); }
+.mgs-data-table__checkbox:indeterminate::before { height: 2px; }
+.mgs-data-table .mgs-table__row[data-state="selected"] { background: var(--mgs-accent-soft); }
+.mgs-data-table .mgs-table__row[data-state="selected"] .mgs-table__cell { color: var(--mgs-ink); }
+.mgs-data-table__empty { text-align: center; color: var(--mgs-ink-muted); padding: var(--mgs-space-6); }

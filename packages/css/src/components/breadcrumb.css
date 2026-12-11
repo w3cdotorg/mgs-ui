@@ -1,0 +1,17 @@
+/* Breadcrumb — location trail */
+.mgs-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mgs-space-1); margin: 0; padding: 0; list-style: none; font-size: var(--mgs-font-size-sm); text-transform: var(--mgs-text-transform); letter-spacing: var(--mgs-tracking-display); }
+.mgs-breadcrumb__item { display: inline-flex; align-items: center; gap: var(--mgs-space-1); }
+.mgs-breadcrumb__link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--mgs-ink-dim);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mgs-breadcrumb__link:hover { color: var(--mgs-accent); text-decoration: underline; text-underline-offset: 3px; }
+.mgs-breadcrumb__separator { color: var(--mgs-ink-muted); }
+.mgs-breadcrumb__current { color: var(--mgs-label); text-shadow: var(--mgs-text-glow); }

@@ -1,0 +1,31 @@
+/* Table — tabular data readout */
+.mgs-table-wrap { max-width: 100%; overflow-x: auto; border: var(--mgs-line-width) solid var(--mgs-line); background: var(--mgs-surface); }
+.mgs-table { width: 100%; border-collapse: collapse; font-size: var(--mgs-font-size-sm); }
+.mgs-table__caption {
+  caption-side: top;
+  padding: var(--mgs-space-1) var(--mgs-space-3);
+  text-align: left;
+  color: var(--mgs-label);
+  font-family: var(--mgs-font-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+  background: var(--mgs-accent-soft);
+  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
+}
+.mgs-table__head {
+  padding: var(--mgs-space-2) var(--mgs-space-3);
+  text-align: left;
+  font-weight: normal;
+  color: var(--mgs-label);
+  font-family: var(--mgs-font-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+  border-bottom: var(--mgs-line-width) solid var(--mgs-line-strong);
+  white-space: nowrap;
+}
+.mgs-table__cell { padding: var(--mgs-space-2) var(--mgs-space-3); border-bottom: var(--mgs-line-width) solid var(--mgs-track); color: var(--mgs-ink); }
+.mgs-table--compact .mgs-table__head,
+.mgs-table--compact .mgs-table__cell { padding: var(--mgs-space-1) var(--mgs-space-2); }
+.mgs-table--striped .mgs-table__body .mgs-table__row:nth-child(even) { background: var(--mgs-track); }
+.mgs-table__body .mgs-table__row:hover { background: var(--mgs-surface-hover); }
+.mgs-table__footer .mgs-table__cell { color: var(--mgs-ink-dim); border-top: var(--mgs-line-width) solid var(--mgs-line); border-bottom: 0; }

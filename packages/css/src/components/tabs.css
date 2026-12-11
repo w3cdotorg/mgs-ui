@@ -1,0 +1,52 @@
+/* Tabs — HUD menu tabs */
+.mgs-tabs { display: flex; flex-direction: column; gap: var(--mgs-space-3); }
+.mgs-tabs--vertical { flex-direction: row; }
+.mgs-tabs__list {
+  display: flex;
+  gap: var(--mgs-space-1);
+  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
+}
+.mgs-tabs--vertical > .mgs-tabs__list {
+  flex-direction: column;
+  border-bottom: 0;
+  border-right: var(--mgs-line-width) solid var(--mgs-line);
+  padding-right: var(--mgs-space-1);
+}
+.mgs-tabs__tab {
+  position: relative;
+  padding: var(--mgs-space-1) var(--mgs-space-4);
+  background: transparent;
+  border: var(--mgs-line-width) solid transparent;
+  border-bottom: 0;
+  color: var(--mgs-ink-muted);
+  font: inherit;
+  font-family: var(--mgs-font-display);
+  font-size: var(--mgs-font-size-sm);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+  cursor: pointer;
+  transition: color var(--mgs-duration) var(--mgs-ease), background var(--mgs-duration) var(--mgs-ease);
+}
+.mgs-tabs--vertical .mgs-tabs__tab { border: var(--mgs-line-width) solid transparent; border-right: 0; text-align: left; }
+.mgs-tabs__tab:hover:not(:disabled) { color: var(--mgs-ink); background: var(--mgs-surface-hover); }
+.mgs-tabs__tab[aria-selected="true"] {
+  color: var(--mgs-label);
+  background: var(--mgs-accent-soft);
+  border-color: var(--mgs-line);
+  text-shadow: var(--mgs-text-glow);
+}
+.mgs-tabs__tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--mgs-accent);
+  box-shadow: var(--mgs-glow);
+}
+.mgs-tabs--vertical .mgs-tabs__tab[aria-selected="true"]::after { left: auto; top: 0; right: -1px; width: 2px; height: auto; }
+.mgs-tabs__tab:disabled { opacity: 0.4; cursor: not-allowed; }
+.mgs-tabs__tab:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: -3px; }
+.mgs-tabs__panel { animation: mgs-fade-in var(--mgs-duration) var(--mgs-ease); }
+.mgs-tabs__panel:focus-visible { outline: 1px dashed var(--mgs-focus); outline-offset: 4px; }
