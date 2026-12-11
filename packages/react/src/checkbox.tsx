@@ -4,8 +4,10 @@ import { useSound } from './sound'
 
 export type CheckedState = boolean | 'indeterminate'
 
-export interface CheckboxProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'value' | 'defaultChecked'> {
+export interface CheckboxProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  'onChange' | 'value' | 'defaultChecked'
+> {
   checked?: CheckedState
   defaultChecked?: CheckedState
   onCheckedChange?: (checked: CheckedState) => void
@@ -18,7 +20,11 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(funct
   { checked, defaultChecked = false, onCheckedChange, name, value = 'on', disabled, className, onClick, ...rest },
   ref,
 ) {
-  const [state, setState] = useControllableState<CheckedState>({ value: checked, defaultValue: defaultChecked, onChange: onCheckedChange })
+  const [state, setState] = useControllableState<CheckedState>({
+    value: checked,
+    defaultValue: defaultChecked,
+    onChange: onCheckedChange,
+  })
   const { play } = useSound()
   return (
     <>

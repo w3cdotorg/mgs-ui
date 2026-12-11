@@ -35,7 +35,15 @@ describe('Calendar: rendering', () => {
 
   it('starts weeks on Monday by default and on Sunday on request', () => {
     const { unmount } = render(<Calendar defaultMonth={D(2026, 3, 10)} />)
-    expect(screen.getAllByRole('columnheader').map((h) => h.getAttribute('abbr'))).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+    expect(screen.getAllByRole('columnheader').map((h) => h.getAttribute('abbr'))).toEqual([
+      'Mon',
+      'Tue',
+      'Wed',
+      'Thu',
+      'Fri',
+      'Sat',
+      'Sun',
+    ])
     // March 1st 2026 is a Sunday: with Monday weeks the grid starts on Feb 23.
     expect(within(screen.getAllByRole('gridcell')[0]).getByRole('button')).toHaveAccessibleName(full(D(2026, 2, 23)))
     unmount()
@@ -54,7 +62,9 @@ describe('Calendar: rendering', () => {
     render(<Calendar defaultSelected={D(2026, 3, 10)} />)
     expect(day(D(2026, 3, 10)).closest('[role="gridcell"]')).toHaveAttribute('aria-selected', 'true')
     expect(screen.getAllByRole('gridcell', { selected: true })).toHaveLength(1)
-    const stops = within(screen.getByRole('grid')).getAllByRole('button').filter((b) => b.tabIndex === 0)
+    const stops = within(screen.getByRole('grid'))
+      .getAllByRole('button')
+      .filter((b) => b.tabIndex === 0)
     expect(stops).toEqual([day(D(2026, 3, 10))])
   })
 

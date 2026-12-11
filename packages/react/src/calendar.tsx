@@ -2,13 +2,13 @@ import * as React from 'react'
 import { cn } from './lib/utils'
 import { useSound } from './sound'
 
-
-
 export function startOfDay(d: Date) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate())
 }
 export function isSameDay(a: Date | null | undefined, b: Date | null | undefined) {
-  return !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
+  return (
+    !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
+  )
 }
 function addDays(d: Date, n: number) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
@@ -122,13 +122,27 @@ export function Calendar({
   return (
     <div className={cn('mgs-calendar', className)} {...rest}>
       <div className="mgs-calendar__header">
-        <button type="button" className="mgs-calendar__nav" aria-label="Previous month" disabled={prevDisabled} onClick={() => setFocused(clamp(addMonths(focused, -1)))} data-mgs-sound="cursor">
+        <button
+          type="button"
+          className="mgs-calendar__nav"
+          aria-label="Previous month"
+          disabled={prevDisabled}
+          onClick={() => setFocused(clamp(addMonths(focused, -1)))}
+          data-mgs-sound="cursor"
+        >
           ◀
         </button>
         <div className="mgs-calendar__month" id={labelId} aria-live="polite">
           {monthLabel}
         </div>
-        <button type="button" className="mgs-calendar__nav" aria-label="Next month" disabled={nextDisabled} onClick={() => setFocused(clamp(addMonths(focused, 1)))} data-mgs-sound="cursor">
+        <button
+          type="button"
+          className="mgs-calendar__nav"
+          aria-label="Next month"
+          disabled={nextDisabled}
+          onClick={() => setFocused(clamp(addMonths(focused, 1)))}
+          data-mgs-sound="cursor"
+        >
           ▶
         </button>
       </div>
@@ -185,5 +199,3 @@ export function Calendar({
     </div>
   )
 }
-
-

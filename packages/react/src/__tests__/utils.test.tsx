@@ -367,12 +367,28 @@ describe('useFloating', () => {
     rects.floating = { left: 0, top: 0, width: 120, height: 50 }
     spy = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
       const r = rects[(this as HTMLElement).dataset.testid ?? ''] ?? { left: 0, top: 0, width: 0, height: 0 }
-      return { ...r, x: r.left, y: r.top, right: r.left + r.width, bottom: r.top + r.height, toJSON: () => ({}) } as DOMRect
+      return {
+        ...r,
+        x: r.left,
+        y: r.top,
+        right: r.left + r.width,
+        bottom: r.top + r.height,
+        toJSON: () => ({}),
+      } as DOMRect
     })
   })
   afterEach(() => spy.mockRestore())
 
-  function Harness({ open = true, ...opts }: { open?: boolean; side?: Side; align?: Align; offset?: number; matchWidth?: boolean }) {
+  function Harness({
+    open = true,
+    ...opts
+  }: {
+    open?: boolean
+    side?: Side
+    align?: Align
+    offset?: number
+    matchWidth?: boolean
+  }) {
     const anchor = React.useRef<HTMLButtonElement>(null)
     const floating = React.useRef<HTMLDivElement>(null)
     const { style, side } = useFloating(anchor, floating, open, opts)
@@ -385,7 +401,13 @@ describe('useFloating', () => {
   }
   const pos = () => {
     const el = screen.getByTestId('floating')
-    return { top: el.style.top, left: el.style.left, side: el.dataset.side, visibility: el.style.visibility, position: el.style.position }
+    return {
+      top: el.style.top,
+      left: el.style.left,
+      side: el.dataset.side,
+      visibility: el.style.visibility,
+      position: el.style.position,
+    }
   }
 
   it('stays hidden while closed', () => {

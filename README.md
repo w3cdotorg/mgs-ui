@@ -3,21 +3,21 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-3cf07a?style=flat-square)](./LICENSE)
 
 An **unofficial, fan-made** UI kit for React 19 and plain CSS, inspired by the tactical-espionage
-menus, codec screens and HUDs of the *Metal Gear Solid* series. A game selector switches between
+menus, codec screens and HUDs of the _Metal Gear Solid_ series. A game selector switches between
 three era themes:
 
-| Theme  | Game (inspiration)              | Look |
-|--------|---------------------------------|------|
-| `mgs1` | Metal Gear Solid (PS1, 1998)    | Mint-on-black codec, wide square caps, 7-segment readouts |
-| `mgs2` | MGS2: Sons of Liberty (2001)    | Steel-teal frames, translucent chamfered panels |
-| `mgs3` | MGS3: Snake Eater (2004)        | Olive drab field viewer, cream selection bars |
+| Theme  | Game (inspiration)           | Look                                                      |
+| ------ | ---------------------------- | --------------------------------------------------------- |
+| `mgs1` | Metal Gear Solid (PS1, 1998) | Mint-on-black codec, wide square caps, 7-segment readouts |
+| `mgs2` | MGS2: Sons of Liberty (2001) | Steel-teal frames, translucent chamfered panels           |
+| `mgs3` | MGS3: Snake Eater (2004)     | Olive drab field viewer, cream selection bars             |
 
 Structure and approach follow [materia-ui](https://github.com/bruceblay/materia-ui) (the FF7 equivalent).
 
 **Live docs:** https://w3cdotorg.github.io/mgs-ui/
 
-| MGS1 | MGS2 | MGS3 |
-|------|------|------|
+| MGS1                                               | MGS2                                               | MGS3                                               |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
 | ![mgs-ui, MGS1 theme](./docs/screenshots/mgs1.png) | ![mgs-ui, MGS2 theme](./docs/screenshots/mgs2.png) | ![mgs-ui, MGS3 theme](./docs/screenshots/mgs3.png) |
 
 ## Packages
@@ -75,7 +75,7 @@ copyrighted and must never be committed.
 
 ## Disclaimer
 
-Unofficial fan project. *Metal Gear*, *Metal Gear Solid*, *Sons of Liberty* and *Snake Eater* are
+Unofficial fan project. _Metal Gear_, _Metal Gear Solid_, _Sons of Liberty_ and _Snake Eater_ are
 trademarks of Konami Digital Entertainment. mgs-ui is not affiliated with, sponsored or endorsed by
 Konami. It ships no logos, artwork, character likenesses, dialogue, audio or other assets from the
 games: all visuals are original CSS/SVG and all sounds are synthesized at runtime. Fonts are under

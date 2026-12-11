@@ -10,7 +10,13 @@ function node() {
 function param() {
   return { value: 0, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() }
 }
-const makeOscillator = () => ({ ...node(), type: 'sine' as OscillatorType, frequency: param(), start: vi.fn(), stop: vi.fn() })
+const makeOscillator = () => ({
+  ...node(),
+  type: 'sine' as OscillatorType,
+  frequency: param(),
+  start: vi.fn(),
+  stop: vi.fn(),
+})
 const makeGain = () => ({ ...node(), gain: param() })
 const makeSource = () => ({ ...node(), buffer: null as unknown, start: vi.fn(), stop: vi.fn() })
 const makeFilter = () => ({ ...node(), type: '', frequency: { value: 0 } })
@@ -70,7 +76,22 @@ const reset = () => {
 describe('SOUND_RECIPES', () => {
   it('defines every sound the components use', () => {
     expect(NAMES.sort()).toEqual(
-      ['alert', 'cancel', 'close', 'codecOpen', 'codecRing', 'confirm', 'cursor', 'error', 'open', 'save', 'toast', 'toggleOff', 'toggleOn', 'type'].sort(),
+      [
+        'alert',
+        'cancel',
+        'close',
+        'codecOpen',
+        'codecRing',
+        'confirm',
+        'cursor',
+        'error',
+        'open',
+        'save',
+        'toast',
+        'toggleOff',
+        'toggleOn',
+        'type',
+      ].sort(),
     )
   })
 
@@ -173,7 +194,10 @@ describe('with Web Audio', () => {
     it('glides the pitch for tones with a target frequency', () => {
       playSound('open')
       const tone = SOUND_RECIPES.open.tones[0]
-      expect(ctx().oscillators[0].frequency.exponentialRampToValueAtTime).toHaveBeenCalledWith(tone.to, expect.any(Number))
+      expect(ctx().oscillators[0].frequency.exponentialRampToValueAtTime).toHaveBeenCalledWith(
+        tone.to,
+        expect.any(Number),
+      )
       reset()
       playSound('cursor')
       expect(ctx().oscillators[0].frequency.exponentialRampToValueAtTime).not.toHaveBeenCalled()

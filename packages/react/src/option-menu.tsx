@@ -89,7 +89,10 @@ export function OptionRow({
     defaultValue: defaultValue ?? choices[0]?.value ?? '',
     onChange: onValueChange,
   })
-  const index = Math.max(0, choices.findIndex((c) => c.value === current))
+  const index = Math.max(
+    0,
+    choices.findIndex((c) => c.value === current),
+  )
   const refs = React.useRef<Array<HTMLSpanElement | null>>([])
 
   const choose = (i: number, focus = true) => {

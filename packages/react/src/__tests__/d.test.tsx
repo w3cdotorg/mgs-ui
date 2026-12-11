@@ -14,10 +14,20 @@ import {
 
 describe('batch D — tactical', () => {
   it('Codec shows frequency, ringing CALL and signal', () => {
-    const { rerender } = render(<Codec frequency={140.5} status="ringing" left={{ name: 'Kestrel' }} right={{ name: 'Overwatch' }} />)
+    const { rerender } = render(
+      <Codec frequency={140.5} status="ringing" left={{ name: 'Kestrel' }} right={{ name: 'Overwatch' }} />,
+    )
     expect(screen.getByText('140.50')).toBeInTheDocument()
     expect(screen.getByText('Call')).toBeInTheDocument()
-    rerender(<Codec frequency="141.12" status="connected" speaker="left" left={{ name: 'Kestrel' }} right={{ name: 'Overwatch' }} />)
+    rerender(
+      <Codec
+        frequency="141.12"
+        status="connected"
+        speaker="left"
+        left={{ name: 'Kestrel' }}
+        right={{ name: 'Overwatch' }}
+      />,
+    )
     expect(screen.getByRole('img', { name: 'Signal 5 of 5' })).toBeInTheDocument()
     expect(screen.getByText('Kestrel').closest('.mgs-codec-portrait')).toHaveClass('is-speaking')
   })
@@ -41,7 +51,14 @@ describe('batch D — tactical', () => {
   })
 
   it('Radar describes contacts and jamming', () => {
-    const { rerender } = render(<Radar enemies={[{ x: 0, y: -10, state: 'alert' }, { x: 500, y: 0 }]} />)
+    const { rerender } = render(
+      <Radar
+        enemies={[
+          { x: 0, y: -10, state: 'alert' },
+          { x: 500, y: 0 },
+        ]}
+      />,
+    )
     expect(screen.getByRole('img', { name: 'Radar: 1 contacts, 1 on alert' })).toBeInTheDocument()
     rerender(<Radar jammed />)
     expect(screen.getByRole('img', { name: 'Radar: Radar jammed' })).toBeInTheDocument()
@@ -120,7 +137,11 @@ describe('batch D — tactical', () => {
   })
 
   it('Banner is a status region and duplicates text only for marquee', () => {
-    render(<Banner marquee variant="danger">Intruder</Banner>)
+    render(
+      <Banner marquee variant="danger">
+        Intruder
+      </Banner>,
+    )
     expect(screen.getByRole('status')).toHaveClass('mgs-banner--danger')
     expect(screen.getAllByText('Intruder')).toHaveLength(2)
   })

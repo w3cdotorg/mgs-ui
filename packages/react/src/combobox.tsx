@@ -44,7 +44,11 @@ export function Combobox({
   className,
   ...aria
 }: ComboboxProps) {
-  const [value, setValue] = useControllableState<string | null>({ value: valueProp, defaultValue, onChange: onValueChange })
+  const [value, setValue] = useControllableState<string | null>({
+    value: valueProp,
+    defaultValue,
+    onChange: onValueChange,
+  })
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState('')
   const [active, setActive] = React.useState(0)
@@ -57,7 +61,10 @@ export function Combobox({
   const { style, update } = useFloating(wrapRef, listRef, open, { matchWidth: true, offset: 4 })
   const listCallbackRef = useFloatingRef(listRef, update)
 
-  const filtered = React.useMemo(() => (query ? options.filter((o) => filter(o, query)) : options), [options, query, filter])
+  const filtered = React.useMemo(
+    () => (query ? options.filter((o) => filter(o, query)) : options),
+    [options, query, filter],
+  )
   const selected = options.find((o) => o.value === value)
   const optionId = (i: number) => `${baseId}-opt-${i}`
 
@@ -96,7 +103,11 @@ export function Combobox({
   }
 
   return (
-    <div ref={wrapRef} className={cn('mgs-combobox', open && 'mgs-combobox--open', className)} data-disabled={disabled || undefined}>
+    <div
+      ref={wrapRef}
+      className={cn('mgs-combobox', open && 'mgs-combobox--open', className)}
+      data-disabled={disabled || undefined}
+    >
       <span className="mgs-combobox__prompt" aria-hidden="true">
         &gt;
       </span>

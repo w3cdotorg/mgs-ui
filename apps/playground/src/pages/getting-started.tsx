@@ -44,7 +44,10 @@ export function App() {
           the era of the element that opened them. If you theme the whole page, put the attribute on{' '}
           <code>&lt;html&gt;</code> instead:
         </p>
-        <CodeBlock label="Theme the whole document" code={`<html data-mgs-theme="mgs3">\n  <body class="mgs-root">…</body>\n</html>`} />
+        <CodeBlock
+          label="Theme the whole document"
+          code={`<html data-mgs-theme="mgs3">\n  <body class="mgs-root">…</body>\n</html>`}
+        />
       </section>
 
       <section className="docs-section" aria-labelledby="gs-css">

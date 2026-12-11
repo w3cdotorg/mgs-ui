@@ -30,7 +30,13 @@ const ROWS: Unit[] = [
 const COLUMNS: DataTableColumn<Unit>[] = [
   { key: 'callsign', header: 'Callsign', sortable: true },
   { key: 'role', header: 'Role' },
-  { key: 'ready', header: 'Ready', sortable: true, align: 'right', cell: (r) => (r.ready == null ? 'n/a' : `${r.ready}%`) },
+  {
+    key: 'ready',
+    header: 'Ready',
+    sortable: true,
+    align: 'right',
+    cell: (r) => (r.ready == null ? 'n/a' : `${r.ready}%`),
+  },
 ]
 
 function Fixture(props: Partial<React.ComponentProps<typeof DataTable<Unit>>>) {

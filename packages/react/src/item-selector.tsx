@@ -38,7 +38,8 @@ export const ItemSlot = React.forwardRef<HTMLDivElement, ItemSlotProps>(function
   const empty = !item
   const name = item?.name ?? emptyLabel
   const countText =
-    item?.countLabel ?? (item?.count != null ? (item.max != null ? `${item.count}/${item.max}` : `${item.count}`) : null)
+    item?.countLabel ??
+    (item?.count != null ? (item.max != null ? `${item.count}/${item.max}` : `${item.count}`) : null)
   const tickTotal = item?.ticks && item.max != null ? Math.min(item.max, 30) : 0
   const tickOn = tickTotal && item?.count != null && item.max ? Math.round((item.count / item.max) * tickTotal) : 0
   const low = item?.count != null && item.max != null && item.count <= Math.ceil(item.max * 0.2)
@@ -59,7 +60,7 @@ export const ItemSlot = React.forwardRef<HTMLDivElement, ItemSlotProps>(function
     >
       <div className="mgs-item-slot__box">
         {countText != null && <span className={cn('mgs-item-slot__count', low && 'is-low')}>{countText}</span>}
-        <span className="mgs-item-slot__icon">{empty ? <MgsIcons.None /> : item.icon ?? <MgsIcons.Box />}</span>
+        <span className="mgs-item-slot__icon">{empty ? <MgsIcons.None /> : (item.icon ?? <MgsIcons.Box />)}</span>
         {tickTotal > 0 && (
           <span className="mgs-item-slot__ticks" aria-hidden="true">
             {Array.from({ length: tickTotal }, (_, i) => (
@@ -114,10 +115,13 @@ export function ItemSelector({
   const slots: Array<InventoryItem | null> = allowNone ? [null, ...items] : items
   const [selected, setSelected] = useControllableState<string | null>({
     value,
-    defaultValue: defaultValue !== undefined ? defaultValue : (allowNone ? null : items[0]?.id ?? null),
+    defaultValue: defaultValue !== undefined ? defaultValue : allowNone ? null : (items[0]?.id ?? null),
     onChange: onValueChange,
   })
-  const index = Math.max(0, slots.findIndex((s) => (s?.id ?? null) === selected))
+  const index = Math.max(
+    0,
+    slots.findIndex((s) => (s?.id ?? null) === selected),
+  )
   const refs = React.useRef<Array<HTMLDivElement | null>>([])
 
   const corner = layout === 'corner'
@@ -155,7 +159,11 @@ export function ItemSelector({
       aria-label={label}
       tabIndex={-1}
       aria-orientation={corner ? undefined : orientation}
-      className={cn('mgs-item-selector', corner ? 'mgs-item-selector--corner' : `mgs-item-selector--${orientation}`, className)}
+      className={cn(
+        'mgs-item-selector',
+        corner ? 'mgs-item-selector--corner' : `mgs-item-selector--${orientation}`,
+        className,
+      )}
       onKeyDown={onKeyDown}
       {...rest}
     >

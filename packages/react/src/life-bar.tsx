@@ -79,7 +79,9 @@ export function LifeBar({
         aria-valuetext={`${Math.round(clamped)} of ${max}${low ? ', critical' : ''}`}
         className="mgs-life-bar__track"
       >
-        {ghost && <span className="mgs-life-bar__ghost" style={{ width: `${(Math.max(ghostValue, clamped) / max) * 100}%` }} />}
+        {ghost && (
+          <span className="mgs-life-bar__ghost" style={{ width: `${(Math.max(ghostValue, clamped) / max) * 100}%` }} />
+        )}
         <span className="mgs-life-bar__fill" style={{ width: `${ratio * 100}%` }} />
       </div>
       {showValue && (

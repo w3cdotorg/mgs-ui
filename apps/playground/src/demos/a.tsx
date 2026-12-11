@@ -97,7 +97,8 @@ export const demos: Demo[] = [
     id: 'button',
     name: 'Button',
     group: 'Foundations',
-    description: 'Menu buttons with five variants and four sizes. Plays a confirm blip on click when sound is on; `cursor` adds the blinking selection arrow.',
+    description:
+      'Menu buttons with five variants and four sizes. Plays a confirm blip on click when sound is on; `cursor` adds the blinking selection arrow.',
     render: () => (
       <div className="demo-col">
         <div className="demo-row">
@@ -112,8 +113,12 @@ export const demos: Demo[] = [
           <Button size="sm">Small</Button>
           <Button size="md">Medium</Button>
           <Button size="lg">Large</Button>
-          <Button size="icon" aria-label="Close">×</Button>
-          <Button cursor variant="ghost">Load game</Button>
+          <Button size="icon" aria-label="Close">
+            ×
+          </Button>
+          <Button cursor variant="ghost">
+            Load game
+          </Button>
         </div>
       </div>
     ),
@@ -136,9 +141,15 @@ export const demos: Demo[] = [
           <Button>Map</Button>
         </ButtonGroup>
         <ButtonGroup orientation="vertical">
-          <Button cursor variant="ghost">New game</Button>
-          <Button cursor variant="ghost">Load game</Button>
-          <Button cursor variant="ghost">Options</Button>
+          <Button cursor variant="ghost">
+            New game
+          </Button>
+          <Button cursor variant="ghost">
+            Load game
+          </Button>
+          <Button cursor variant="ghost">
+            Options
+          </Button>
         </ButtonGroup>
       </div>
     ),
@@ -157,9 +168,13 @@ export const demos: Demo[] = [
       <div className="demo-row" style={{ alignItems: 'center' }}>
         <Badge>Default</Badge>
         <Badge variant="accent">Equipped</Badge>
-        <Badge variant="success" dot>Online</Badge>
+        <Badge variant="success" dot>
+          Online
+        </Badge>
         <Badge variant="warning">Caution</Badge>
-        <Badge variant="danger" dot>Alert</Badge>
+        <Badge variant="danger" dot>
+          Alert
+        </Badge>
         <Badge variant="info">Intel</Badge>
         <Badge variant="outline">Rank A</Badge>
       </div>
@@ -185,8 +200,12 @@ export const demos: Demo[] = [
           </div>
         </CardContent>
         <CardFooter>
-          <Button variant="ghost" size="sm">Decline</Button>
-          <Button variant="primary" size="sm">Accept</Button>
+          <Button variant="ghost" size="sm">
+            Decline
+          </Button>
+          <Button variant="primary" size="sm">
+            Accept
+          </Button>
         </CardFooter>
       </Card>
     ),
@@ -241,12 +260,22 @@ export const demos: Demo[] = [
     description: 'Codec-style portrait frames with image + fallback (initials or an abstract silhouette).',
     render: () => (
       <div className="demo-row" style={{ alignItems: 'center' }}>
-        <Avatar size="sm"><AvatarFallback>OP</AvatarFallback></Avatar>
-        <Avatar><AvatarFallback>HQ</AvatarFallback></Avatar>
-        <Avatar size="lg" shape="portrait"><AvatarFallback><Silhouette /></AvatarFallback></Avatar>
+        <Avatar size="sm">
+          <AvatarFallback>OP</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarFallback>HQ</AvatarFallback>
+        </Avatar>
+        <Avatar size="lg" shape="portrait">
+          <AvatarFallback>
+            <Silhouette />
+          </AvatarFallback>
+        </Avatar>
         <Avatar size="lg">
           <AvatarImage src="data:image/png;base64,AA==" alt="" />
-          <AvatarFallback><Silhouette /></AvatarFallback>
+          <AvatarFallback>
+            <Silhouette />
+          </AvatarFallback>
         </Avatar>
       </div>
     ),
@@ -285,7 +314,8 @@ export const demos: Demo[] = [
     id: 'field',
     name: 'Field',
     group: 'Forms',
-    description: 'Label + control + description + error, with ids and aria-describedby / aria-invalid wired automatically.',
+    description:
+      'Label + control + description + error, with ids and aria-describedby / aria-invalid wired automatically.',
     render: () => <FieldDemo />,
     code: `<Field>
   <FieldLabel>Callsign</FieldLabel>
@@ -330,7 +360,9 @@ export const demos: Demo[] = [
           <RadioGroupItem value="easy">Very easy</RadioGroupItem>
           <RadioGroupItem value="normal">Normal</RadioGroupItem>
           <RadioGroupItem value="hard">Hard</RadioGroupItem>
-          <RadioGroupItem value="extreme" disabled>Extreme</RadioGroupItem>
+          <RadioGroupItem value="extreme" disabled>
+            Extreme
+          </RadioGroupItem>
         </RadioGroup>
         <RadioGroup defaultValue="stereo" orientation="horizontal" aria-label="Audio">
           <RadioGroupItem value="mono">Mono</RadioGroupItem>
@@ -359,7 +391,8 @@ export const demos: Demo[] = [
           <Switch id="demo-switch-nv" aria-label="Night vision" /> Night vision
         </label>
         <label htmlFor="demo-switch-stealth" className="demo-row" style={{ alignItems: 'center', gap: 12 }}>
-          <Switch id="demo-switch-stealth" disabled aria-label="Stealth" /> <span className="mgs-muted">Stealth (locked)</span>
+          <Switch id="demo-switch-stealth" disabled aria-label="Stealth" />{' '}
+          <span className="mgs-muted">Stealth (locked)</span>
         </label>
       </div>
     ),
@@ -392,7 +425,8 @@ export const demos: Demo[] = [
     id: 'frequency-input',
     name: 'Input OTP & Frequency Input',
     group: 'Forms',
-    description: 'Digit-slot entry backed by one native input. FrequencyInput formats a codec frequency like 140.85; InputOTP is the generic version.',
+    description:
+      'Digit-slot entry backed by one native input. FrequencyInput formats a codec frequency like 140.85; InputOTP is the generic version.',
     render: () => <FrequencyDemo />,
     code: `<FrequencyInput value={freq} onValueChange={setFreq} />
 <InputOTP length={6} separators={[2]} onComplete={submit} />`,

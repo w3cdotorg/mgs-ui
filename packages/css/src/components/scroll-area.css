@@ -1,15 +1,37 @@
 /* ScrollArea — themed scroll viewport */
-.mgs-scroll-area { position: relative; border: var(--mgs-line-width) solid var(--mgs-line); background: var(--mgs-surface); }
+.mgs-scroll-area {
+  position: relative;
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  background: var(--mgs-surface);
+}
 .mgs-scroll-area__viewport {
   overflow: auto;
   padding: var(--mgs-space-2) var(--mgs-space-3);
   scrollbar-width: thin;
   scrollbar-color: var(--mgs-line-strong) var(--mgs-track);
 }
-.mgs-scroll-area__viewport--vertical { overflow-x: hidden; }
-.mgs-scroll-area__viewport--horizontal { overflow-y: hidden; white-space: nowrap; }
-.mgs-scroll-area__viewport:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: -2px; }
-.mgs-scroll-area__viewport::-webkit-scrollbar { width: 8px; height: 8px; }
-.mgs-scroll-area__viewport::-webkit-scrollbar-track { background: var(--mgs-track); }
-.mgs-scroll-area__viewport::-webkit-scrollbar-thumb { background: var(--mgs-line-strong); border: 2px solid var(--mgs-surface); }
-.mgs-scroll-area__viewport::-webkit-scrollbar-corner { background: transparent; }
+.mgs-scroll-area__viewport--vertical {
+  overflow-x: hidden;
+}
+.mgs-scroll-area__viewport--horizontal {
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+.mgs-scroll-area__viewport:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: -2px;
+}
+.mgs-scroll-area__viewport::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.mgs-scroll-area__viewport::-webkit-scrollbar-track {
+  background: var(--mgs-track);
+}
+.mgs-scroll-area__viewport::-webkit-scrollbar-thumb {
+  background: var(--mgs-line-strong);
+  border: 2px solid var(--mgs-surface);
+}
+.mgs-scroll-area__viewport::-webkit-scrollbar-corner {
+  background: transparent;
+}

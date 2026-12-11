@@ -1,5 +1,14 @@
 import * as React from 'react'
-import { cn, composeRefs, Portal, useControllableState, useFloating, useOutsideClick, type Align, type Side } from './lib/utils'
+import {
+  cn,
+  composeRefs,
+  Portal,
+  useControllableState,
+  useFloating,
+  useOutsideClick,
+  type Align,
+  type Side,
+} from './lib/utils'
 import { Panel } from './panel'
 import { TriggerButton, useFloatingRef, type TriggerProps } from './overlay-shared'
 import { useSound } from './sound'
@@ -70,7 +79,11 @@ export const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentPro
 ) {
   const { open, setOpen, triggerRef, contentId } = usePopover()
   const contentRef = React.useRef<HTMLDivElement | null>(null)
-  const { style: floating, side: placed, update } = useFloating(triggerRef, contentRef, open, { side, align, offset: sideOffset })
+  const {
+    style: floating,
+    side: placed,
+    update,
+  } = useFloating(triggerRef, contentRef, open, { side, align, offset: sideOffset })
   useOutsideClick([contentRef, triggerRef], () => setOpen(false), open)
   const floatingRef = useFloatingRef(contentRef, update, ref)
 

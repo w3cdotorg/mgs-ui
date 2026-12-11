@@ -25,7 +25,9 @@ let chromium
 try {
   ;({ chromium } = require('playwright'))
 } catch {
-  console.error('[screenshots] Playwright is not installed. Run: npx playwright install chromium (or install it globally).')
+  console.error(
+    '[screenshots] Playwright is not installed. Run: npx playwright install chromium (or install it globally).',
+  )
   process.exit(1)
 }
 
@@ -33,7 +35,12 @@ let baseUrl = process.argv[2]
 let server
 if (!baseUrl) {
   const { createServer } = await import('vite')
-  server = await createServer({ root: appRoot, configFile: join(appRoot, 'vite.config.ts'), server: { port: 0 }, logLevel: 'warn' })
+  server = await createServer({
+    root: appRoot,
+    configFile: join(appRoot, 'vite.config.ts'),
+    server: { port: 0 },
+    logLevel: 'warn',
+  })
   await server.listen()
   const address = server.httpServer.address()
   baseUrl = `http://localhost:${address.port}${server.config.base}`

@@ -132,13 +132,27 @@ export function DataTable<T>({
           )}
           {columns.map((col) => {
             const active = sort?.key === col.key
-            const ariaSort = active ? (sort!.direction === 'asc' ? 'ascending' : 'descending') : col.sortable ? 'none' : undefined
+            const ariaSort = active
+              ? sort!.direction === 'asc'
+                ? 'ascending'
+                : 'descending'
+              : col.sortable
+                ? 'none'
+                : undefined
             return (
               <TableHead key={col.key} aria-sort={ariaSort} style={{ width: col.width, textAlign: col.align }}>
                 {col.sortable ? (
-                  <button type="button" className="mgs-data-table__sort" onClick={() => cycleSort(col.key)} data-mgs-sound="cursor">
+                  <button
+                    type="button"
+                    className="mgs-data-table__sort"
+                    onClick={() => cycleSort(col.key)}
+                    data-mgs-sound="cursor"
+                  >
                     {col.header}
-                    <span className={cn('mgs-data-table__sort-icon', active && `is-${sort!.direction}`)} aria-hidden="true" />
+                    <span
+                      className={cn('mgs-data-table__sort-icon', active && `is-${sort!.direction}`)}
+                      aria-hidden="true"
+                    />
                   </button>
                 ) : (
                   col.header
@@ -159,15 +173,27 @@ export function DataTable<T>({
           sorted.map(({ row, id }) => {
             const isSelected = selected.includes(id)
             return (
-              <TableRow key={id} aria-selected={selectable ? isSelected : undefined} data-state={isSelected ? 'selected' : undefined}>
+              <TableRow
+                key={id}
+                aria-selected={selectable ? isSelected : undefined}
+                data-state={isSelected ? 'selected' : undefined}
+              >
                 {selectable && (
                   <TableCell className="mgs-data-table__select">
-                    <input type="checkbox" className="mgs-data-table__checkbox" aria-label={`Select row ${id}`} checked={isSelected} onChange={() => toggleRow(id)} />
+                    <input
+                      type="checkbox"
+                      className="mgs-data-table__checkbox"
+                      aria-label={`Select row ${id}`}
+                      checked={isSelected}
+                      onChange={() => toggleRow(id)}
+                    />
                   </TableCell>
                 )}
                 {columns.map((col) => (
                   <TableCell key={col.key} style={{ textAlign: col.align }}>
-                    {col.cell ? col.cell(row) : String((col.accessor ?? ((r: T) => defaultValue(r, col.key)))(row) ?? '')}
+                    {col.cell
+                      ? col.cell(row)
+                      : String((col.accessor ?? ((r: T) => defaultValue(r, col.key)))(row) ?? '')}
                   </TableCell>
                 ))}
               </TableRow>

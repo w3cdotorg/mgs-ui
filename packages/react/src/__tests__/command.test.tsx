@@ -12,7 +12,13 @@ import {
   CommandShortcut,
 } from '../index'
 
-function Fixture({ onSelect, filter }: { onSelect?: (v: string) => void; filter?: React.ComponentProps<typeof Command>['filter'] }) {
+function Fixture({
+  onSelect,
+  filter,
+}: {
+  onSelect?: (v: string) => void
+  filter?: React.ComponentProps<typeof Command>['filter']
+}) {
   return (
     <Command label="Actions" filter={filter}>
       <CommandInput placeholder="Type a command" />

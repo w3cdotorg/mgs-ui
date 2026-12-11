@@ -27,10 +27,14 @@ import {
 
 describe('Codec', () => {
   it('lights PTT only while someone speaks and scales the signal meter', () => {
-    const { rerender, container } = render(<Codec frequency={140.85} left={{ name: 'A' }} right={{ name: 'B' }} sound={false} />)
+    const { rerender, container } = render(
+      <Codec frequency={140.85} left={{ name: 'A' }} right={{ name: 'B' }} sound={false} />,
+    )
     expect(container.querySelector('.mgs-codec__ptt')).not.toHaveClass('is-on')
     expect(container.querySelectorAll('.mgs-codec__bar.is-on')).toHaveLength(6)
-    rerender(<Codec frequency={140.85} left={{ name: 'A' }} right={{ name: 'B' }} speaker="right" signal={0} sound={false} />)
+    rerender(
+      <Codec frequency={140.85} left={{ name: 'A' }} right={{ name: 'B' }} speaker="right" signal={0} sound={false} />,
+    )
     expect(container.querySelector('.mgs-codec__ptt')).toHaveClass('is-on')
     expect(container.querySelectorAll('.mgs-codec__bar.is-on')).toHaveLength(0)
     expect(screen.getByRole('img', { name: 'Signal 0 of 5' })).toBeInTheDocument()
@@ -134,7 +138,17 @@ describe('Radar', () => {
   it('draws the sample walls by default and custom walls in radar units', () => {
     const { container, rerender } = render(<Radar />)
     expect(container.querySelectorAll('.mgs-radar__walls polyline').length).toBeGreaterThan(2)
-    rerender(<Radar range={100} walls={[[[-100, 0], [100, 0]]]} />)
+    rerender(
+      <Radar
+        range={100}
+        walls={[
+          [
+            [-100, 0],
+            [100, 0],
+          ],
+        ]}
+      />,
+    )
     const lines = container.querySelectorAll('.mgs-radar__walls polyline')
     expect(lines).toHaveLength(1)
     expect(lines[0]).toHaveAttribute('points', '0,50 100,50')
@@ -142,7 +156,12 @@ describe('Radar', () => {
 
   it('marks enemy states, skips cones on request and hides everything when jammed', () => {
     const { container, rerender } = render(
-      <Radar enemies={[{ x: 10, y: 10, state: 'caution' }, { x: -10, y: 0, cone: false }]} />,
+      <Radar
+        enemies={[
+          { x: 10, y: 10, state: 'caution' },
+          { x: -10, y: 0, cone: false },
+        ]}
+      />,
     )
     expect(container.querySelectorAll('.mgs-radar__enemy')).toHaveLength(2)
     expect(container.querySelector('.mgs-radar__enemy.is-caution')).toBeInTheDocument()
@@ -172,7 +191,9 @@ describe('ItemSelector / ItemSlot', () => {
 
   it('lays the corner menu out as a column plus a bottom row and cycles with any arrow', () => {
     const onValueChange = vi.fn()
-    render(<ItemSelector layout="corner" columnCount={2} items={items} allowNone={false} onValueChange={onValueChange} />)
+    render(
+      <ItemSelector layout="corner" columnCount={2} items={items} allowNone={false} onValueChange={onValueChange} />,
+    )
     const list = screen.getByRole('listbox')
     expect(list).toHaveClass('mgs-item-selector--corner')
     expect(list).not.toHaveAttribute('aria-orientation')
@@ -233,7 +254,13 @@ describe('LifeBar / StatusHUD', () => {
 
   it('StatusHUD builds on LifeBar, shows only the requested slots and names the gauge', () => {
     const { container } = render(
-      <StatusHUD life={10} name="Kestrel" secondary={40} secondaryVariant="stamina" item={{ id: 'r', name: 'Ration', count: 1, max: 2 }} />,
+      <StatusHUD
+        life={10}
+        name="Kestrel"
+        secondary={40}
+        secondaryVariant="stamina"
+        item={{ id: 'r', name: 'Ration', count: 1, max: 2 }}
+      />,
     )
     expect(container.querySelectorAll('.mgs-life-bar')).toHaveLength(2)
     const life = screen.getByRole('meter', { name: 'Kestrel' })
@@ -288,7 +315,9 @@ describe('OptionMenu', () => {
     const caption = within(menu).getByRole('radiogroup', { name: 'Caption' })
     expect(within(caption).getByRole('radio', { name: 'On' })).toBeChecked()
     expect(within(caption).getByRole('radio', { name: 'Off' })).not.toBeChecked()
-    expect(within(screen.getByRole('radiogroup', { name: 'Sound' })).getByRole('radio', { name: 'Monaural' })).toBeChecked()
+    expect(
+      within(screen.getByRole('radiogroup', { name: 'Sound' })).getByRole('radio', { name: 'Monaural' }),
+    ).toBeChecked()
     expect(screen.getByRole('radiogroup', { name: 'Sound' })).toHaveClass('is-right')
   })
 
@@ -330,7 +359,9 @@ describe('OptionMenu', () => {
     expect(locked).toHaveAttribute('aria-disabled', 'true')
     await user.click(within(locked).getByRole('radio', { name: 'B' }))
     expect(within(locked).getByRole('radio', { name: 'A' })).toBeChecked()
-    within(locked).getAllByRole('radio').forEach((r) => expect(r).toHaveAttribute('tabindex', '-1'))
+    within(locked)
+      .getAllByRole('radio')
+      .forEach((r) => expect(r).toHaveAttribute('tabindex', '-1'))
   })
 
   it('supports controlled values with object options', async () => {
@@ -429,7 +460,9 @@ describe('Survival viewer', () => {
   })
 
   it('CamoIndex announces the percentage and flags negative values', () => {
-    const { rerender, container } = render(<CamoIndex value={84.6} uniform="Woodland" face="Stripe" swatch="rgb(10, 20, 30)" />)
+    const { rerender, container } = render(
+      <CamoIndex value={84.6} uniform="Woodland" face="Stripe" swatch="rgb(10, 20, 30)" />,
+    )
     expect(screen.getByRole('group', { name: 'Camouflage index: 85%' })).toBeInTheDocument()
     expect(container.firstChild).not.toHaveClass('is-negative')
     expect(container.querySelector('.mgs-camo-index__swatch')).toHaveStyle({ background: 'rgb(10, 20, 30)' })
@@ -447,7 +480,9 @@ describe('Survival viewer', () => {
   })
 
   it('CureStatus lists conditions and exposes treatment as a clamped meter', () => {
-    const { rerender, container } = render(<CureStatus injury="Cut" conditions={['Bleeding.', 'No bandage.']} cure={25.4} />)
+    const { rerender, container } = render(
+      <CureStatus injury="Cut" conditions={['Bleeding.', 'No bandage.']} cure={25.4} />,
+    )
     const region = screen.getByRole('region', { name: 'Cut' })
     expect(within(region).getAllByRole('listitem')).toHaveLength(2)
     const meter = within(region).getByRole('meter', { name: 'Cure' })

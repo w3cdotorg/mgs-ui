@@ -75,7 +75,10 @@ export function SaveList({
     defaultValue: defaultValue ?? saves[0]?.id ?? '',
     onChange: onValueChange,
   })
-  const index = Math.max(0, saves.findIndex((s) => s.id === selected))
+  const index = Math.max(
+    0,
+    saves.findIndex((s) => s.id === selected),
+  )
   const refs = React.useRef<Array<HTMLDivElement | null>>([])
 
   const confirm = (s: SaveData) => {

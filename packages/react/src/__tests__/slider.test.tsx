@@ -44,7 +44,9 @@ describe('Slider', () => {
   it('moves by one step with the arrow keys', async () => {
     const onValueChange = vi.fn()
     const onValueCommit = vi.fn()
-    render(<Slider aria-label="v" defaultValue={50} step={5} onValueChange={onValueChange} onValueCommit={onValueCommit} />)
+    render(
+      <Slider aria-label="v" defaultValue={50} step={5} onValueChange={onValueChange} onValueCommit={onValueCommit} />,
+    )
     const slider = screen.getByRole('slider')
     slider.focus()
     await userEvent.keyboard('{ArrowRight}')

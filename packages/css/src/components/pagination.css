@@ -1,5 +1,13 @@
 /* Pagination — numbered page selector */
-.mgs-pagination__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mgs-space-1); margin: 0; padding: 0; list-style: none; }
+.mgs-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mgs-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .mgs-pagination__item {
   min-width: 2.4em;
   padding: var(--mgs-space-1) var(--mgs-space-2);
@@ -13,17 +21,38 @@
   letter-spacing: var(--mgs-tracking);
   cursor: pointer;
 }
-.mgs-pagination__item:hover:not(:disabled) { color: var(--mgs-ink); background: var(--mgs-surface-hover); border-color: var(--mgs-line-strong); }
-.mgs-pagination__item[aria-current="page"] {
+.mgs-pagination__item:hover:not(:disabled) {
+  color: var(--mgs-ink);
+  background: var(--mgs-surface-hover);
+  border-color: var(--mgs-line-strong);
+}
+.mgs-pagination__item[aria-current='page'] {
   background: var(--mgs-select-bg);
   border-color: var(--mgs-select-bg);
   color: var(--mgs-select-ink);
   box-shadow: 0 0 8px color-mix(in srgb, var(--mgs-select-bg) 50%, transparent);
 }
-.mgs-pagination__item:disabled { opacity: 0.35; cursor: not-allowed; }
-.mgs-pagination__nav { text-transform: var(--mgs-text-transform); }
-.mgs-pagination__gap { padding: 0 var(--mgs-space-1); color: var(--mgs-ink-muted); }
-@media (max-width: 480px) { .mgs-pagination__nav-text { display: none; } }
-.mgs-pagination__item:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
-[data-mgs-theme="mgs2"] .mgs-pagination__item[aria-current="page"],
-[data-mgs-theme="mgs3"] .mgs-pagination__item[aria-current="page"] { box-shadow: none; }
+.mgs-pagination__item:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.mgs-pagination__nav {
+  text-transform: var(--mgs-text-transform);
+}
+.mgs-pagination__gap {
+  padding: 0 var(--mgs-space-1);
+  color: var(--mgs-ink-muted);
+}
+@media (max-width: 480px) {
+  .mgs-pagination__nav-text {
+    display: none;
+  }
+}
+.mgs-pagination__item:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 2px;
+}
+[data-mgs-theme='mgs2'] .mgs-pagination__item[aria-current='page'],
+[data-mgs-theme='mgs3'] .mgs-pagination__item[aria-current='page'] {
+  box-shadow: none;
+}

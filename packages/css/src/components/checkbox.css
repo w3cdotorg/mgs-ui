@@ -13,15 +13,34 @@
   border-radius: var(--mgs-radius);
   cursor: pointer;
 }
-.mgs-checkbox:hover:not(:disabled) { box-shadow: var(--mgs-glow); }
-.mgs-checkbox:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
-.mgs-checkbox:disabled { opacity: 0.4; cursor: not-allowed; }
-.mgs-checkbox__mark { width: 60%; height: 60%; }
-.mgs-checkbox[data-state="checked"] { border-color: var(--mgs-accent); }
-.mgs-checkbox[data-state="checked"] .mgs-checkbox__mark { background: var(--mgs-select-bg); box-shadow: 0 0 6px color-mix(in srgb, var(--mgs-select-bg) 60%, transparent); }
-.mgs-checkbox[data-state="indeterminate"] .mgs-checkbox__mark { height: 2px; background: var(--mgs-select-bg); }
+.mgs-checkbox:hover:not(:disabled) {
+  box-shadow: var(--mgs-glow);
+}
+.mgs-checkbox:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 2px;
+}
+.mgs-checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mgs-checkbox__mark {
+  width: 60%;
+  height: 60%;
+}
+.mgs-checkbox[data-state='checked'] {
+  border-color: var(--mgs-accent);
+}
+.mgs-checkbox[data-state='checked'] .mgs-checkbox__mark {
+  background: var(--mgs-select-bg);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--mgs-select-bg) 60%, transparent);
+}
+.mgs-checkbox[data-state='indeterminate'] .mgs-checkbox__mark {
+  height: 2px;
+  background: var(--mgs-select-bg);
+}
 /* MGS3: a tick, like the equipped mark of the camouflage list */
-[data-mgs-theme="mgs3"] .mgs-checkbox[data-state="checked"] .mgs-checkbox__mark {
+[data-mgs-theme='mgs3'] .mgs-checkbox[data-state='checked'] .mgs-checkbox__mark {
   width: 5px;
   height: 9px;
   margin-top: -2px;
@@ -31,4 +50,6 @@
   box-shadow: none;
   transform: rotate(40deg);
 }
-[data-mgs-theme="mgs2"] .mgs-checkbox[data-state="checked"] .mgs-checkbox__mark { box-shadow: none; }
+[data-mgs-theme='mgs2'] .mgs-checkbox[data-state='checked'] .mgs-checkbox__mark {
+  box-shadow: none;
+}

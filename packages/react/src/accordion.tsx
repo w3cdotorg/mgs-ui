@@ -7,7 +7,13 @@ interface AccordionContextValue {
   toggle: (value: string) => void
 }
 const AccordionContext = React.createContext<AccordionContextValue | null>(null)
-const ItemContext = React.createContext<{ value: string; open: boolean; triggerId: string; contentId: string; disabled?: boolean } | null>(null)
+const ItemContext = React.createContext<{
+  value: string
+  open: boolean
+  triggerId: string
+  contentId: string
+  disabled?: boolean
+} | null>(null)
 
 interface AccordionBaseProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
   /** Allow closing the open item in single mode (default true). */
@@ -28,22 +34,33 @@ export interface AccordionMultipleProps extends AccordionBaseProps {
 export type AccordionProps = AccordionSingleProps | AccordionMultipleProps
 
 export function Accordion(props: AccordionProps) {
-  const { type = 'single', value, defaultValue, onValueChange, collapsible = true, className, onKeyDown, ...rest } = props as AccordionProps & {
+  const {
+    type = 'single',
+    value,
+    defaultValue,
+    onValueChange,
+    collapsible = true,
+    className,
+    onKeyDown,
+    ...rest
+  } = props as AccordionProps & {
     value?: string | string[]
     defaultValue?: string | string[]
     onValueChange?: (v: any) => void
   }
-  const toArray = (v: string | string[] | undefined): string[] => (v == null ? [] : Array.isArray(v) ? v : v === '' ? [] : [v])
+  const toArray = (v: string | string[] | undefined): string[] =>
+    v == null ? [] : Array.isArray(v) ? v : v === '' ? [] : [v]
   const [inner, setInner] = React.useState<string[]>(toArray(defaultValue))
   const openValues = value !== undefined ? toArray(value) : inner
 
   const toggle = React.useCallback(
     (item: string) => {
       let next: string[]
-      if (type === 'multiple') next = openValues.includes(item) ? openValues.filter((v) => v !== item) : [...openValues, item]
+      if (type === 'multiple')
+        next = openValues.includes(item) ? openValues.filter((v) => v !== item) : [...openValues, item]
       else next = openValues.includes(item) ? (collapsible ? [] : openValues) : [item]
       if (value === undefined) setInner(next)
-      onValueChange?.(type === 'multiple' ? next : next[0] ?? '')
+      onValueChange?.(type === 'multiple' ? next : (next[0] ?? ''))
     },
     [type, openValues, collapsible, value, onValueChange],
   )
@@ -55,7 +72,9 @@ export function Accordion(props: AccordionProps) {
         onKeyDown={(e) => {
           onKeyDown?.(e)
           if (e.defaultPrevented) return
-          const triggers = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('.mgs-accordion__trigger:not(:disabled)'))
+          const triggers = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>('.mgs-accordion__trigger:not(:disabled)'),
+          )
           const i = triggers.indexOf(document.activeElement as HTMLButtonElement)
           if (i < 0) return
           const n = nextIndex(e.key, i, triggers.length)
@@ -86,7 +105,12 @@ export function AccordionItem({ value, disabled, className, ...rest }: Accordion
   )
 }
 
-export function AccordionTrigger({ className, children, onClick, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export function AccordionTrigger({
+  className,
+  children,
+  onClick,
+  ...rest
+}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const ctx = React.useContext(AccordionContext)!
   const item = React.useContext(ItemContext)
   const { play } = useSound()
@@ -121,5 +145,13 @@ export function AccordionContent({ className, ...rest }: React.HTMLAttributes<HT
   const item = React.useContext(ItemContext)
   if (!item) throw new Error('AccordionContent must be used inside <AccordionItem>')
   if (!item.open) return null
-  return <div role="region" id={item.contentId} aria-labelledby={item.triggerId} className={cn('mgs-accordion__content', className)} {...rest} />
+  return (
+    <div
+      role="region"
+      id={item.contentId}
+      aria-labelledby={item.triggerId}
+      className={cn('mgs-accordion__content', className)}
+      {...rest}
+    />
+  )
 }

@@ -1,6 +1,14 @@
 /* RadioGroup */
-.mgs-radio-group { display: flex; flex-direction: column; gap: var(--mgs-space-2); }
-.mgs-radio-group--horizontal { flex-direction: row; flex-wrap: wrap; gap: var(--mgs-space-4); }
+.mgs-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mgs-space-2);
+}
+.mgs-radio-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mgs-space-4);
+}
 .mgs-radio {
   display: inline-flex;
   align-items: center;
@@ -14,9 +22,18 @@
   border: 0;
   cursor: pointer;
 }
-.mgs-radio:disabled { opacity: 0.4; cursor: not-allowed; }
-.mgs-radio:hover:not(:disabled), .mgs-radio[data-state="checked"] { color: var(--mgs-ink); }
-.mgs-radio:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 3px; }
+.mgs-radio:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mgs-radio:hover:not(:disabled),
+.mgs-radio[data-state='checked'] {
+  color: var(--mgs-ink);
+}
+.mgs-radio:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 3px;
+}
 .mgs-radio__dot {
   flex: none;
   display: grid;
@@ -27,9 +44,24 @@
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.5);
 }
-.mgs-radio__dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
-.mgs-radio[data-state="checked"] .mgs-radio__dot { border-color: var(--mgs-accent); }
-.mgs-radio[data-state="checked"] .mgs-radio__dot::after { background: var(--mgs-select-bg); box-shadow: 0 0 6px color-mix(in srgb, var(--mgs-select-bg) 60%, transparent); }
-[data-mgs-theme="mgs2"] .mgs-radio[data-state="checked"] .mgs-radio__dot::after,
-[data-mgs-theme="mgs3"] .mgs-radio[data-state="checked"] .mgs-radio__dot::after { box-shadow: none; }
-[data-mgs-theme="mgs3"] .mgs-radio[data-state="checked"] { font-weight: 700; }
+.mgs-radio__dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+}
+.mgs-radio[data-state='checked'] .mgs-radio__dot {
+  border-color: var(--mgs-accent);
+}
+.mgs-radio[data-state='checked'] .mgs-radio__dot::after {
+  background: var(--mgs-select-bg);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--mgs-select-bg) 60%, transparent);
+}
+[data-mgs-theme='mgs2'] .mgs-radio[data-state='checked'] .mgs-radio__dot::after,
+[data-mgs-theme='mgs3'] .mgs-radio[data-state='checked'] .mgs-radio__dot::after {
+  box-shadow: none;
+}
+[data-mgs-theme='mgs3'] .mgs-radio[data-state='checked'] {
+  font-weight: 700;
+}

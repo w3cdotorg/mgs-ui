@@ -51,12 +51,40 @@ function conePath(cx: number, cy: number, angle: number, length: number, spread:
 
 /** Sample floor plan: a room, a corridor going east and a side passage. */
 export const RADAR_SAMPLE_WALLS: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [
-  [[-70, -55], [20, -55], [20, -20], [95, -20]],
-  [[95, 15], [20, 15], [20, 60], [-25, 60], [-25, 95]],
-  [[-60, 95], [-60, 60], [-70, 60], [-70, -55]],
-  [[45, -95], [45, -55]],
-  [[70, -95], [70, -20]],
-  [[-40, -25], [-10, -25], [-10, 5], [-40, 5], [-40, -25]],
+  [
+    [-70, -55],
+    [20, -55],
+    [20, -20],
+    [95, -20],
+  ],
+  [
+    [95, 15],
+    [20, 15],
+    [20, 60],
+    [-25, 60],
+    [-25, 95],
+  ],
+  [
+    [-60, 95],
+    [-60, 60],
+    [-70, 60],
+    [-70, -55],
+  ],
+  [
+    [45, -95],
+    [45, -55],
+  ],
+  [
+    [70, -95],
+    [70, -20],
+  ],
+  [
+    [-40, -25],
+    [-10, -25],
+    [-10, 5],
+    [-40, 5],
+    [-40, -25],
+  ],
 ]
 
 /** Top-down soliton-style minimap: wireframe walls, enemy markers and vision cones. */
@@ -126,7 +154,10 @@ export function Radar({
             return (
               <g key={e.id ?? i} className={cn('mgs-radar__enemy', `is-${state}`)}>
                 {e.cone !== false && (
-                  <path className="mgs-radar__cone" d={conePath(cx, cy, e.angle ?? 0, state === 'alert' ? 22 : 16, 28)} />
+                  <path
+                    className="mgs-radar__cone"
+                    d={conePath(cx, cy, e.angle ?? 0, state === 'alert' ? 22 : 16, 28)}
+                  />
                 )}
                 <circle cx={cx} cy={cy} r="2.2" className="mgs-radar__dot" />
               </g>

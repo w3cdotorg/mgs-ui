@@ -38,7 +38,14 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, classN
     <nav aria-label="Pagination" className={cn('mgs-pagination', className)} {...rest}>
       <ul className="mgs-pagination__list">
         <li>
-          <button type="button" className="mgs-pagination__item mgs-pagination__nav" onClick={() => go(page - 1)} disabled={page <= 1} aria-label="Previous page" data-mgs-sound="cursor">
+          <button
+            type="button"
+            className="mgs-pagination__item mgs-pagination__nav"
+            onClick={() => go(page - 1)}
+            disabled={page <= 1}
+            aria-label="Previous page"
+            data-mgs-sound="cursor"
+          >
             ◀ <span className="mgs-pagination__nav-text">Prev</span>
           </button>
         </li>
@@ -63,7 +70,14 @@ export function Pagination({ page, pageCount, onPageChange, siblings = 1, classN
           ),
         )}
         <li>
-          <button type="button" className="mgs-pagination__item mgs-pagination__nav" onClick={() => go(page + 1)} disabled={page >= pageCount} aria-label="Next page" data-mgs-sound="cursor">
+          <button
+            type="button"
+            className="mgs-pagination__item mgs-pagination__nav"
+            onClick={() => go(page + 1)}
+            disabled={page >= pageCount}
+            aria-label="Next page"
+            data-mgs-sound="cursor"
+          >
             <span className="mgs-pagination__nav-text">Next</span> ▶
           </button>
         </li>

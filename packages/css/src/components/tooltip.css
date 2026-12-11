@@ -15,5 +15,12 @@
   pointer-events: none;
   animation: mgs-fade-in var(--mgs-duration) var(--mgs-ease);
 }
-.mgs-tooltip__trigger { text-decoration: underline dotted var(--mgs-line-strong); cursor: help; }
-@media (prefers-reduced-motion: reduce) { .mgs-tooltip { animation: none; } }
+.mgs-tooltip__trigger {
+  text-decoration: underline dotted var(--mgs-line-strong);
+  cursor: help;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mgs-tooltip {
+    animation: none;
+  }
+}

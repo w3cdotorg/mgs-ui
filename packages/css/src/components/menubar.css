@@ -26,7 +26,7 @@
   background: var(--mgs-surface-hover);
   outline: none;
 }
-.mgs-menubar__trigger[data-state="open"] {
+.mgs-menubar__trigger[data-state='open'] {
   color: var(--mgs-select-ink);
   background: var(--mgs-select-bg);
   text-shadow: none;

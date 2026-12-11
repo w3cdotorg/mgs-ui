@@ -181,8 +181,8 @@ function NotFound({ path }: { path: string }) {
     <>
       <PageTitle eyebrow="Signal lost">Page not found</PageTitle>
       <p className="docs-lead">
-        Nothing at <code>{path}</code>. Head back to the <a href={href('/')}>overview</a> or search with{' '}
-        <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>.
+        Nothing at <code>{path}</code>. Head back to the <a href={href('/')}>overview</a> or search with <Kbd>Ctrl</Kbd>{' '}
+        <Kbd>K</Kbd>.
       </p>
     </>
   )
@@ -217,7 +217,12 @@ function Header({
         </a>
       </div>
       <div className="docs-header-controls">
-        <button type="button" className="docs-search-button" onClick={onOpenPalette} aria-keyshortcuts="Control+K Meta+K">
+        <button
+          type="button"
+          className="docs-search-button"
+          onClick={onOpenPalette}
+          aria-keyshortcuts="Control+K Meta+K"
+        >
           <span>Search</span>
           <span className="docs-search-keys" aria-hidden="true">
             <Kbd>Ctrl</Kbd>
@@ -247,10 +252,12 @@ function Header({
             </SelectContent>
           </Select>
         </div>
-        <label className="docs-control">
-          <span className="mgs-label docs-control-label">Sound</span>
+        <div className="docs-control">
+          <span className="mgs-label docs-control-label" aria-hidden="true">
+            Sound
+          </span>
           <Switch checked={sound} onCheckedChange={onSoundChange} aria-label="Sound effects" />
-        </label>
+        </div>
         <a className="docs-link" href="https://github.com/w3cdotorg/mgs-ui">
           GitHub
         </a>

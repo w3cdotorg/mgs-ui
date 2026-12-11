@@ -8,10 +8,17 @@ export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> 
   striped?: boolean
 }
 
-export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Table({ compact, striped, className, ...rest }, ref) {
+export const Table = React.forwardRef<HTMLTableElement, TableProps>(function Table(
+  { compact, striped, className, ...rest },
+  ref,
+) {
   return (
     <div className="mgs-table-wrap">
-      <table ref={ref} className={cn('mgs-table', compact && 'mgs-table--compact', striped && 'mgs-table--striped', className)} {...rest} />
+      <table
+        ref={ref}
+        className={cn('mgs-table', compact && 'mgs-table--compact', striped && 'mgs-table--striped', className)}
+        {...rest}
+      />
     </div>
   )
 })

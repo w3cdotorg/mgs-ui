@@ -41,7 +41,11 @@ export const Slider = React.forwardRef<HTMLDivElement, SliderProps>(function Sli
   },
   ref,
 ) {
-  const [current, setCurrent] = useControllableState({ value, defaultValue: defaultValue ?? min, onChange: onValueChange })
+  const [current, setCurrent] = useControllableState({
+    value,
+    defaultValue: defaultValue ?? min,
+    onChange: onValueChange,
+  })
   const trackRef = React.useRef<HTMLDivElement>(null)
   const { play } = useSound()
   const pct = max === min ? 0 : ((current - min) / (max - min)) * 100

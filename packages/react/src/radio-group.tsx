@@ -21,7 +21,18 @@ export interface RadioGroupProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 }
 
 export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
-  { value, defaultValue, onValueChange, name, disabled, orientation = 'vertical', className, children, onKeyDown, ...rest },
+  {
+    value,
+    defaultValue,
+    onValueChange,
+    name,
+    disabled,
+    orientation = 'vertical',
+    className,
+    children,
+    onKeyDown,
+    ...rest
+  },
   ref,
 ) {
   const [current, setCurrent] = useControllableState<string | undefined>({
@@ -59,7 +70,9 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(func
         className={cn('mgs-radio-group', orientation === 'horizontal' && 'mgs-radio-group--horizontal', className)}
         onKeyDown={(e) => {
           onKeyDown?.(e)
-          const items = Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not([disabled])') ?? [])
+          const items = Array.from(
+            rootRef.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]:not([disabled])') ?? [],
+          )
           const idx = items.indexOf(document.activeElement as HTMLButtonElement)
           if (idx < 0) return
           const n = nextIndex(e.key, idx, items.length, { orientation: 'both' })

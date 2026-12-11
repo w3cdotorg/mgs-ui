@@ -1,5 +1,14 @@
 import * as React from 'react'
-import { cn, composeRefs, Portal, useControllableState, useFloating, useOutsideClick, type Align, type Side } from './lib/utils'
+import {
+  cn,
+  composeRefs,
+  Portal,
+  useControllableState,
+  useFloating,
+  useOutsideClick,
+  type Align,
+  type Side,
+} from './lib/utils'
 import { handleRovingKey, useFloatingRef } from './overlay-shared'
 import { useSound } from './sound'
 
@@ -143,7 +152,10 @@ export function SelectValue({ placeholder, className, ...rest }: SelectValueProp
   const { value, items } = useSelect()
   const label = value !== undefined ? items.current.get(value) : undefined
   return (
-    <span className={cn('mgs-select__value', label === undefined && 'mgs-select__value--placeholder', className)} {...rest}>
+    <span
+      className={cn('mgs-select__value', label === undefined && 'mgs-select__value--placeholder', className)}
+      {...rest}
+    >
       {label ?? placeholder}
     </span>
   )
@@ -161,7 +173,11 @@ export const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps
 ) {
   const { open, setOpen, triggerRef, contentId } = useSelect()
   const contentRef = React.useRef<HTMLDivElement | null>(null)
-  const { style: floating, side: placed, update } = useFloating(triggerRef, contentRef, open, {
+  const {
+    style: floating,
+    side: placed,
+    update,
+  } = useFloating(triggerRef, contentRef, open, {
     side,
     align,
     offset: sideOffset,
@@ -291,5 +307,5 @@ export function SelectLabel({ className, ...rest }: React.HTMLAttributes<HTMLDiv
 export function SelectSeparator({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   const collecting = React.useContext(CollectCtx)
   if (collecting) return null
-  return <div role="none" aria-hidden="true" className={cn('mgs-menu__separator', className)} {...rest} />
+  return <div aria-hidden="true" className={cn('mgs-menu__separator', className)} {...rest} />
 }

@@ -1,10 +1,35 @@
 /* Spinner */
-.mgs-spinner { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; --_s: 24px; }
-.mgs-spinner--sm { --_s: 16px; }
-.mgs-spinner--lg { --_s: 40px; }
+.mgs-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  --_s: 24px;
+}
+.mgs-spinner--sm {
+  --_s: 16px;
+}
+.mgs-spinner--lg {
+  --_s: 40px;
+}
 
-@keyframes mgs-spinner-bar { 0%, 100% { transform: scaleY(0.25); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
-.mgs-spinner__bars { display: inline-flex; align-items: center; gap: calc(var(--_s) / 12); height: var(--_s); }
+@keyframes mgs-spinner-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.mgs-spinner__bars {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--_s) / 12);
+  height: var(--_s);
+}
 .mgs-spinner__bars > span {
   width: calc(var(--_s) / 7);
   height: 100%;
@@ -20,7 +45,14 @@
   border-radius: 50%;
   border: 1px solid var(--mgs-line-strong);
   background:
-    radial-gradient(circle, transparent 0 32%, var(--mgs-line) 33% 34%, transparent 35% 65%, var(--mgs-line) 66% 67%, transparent 68%),
+    radial-gradient(
+      circle,
+      transparent 0 32%,
+      var(--mgs-line) 33% 34%,
+      transparent 35% 65%,
+      var(--mgs-line) 66% 67%,
+      transparent 68%
+    ),
     var(--mgs-codec-bg);
   overflow: hidden;
 }
@@ -44,8 +76,15 @@
 }
 @media (prefers-reduced-motion: reduce) {
   /* static states: an equaliser frozen mid-beat, a radar with its sweep parked */
-  .mgs-spinner__bars > span { animation: none; opacity: 0.85; }
-  .mgs-spinner__bars > span:nth-child(odd) { transform: scaleY(0.5); }
+  .mgs-spinner__bars > span {
+    animation: none;
+    opacity: 0.85;
+  }
+  .mgs-spinner__bars > span:nth-child(odd) {
+    transform: scaleY(0.5);
+  }
   .mgs-spinner__sweep,
-  .mgs-spinner__blip { animation: none; }
+  .mgs-spinner__blip {
+    animation: none;
+  }
 }

@@ -22,17 +22,39 @@ export default tseslint.config(
       ...jsxA11y.flatConfigs.recommended.rules,
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'warn',
-      // Custom widgets implement their own keyboard handling at the container level.
+      '@typescript-eslint/no-empty-object-type': ['error', { allowInterfaces: 'with-single-extends' }],
       'jsx-a11y/no-autofocus': 'off',
+      // Scrollable regions must be keyboard-focusable (axe: scrollable-region-focusable).
+      'jsx-a11y/no-noninteractive-tabindex': 'off',
+    },
+  },
+  {
+    // The library implements composite widgets (listbox, menu, tabs, grid...) with roving focus
+    // or aria-activedescendant: keyboard handling lives on the container, and wrappers forward
+    // children/alt through props, which these static rules cannot see. Behaviour is covered by
+    // the unit tests and the axe audit of the docs site instead.
+    files: ['packages/react/src/**/*.tsx'],
+    rules: {
+      'jsx-a11y/no-static-element-interactions': 'off',
+      'jsx-a11y/no-noninteractive-element-interactions': 'off',
+      'jsx-a11y/click-events-have-key-events': 'off',
+      'jsx-a11y/interactive-supports-focus': 'off',
+      'jsx-a11y/heading-has-content': 'off',
+      'jsx-a11y/alt-text': 'off',
     },
   },
   {
     files: ['**/__tests__/**', '**/*.test.{ts,tsx}', '**/vitest.setup.ts'],
     languageOptions: { globals: { ...globals.vitest } },
-    rules: { '@typescript-eslint/no-explicit-any': 'off', 'jsx-a11y/no-static-element-interactions': 'off', 'jsx-a11y/click-events-have-key-events': 'off' },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+      'jsx-a11y/no-static-element-interactions': 'off',
+      'jsx-a11y/click-events-have-key-events': 'off',
+    },
   },
   {
     files: ['**/*.{js,mjs,cjs}', '**/scripts/**'],
-    languageOptions: { globals: { ...globals.node } },
+    // Playwright scripts also run callbacks in the page.
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 )

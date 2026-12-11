@@ -56,27 +56,28 @@ export function HoverCard({ openDelay = 500, closeDelay = 250, onOpenChange, chi
   return <HoverCardCtx.Provider value={ctx}>{children}</HoverCardCtx.Provider>
 }
 
-export const HoverCardTrigger = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement> & { asChild?: boolean }>(
-  function HoverCardTrigger({ asChild = true, children, ...rest }, ref) {
-    const { open, scheduleOpen, scheduleClose, triggerRef, contentId } = useHoverCard()
-    const props = {
-      ref: composeRefs(triggerRef, ref),
-      'aria-describedby': open ? contentId : undefined,
-      'data-state': open ? 'open' : 'closed',
-      onPointerEnter: scheduleOpen,
-      onPointerLeave: scheduleClose,
-      onFocus: scheduleOpen,
-      onBlur: scheduleClose,
-      ...rest,
-    }
-    if (asChild && React.isValidElement(children)) return <Slot {...props}>{children}</Slot>
-    return (
-      <span tabIndex={0} className="mgs-hover-card__trigger" {...props}>
-        {children}
-      </span>
-    )
-  },
-)
+export const HoverCardTrigger = React.forwardRef<
+  HTMLElement,
+  React.HTMLAttributes<HTMLElement> & { asChild?: boolean }
+>(function HoverCardTrigger({ asChild = true, children, ...rest }, ref) {
+  const { open, scheduleOpen, scheduleClose, triggerRef, contentId } = useHoverCard()
+  const props = {
+    ref: composeRefs(triggerRef, ref),
+    'aria-describedby': open ? contentId : undefined,
+    'data-state': open ? 'open' : 'closed',
+    onPointerEnter: scheduleOpen,
+    onPointerLeave: scheduleClose,
+    onFocus: scheduleOpen,
+    onBlur: scheduleClose,
+    ...rest,
+  }
+  if (asChild && React.isValidElement(children)) return <Slot {...props}>{children}</Slot>
+  return (
+    <span tabIndex={0} className="mgs-hover-card__trigger" {...props}>
+      {children}
+    </span>
+  )
+})
 
 export interface HoverCardContentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   side?: Side
@@ -91,7 +92,11 @@ export const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardConten
 ) {
   const { open, scheduleClose, cancel, triggerRef, contentId } = useHoverCard()
   const contentRef = React.useRef<HTMLDivElement | null>(null)
-  const { style: floating, side: placed, update } = useFloating(triggerRef, contentRef, open, { side, align, offset: sideOffset })
+  const {
+    style: floating,
+    side: placed,
+    update,
+  } = useFloating(triggerRef, contentRef, open, { side, align, offset: sideOffset })
   const floatingRef = useFloatingRef(contentRef, update, ref)
   if (!open) return null
   return (

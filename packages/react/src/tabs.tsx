@@ -24,7 +24,14 @@ export interface TabsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
   orientation?: 'horizontal' | 'vertical'
 }
 
-export function Tabs({ value, defaultValue = '', onValueChange, orientation = 'horizontal', className, ...rest }: TabsProps) {
+export function Tabs({
+  value,
+  defaultValue = '',
+  onValueChange,
+  orientation = 'horizontal',
+  className,
+  ...rest
+}: TabsProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange })
   const baseId = React.useId()
   // Keep the tablist reachable by keyboard when no (enabled) tab is selected: the first enabled tab takes the tab stop.
@@ -41,7 +48,12 @@ export function Tabs({ value, defaultValue = '', onValueChange, orientation = 'h
   )
   return (
     <TabsContext.Provider value={ctx}>
-      <div ref={rootRef} className={cn('mgs-tabs', orientation === 'vertical' && 'mgs-tabs--vertical', className)} data-orientation={orientation} {...rest} />
+      <div
+        ref={rootRef}
+        className={cn('mgs-tabs', orientation === 'vertical' && 'mgs-tabs--vertical', className)}
+        data-orientation={orientation}
+        {...rest}
+      />
     </TabsContext.Provider>
   )
 }

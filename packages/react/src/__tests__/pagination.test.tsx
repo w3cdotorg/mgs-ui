@@ -107,11 +107,7 @@ describe('Pagination', () => {
 })
 
 describe('Breadcrumb', () => {
-  const items = [
-    { label: 'Base', href: '#base' },
-    { label: 'Dock', onClick: vi.fn() },
-    { label: 'Cargo lift' },
-  ]
+  const items = [{ label: 'Base', href: '#base' }, { label: 'Dock', onClick: vi.fn() }, { label: 'Cargo lift' }]
 
   it('is a navigation landmark with an ordered trail', () => {
     render(<Breadcrumb items={items} />)
@@ -130,7 +126,14 @@ describe('Breadcrumb', () => {
   })
 
   it('treats the last item as current even if it has an href', () => {
-    render(<Breadcrumb items={[{ label: 'Base', href: '#base' }, { label: 'Dock', href: '#dock' }]} />)
+    render(
+      <Breadcrumb
+        items={[
+          { label: 'Base', href: '#base' },
+          { label: 'Dock', href: '#dock' },
+        ]}
+      />,
+    )
     expect(screen.queryByRole('link', { name: 'Dock' })).toBeNull()
     expect(screen.getByText('Dock')).toHaveAttribute('aria-current', 'page')
   })

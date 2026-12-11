@@ -41,7 +41,12 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
         .map((r) => r.demo)
     : []
   const item = (d: Demo) => (
-    <CommandItem key={d.id} value={d.name} keywords={[d.id, d.group, d.description]} onSelect={() => go(componentPath(d.id))}>
+    <CommandItem
+      key={d.id}
+      value={d.name}
+      keywords={[d.id, d.group, d.description]}
+      onSelect={() => go(componentPath(d.id))}
+    >
       <span>{d.name}</span>
       <span className="docs-palette-group mgs-muted">{d.group}</span>
     </CommandItem>
@@ -58,25 +63,32 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
           Type to filter guides and components, use the arrow keys to move and Enter to open.
         </DialogDescription>
         <Command label="Search the documentation">
-          <CommandInput placeholder="Search components…" aria-label="Search" onChange={(e) => setQuery(e.target.value)} />
+          <CommandInput
+            placeholder="Search components…"
+            aria-label="Search"
+            onChange={(e) => setQuery(e.target.value)}
+          />
           <CommandList className="docs-palette-list">
             <CommandEmpty>No result.</CommandEmpty>
             <CommandGroup heading="Guides">
               {GUIDES.map((g) => (
-                <CommandItem key={g.path} value={g.label} keywords={['guide', g.description]} onSelect={() => go(g.path)}>
+                <CommandItem
+                  key={g.path}
+                  value={g.label}
+                  keywords={['guide', g.description]}
+                  onSelect={() => go(g.path)}
+                >
                   {g.label}
                 </CommandItem>
               ))}
             </CommandGroup>
-            {q ? (
-              ranked.length > 0 && <CommandGroup heading="Components">{ranked.map(item)}</CommandGroup>
-            ) : (
-              orderedGroups().map((group) => (
-                <CommandGroup key={group} heading={group}>
-                  {allDemos.filter((d) => d.group === group).map(item)}
-                </CommandGroup>
-              ))
-            )}
+            {q
+              ? ranked.length > 0 && <CommandGroup heading="Components">{ranked.map(item)}</CommandGroup>
+              : orderedGroups().map((group) => (
+                  <CommandGroup key={group} heading={group}>
+                    {allDemos.filter((d) => d.group === group).map(item)}
+                  </CommandGroup>
+                ))}
           </CommandList>
         </Command>
       </DialogContent>

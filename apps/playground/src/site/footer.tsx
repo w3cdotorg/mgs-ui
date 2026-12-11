@@ -2,10 +2,11 @@ export function Footer() {
   return (
     <footer className="docs-footer mgs-dim">
       <p>
-        <strong>Unofficial fan project.</strong> <em>Metal Gear</em>, <em>Metal Gear Solid</em>, <em>Sons of Liberty</em>{' '}
-        and <em>Snake Eater</em> are trademarks of Konami Digital Entertainment. mgs-ui is not affiliated with, sponsored
-        or endorsed by Konami, and ships no logos, artwork, audio or other assets from the games: all visuals are
-        original CSS and SVG, all sounds are synthesized in code. Fonts are under the SIL Open Font License 1.1.
+        <strong>Unofficial fan project.</strong> <em>Metal Gear</em>, <em>Metal Gear Solid</em>,{' '}
+        <em>Sons of Liberty</em> and <em>Snake Eater</em> are trademarks of Konami Digital Entertainment. mgs-ui is not
+        affiliated with, sponsored or endorsed by Konami, and ships no logos, artwork, audio or other assets from the
+        games: all visuals are original CSS and SVG, all sounds are synthesized in code. Fonts are under the SIL Open
+        Font License 1.1.
       </p>
       <p>
         MIT licensed · Inspired by <a href="https://github.com/bruceblay/materia-ui">materia-ui</a> ·{' '}

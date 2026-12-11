@@ -39,7 +39,10 @@ if (command === 'version') {
     const date = new Date().toISOString().slice(0, 10)
     const marker = text.indexOf('\n## ')
     const entry = `\n## ${version} - ${date}\n\n- _Describe the changes here._\n`
-    writeFileSync(CHANGELOG, marker === -1 ? text.trimEnd() + '\n' + entry : text.slice(0, marker) + entry + text.slice(marker))
+    writeFileSync(
+      CHANGELOG,
+      marker === -1 ? text.trimEnd() + '\n' + entry : text.slice(0, marker) + entry + text.slice(marker),
+    )
     console.log(`Added a CHANGELOG entry for ${version}: edit it, commit, then tag v${version}.`)
   }
 } else if (command === 'check') {

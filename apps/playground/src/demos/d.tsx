@@ -87,7 +87,15 @@ function CodecDemo() {
       </Codec>
       <div className="demo-row">
         <Button size="sm" onClick={next}>
-          {status === 'ringing' ? 'Answer' : status === 'idle' ? 'Call again' : typed ? (line < CALL.length - 1 ? 'Next line' : 'Hang up') : 'Skip'}
+          {status === 'ringing'
+            ? 'Answer'
+            : status === 'idle'
+              ? 'Call again'
+              : typed
+                ? line < CALL.length - 1
+                  ? 'Next line'
+                  : 'Hang up'
+                : 'Skip'}
         </Button>
         {status === 'idle' && (
           <Button size="sm" variant="outline" onClick={() => setStatus('ringing')}>
@@ -130,7 +138,12 @@ function RadarDemo() {
 
 function AlertDemo() {
   const [mode, setMode] = React.useState<AlertMode>('alert')
-  const nextMode: Record<AlertMode, AlertMode> = { alert: 'evasion', evasion: 'caution', caution: 'clear', clear: 'clear' }
+  const nextMode: Record<AlertMode, AlertMode> = {
+    alert: 'evasion',
+    evasion: 'caution',
+    caution: 'clear',
+    clear: 'clear',
+  }
   return (
     <div className="demo-col">
       <div className="demo-row" style={{ alignItems: 'flex-start' }}>
@@ -144,7 +157,13 @@ function AlertDemo() {
       </div>
       <div className="demo-row">
         {(['alert', 'evasion', 'caution', 'clear'] as AlertMode[]).map((m) => (
-          <Button key={m} size="sm" variant={m === mode ? 'primary' : 'default'} aria-pressed={m === mode} onClick={() => setMode(m)}>
+          <Button
+            key={m}
+            size="sm"
+            variant={m === mode ? 'primary' : 'default'}
+            aria-pressed={m === mode}
+            onClick={() => setMode(m)}
+          >
             {m}
           </Button>
         ))}
@@ -280,13 +299,57 @@ function OptionDemo() {
 }
 
 const CAMOS: CamoEntry[] = [
-  { id: 'bare', name: 'Bare', value: -20, swatch: 'linear-gradient(135deg, #c9a577, #b08a5c)', description: 'No uniform on the upper body. Offers very little concealment.' },
-  { id: 'olive', name: 'Olive drab', value: -5, swatch: CAMO_PATTERNS.oliveDrab, description: 'Standard issue. Unremarkable everywhere.' },
-  { id: 'tiger', name: 'Tiger', value: 0, swatch: CAMO_PATTERNS.tigerStripe, description: 'Striped pattern for tall grass and reeds.' },
-  { id: 'leaf', name: 'Leaf', value: 0, swatch: CAMO_PATTERNS.leaf, isNew: true, description: 'Bright foliage pattern for sunlit undergrowth.' },
-  { id: 'woodland', name: 'Woodland', value: 20, swatch: CAMO_PATTERNS.woodland, isNew: true, description: 'Dark blotches that vanish against tree trunks.' },
-  { id: 'desert', name: 'Desert', value: -30, swatch: CAMO_PATTERNS.desert, description: 'Sand pattern. Stands out badly in the jungle.' },
-  { id: 'splinter', name: 'Splinter', value: -5, swatch: CAMO_PATTERNS.splinter, description: 'Angular grey pattern for rock and concrete.' },
+  {
+    id: 'bare',
+    name: 'Bare',
+    value: -20,
+    swatch: 'linear-gradient(135deg, #c9a577, #b08a5c)',
+    description: 'No uniform on the upper body. Offers very little concealment.',
+  },
+  {
+    id: 'olive',
+    name: 'Olive drab',
+    value: -5,
+    swatch: CAMO_PATTERNS.oliveDrab,
+    description: 'Standard issue. Unremarkable everywhere.',
+  },
+  {
+    id: 'tiger',
+    name: 'Tiger',
+    value: 0,
+    swatch: CAMO_PATTERNS.tigerStripe,
+    description: 'Striped pattern for tall grass and reeds.',
+  },
+  {
+    id: 'leaf',
+    name: 'Leaf',
+    value: 0,
+    swatch: CAMO_PATTERNS.leaf,
+    isNew: true,
+    description: 'Bright foliage pattern for sunlit undergrowth.',
+  },
+  {
+    id: 'woodland',
+    name: 'Woodland',
+    value: 20,
+    swatch: CAMO_PATTERNS.woodland,
+    isNew: true,
+    description: 'Dark blotches that vanish against tree trunks.',
+  },
+  {
+    id: 'desert',
+    name: 'Desert',
+    value: -30,
+    swatch: CAMO_PATTERNS.desert,
+    description: 'Sand pattern. Stands out badly in the jungle.',
+  },
+  {
+    id: 'splinter',
+    name: 'Splinter',
+    value: -5,
+    swatch: CAMO_PATTERNS.splinter,
+    description: 'Angular grey pattern for rock and concrete.',
+  },
 ]
 
 function SurvivalDemo() {
@@ -322,7 +385,13 @@ function SurvivalDemo() {
             cure={25}
           />
         ) : (
-          <CamoList items={CAMOS} value={picked} onValueChange={setPicked} equipped={worn} onEquip={(c) => setWorn(c.id)} />
+          <CamoList
+            items={CAMOS}
+            value={picked}
+            onValueChange={setPicked}
+            equipped={worn}
+            onEquip={(c) => setWorn(c.id)}
+          />
         )}
       </div>
     </div>
@@ -348,8 +417,22 @@ function SaveDemo() {
     <div className="demo-col" style={{ width: '100%' }}>
       <SaveList
         saves={[
-          { id: 's1', slot: 1, location: 'Cargo lift B2', playTime: '03:42:17', date: '1998-09-03', difficulty: 'Hard' },
-          { id: 's2', slot: 2, location: 'Comms tower roof', playTime: '05:10:02', date: '1998-09-04', difficulty: 'Normal' },
+          {
+            id: 's1',
+            slot: 1,
+            location: 'Cargo lift B2',
+            playTime: '03:42:17',
+            date: '1998-09-03',
+            difficulty: 'Hard',
+          },
+          {
+            id: 's2',
+            slot: 2,
+            location: 'Comms tower roof',
+            playTime: '05:10:02',
+            date: '1998-09-04',
+            difficulty: 'Normal',
+          },
           { id: 's3', slot: 3, empty: true },
         ]}
         onConfirm={(s) => setMsg(`Saved to slot ${String(s.slot).padStart(2, '0')}.`)}
@@ -518,7 +601,8 @@ export const demos: Demo[] = [
     id: 'mission-briefing',
     name: 'Mission Briefing',
     group: 'Tactical',
-    description: 'Briefing panel with a codename header, metadata, an objective checklist (done / active / pending / failed) and an optional stamp.',
+    description:
+      'Briefing panel with a codename header, metadata, an objective checklist (done / active / pending / failed) and an optional stamp.',
     render: () => (
       <MissionBriefing
         title="Operation Glass Heron"
@@ -552,7 +636,8 @@ export const demos: Demo[] = [
     id: 'save-list',
     name: 'Save List',
     group: 'Tactical',
-    description: 'Save-file entries with slot number, location, play time, date and difficulty. Roving focus; Enter or double-click confirms.',
+    description:
+      'Save-file entries with slot number, location, play time, date and difficulty. Roving focus; Enter or double-click confirms.',
     render: () => <SaveDemo />,
     code: `<SaveList
   saves={[
@@ -566,7 +651,8 @@ export const demos: Demo[] = [
     id: 'banner',
     name: 'Banner',
     group: 'Tactical',
-    description: 'Status ticker line. Variants for danger, warning and info; `marquee` scrolls long messages (static under reduced motion).',
+    description:
+      'Status ticker line. Variants for danger, warning and info; `marquee` scrolls long messages (static under reduced motion).',
     render: () => (
       <div className="demo-col" style={{ width: '100%' }}>
         <Banner variant="danger" marquee>

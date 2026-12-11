@@ -1,13 +1,50 @@
 /* Progress — smooth or segmented HUD bar */
-.mgs-progress { --_tone: var(--mgs-life-end); --_tone-start: var(--mgs-life-start); --_h: 8px; display: flex; flex-direction: column; gap: var(--mgs-space-1); width: 100%; }
-.mgs-progress--sm { --_h: 5px; }
-.mgs-progress--lg { --_h: 12px; }
-.mgs-progress--warning { --_tone: var(--mgs-warning); --_tone-start: var(--mgs-warning); }
-.mgs-progress--danger { --_tone: var(--mgs-danger); --_tone-start: var(--mgs-danger); }
-.mgs-progress--success { --_tone: var(--mgs-success); --_tone-start: var(--mgs-success); }
-.mgs-progress__meta { display: flex; align-items: baseline; justify-content: space-between; gap: var(--mgs-space-2); font-size: var(--mgs-font-size-sm); }
-.mgs-progress__label { color: var(--mgs-ink); font-family: var(--mgs-font-display); font-weight: var(--mgs-font-weight-display); font-size: var(--mgs-display-xs); letter-spacing: var(--mgs-tracking-display); text-transform: var(--mgs-text-transform); }
-.mgs-progress__value { color: var(--mgs-ink-dim); font-family: var(--mgs-font-mono); }
+.mgs-progress {
+  --_tone: var(--mgs-life-end);
+  --_tone-start: var(--mgs-life-start);
+  --_h: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mgs-space-1);
+  width: 100%;
+}
+.mgs-progress--sm {
+  --_h: 5px;
+}
+.mgs-progress--lg {
+  --_h: 12px;
+}
+.mgs-progress--warning {
+  --_tone: var(--mgs-warning);
+  --_tone-start: var(--mgs-warning);
+}
+.mgs-progress--danger {
+  --_tone: var(--mgs-danger);
+  --_tone-start: var(--mgs-danger);
+}
+.mgs-progress--success {
+  --_tone: var(--mgs-success);
+  --_tone-start: var(--mgs-success);
+}
+.mgs-progress__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mgs-space-2);
+  font-size: var(--mgs-font-size-sm);
+}
+.mgs-progress__label {
+  color: var(--mgs-ink);
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-xs);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+}
+.mgs-progress__value {
+  color: var(--mgs-ink-dim);
+  font-family: var(--mgs-font-mono);
+}
 .mgs-progress__track {
   position: relative;
   height: var(--_h);
@@ -21,27 +58,79 @@
   background: linear-gradient(90deg, var(--_tone-start), var(--_tone));
   transition: width calc(var(--mgs-duration) * 2) var(--mgs-ease);
 }
-.mgs-progress__track--segmented { display: flex; gap: 2px; height: calc(var(--_h) + 6px); padding: 2px; background: var(--mgs-bg); }
-.mgs-progress__segment { flex: 1; background: var(--mgs-track); }
-.mgs-progress__segment.is-lit { background: var(--_tone); }
-@keyframes mgs-progress-indeterminate { from { left: -35%; } to { left: 100%; } }
-.mgs-progress.is-indeterminate .mgs-progress__fill { width: 35%; animation: mgs-progress-indeterminate 1.1s linear infinite; }
-@keyframes mgs-progress-segments { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-.mgs-progress.is-indeterminate .mgs-progress__segment { background: var(--_tone); animation: mgs-progress-segments 1s steps(4, end) infinite; }
-.mgs-progress.is-indeterminate .mgs-progress__segment:nth-child(3n + 2) { animation-delay: 0.15s; }
-.mgs-progress.is-indeterminate .mgs-progress__segment:nth-child(3n) { animation-delay: 0.3s; }
-.mgs-progress__value { font-size: 12px; }
-[data-mgs-theme="mgs3"] .mgs-progress { --_h: 5px; }
-[data-mgs-theme="mgs3"] .mgs-progress--sm { --_h: 3px; }
-[data-mgs-theme="mgs3"] .mgs-progress--lg { --_h: 8px; }
-[data-mgs-theme="mgs3"] .mgs-progress__value { font-family: var(--mgs-font); font-weight: 700; }
+.mgs-progress__track--segmented {
+  display: flex;
+  gap: 2px;
+  height: calc(var(--_h) + 6px);
+  padding: 2px;
+  background: var(--mgs-bg);
+}
+.mgs-progress__segment {
+  flex: 1;
+  background: var(--mgs-track);
+}
+.mgs-progress__segment.is-lit {
+  background: var(--_tone);
+}
+@keyframes mgs-progress-indeterminate {
+  from {
+    left: -35%;
+  }
+  to {
+    left: 100%;
+  }
+}
+.mgs-progress.is-indeterminate .mgs-progress__fill {
+  width: 35%;
+  animation: mgs-progress-indeterminate 1.1s linear infinite;
+}
+@keyframes mgs-progress-segments {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.mgs-progress.is-indeterminate .mgs-progress__segment {
+  background: var(--_tone);
+  animation: mgs-progress-segments 1s steps(4, end) infinite;
+}
+.mgs-progress.is-indeterminate .mgs-progress__segment:nth-child(3n + 2) {
+  animation-delay: 0.15s;
+}
+.mgs-progress.is-indeterminate .mgs-progress__segment:nth-child(3n) {
+  animation-delay: 0.3s;
+}
+.mgs-progress__value {
+  font-size: 12px;
+}
+[data-mgs-theme='mgs3'] .mgs-progress {
+  --_h: 5px;
+}
+[data-mgs-theme='mgs3'] .mgs-progress--sm {
+  --_h: 3px;
+}
+[data-mgs-theme='mgs3'] .mgs-progress--lg {
+  --_h: 8px;
+}
+[data-mgs-theme='mgs3'] .mgs-progress__value {
+  font-family: var(--mgs-font);
+  font-weight: 700;
+}
 @media (prefers-reduced-motion: reduce) {
-  .mgs-progress__fill { transition: none; }
+  .mgs-progress__fill {
+    transition: none;
+  }
   /* indeterminate: a static striped bar instead of a travelling one */
   .mgs-progress.is-indeterminate .mgs-progress__fill {
     width: 100%;
     animation: none;
     background: repeating-linear-gradient(135deg, var(--_tone) 0 6px, transparent 6px 12px);
   }
-  .mgs-progress.is-indeterminate .mgs-progress__segment { animation: none; opacity: 0.55; }
+  .mgs-progress.is-indeterminate .mgs-progress__segment {
+    animation: none;
+    opacity: 0.55;
+  }
 }

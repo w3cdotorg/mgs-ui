@@ -9,21 +9,51 @@
  * Palettes were tuned against reference captures of each game's codec, HUD and menus.
  */
 
-@font-face { font-family: "MGS Wide"; src: url("../fonts/michroma-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "MGS Sans"; src: url("../fonts/arimo-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "MGS Sans"; src: url("../fonts/arimo-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "MGS Mono"; src: url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "MGS Segment"; src: url("../fonts/dseg7-classic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "MGS Stencil"; src: url("../fonts/saira-stencil-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face {
+  font-family: 'MGS Wide';
+  src: url('../fonts/michroma-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS Sans';
+  src: url('../fonts/arimo-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS Sans';
+  src: url('../fonts/arimo-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS Mono';
+  src: url('../fonts/share-tech-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS Segment';
+  src: url('../fonts/dseg7-classic-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS Stencil';
+  src: url('../fonts/saira-stencil-one-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 
 /* ---------- MGS1 (default) ---------- */
 :root,
-[data-mgs-theme="mgs1"] {
+[data-mgs-theme='mgs1'] {
   color-scheme: dark;
 
   /* Grounds & surfaces */
   --mgs-bg: #030807;
-  --mgs-surface: rgba(12, 33, 39, 0.9);          /* navy-teal info box */
+  --mgs-surface: rgba(12, 33, 39, 0.9); /* navy-teal info box */
   --mgs-surface-2: rgba(22, 44, 50, 0.95);
   --mgs-surface-hover: rgba(167, 229, 213, 0.12);
   --mgs-overlay: rgba(0, 4, 4, 0.74);
@@ -32,19 +62,19 @@
   --mgs-line: rgba(134, 189, 175, 0.5);
   --mgs-line-strong: #a7e5d5;
   --mgs-line-width: 1px;
-  --mgs-frame: #86bdaf;                           /* outer screen / portrait frame */
+  --mgs-frame: #86bdaf; /* outer screen / portrait frame */
 
   /* Ink */
   --mgs-ink: #e9edee;
   --mgs-ink-dim: #a9c4bd;
   --mgs-ink-muted: #7d9e97;
-  --mgs-label: #b1ddd7;                           /* mint menu captions */
+  --mgs-label: #b1ddd7; /* mint menu captions */
 
   /* Accent & states */
   --mgs-accent: #9fe3cf;
   --mgs-accent-ink: #06201a;
   --mgs-accent-soft: rgba(159, 227, 207, 0.16);
-  --mgs-select-bg: #c7ede6;                       /* selected menu row */
+  --mgs-select-bg: #c7ede6; /* selected menu row */
   --mgs-select-ink: #0b2a24;
   --mgs-danger: #ff5a6e;
   --mgs-warning: #e2d04a;
@@ -64,7 +94,7 @@
   --mgs-codec-bg: #000500;
   --mgs-codec-ink: #a7e5d5;
   --mgs-codec-glow: 0 0 8px rgba(134, 220, 190, 0.6);
-  --mgs-portrait-tint: #79c8a3;                   /* monochrome portrait phosphor */
+  --mgs-portrait-tint: #79c8a3; /* monochrome portrait phosphor */
 
   /* Radar */
   --mgs-radar-bg: rgba(6, 20, 22, 0.82);
@@ -72,11 +102,11 @@
   --mgs-radar-cone: #e2d04a;
 
   /* Type */
-  --mgs-font: "MGS Sans", "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mgs-font-display: "MGS Wide", "Michroma", "Eurostile", "MGS Sans", sans-serif;
-  --mgs-font-mono: "MGS Mono", "Share Tech Mono", ui-monospace, monospace;
-  --mgs-font-digits: "MGS Segment", "MGS Mono", ui-monospace, monospace;
-  --mgs-font-stencil: "MGS Stencil", "MGS Wide", sans-serif;
+  --mgs-font: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mgs-font-display: 'MGS Wide', 'Michroma', 'Eurostile', 'MGS Sans', sans-serif;
+  --mgs-font-mono: 'MGS Mono', 'Share Tech Mono', ui-monospace, monospace;
+  --mgs-font-digits: 'MGS Segment', 'MGS Mono', ui-monospace, monospace;
+  --mgs-font-stencil: 'MGS Stencil', 'MGS Wide', sans-serif;
   --mgs-font-weight-display: 400;
   --mgs-font-size: 16px;
   --mgs-font-size-sm: 13px;
@@ -90,8 +120,8 @@
 
   /* Shape & fx */
   --mgs-radius: 0px;
-  --mgs-cut: 0px;                 /* corner chamfer size for panels */
-  --mgs-bracket: 0px;             /* corner bracket length (0 = off) */
+  --mgs-cut: 0px; /* corner chamfer size for panels */
+  --mgs-bracket: 0px; /* corner bracket length (0 = off) */
   --mgs-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.6);
   --mgs-glow: 0 0 10px rgba(134, 220, 190, 0.45);
   --mgs-scanlines: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.22) 2px 3px);
@@ -103,11 +133,11 @@
   --mgs-space-4: 16px;
   --mgs-space-6: 24px;
   --mgs-duration: 120ms;
-  --mgs-ease: steps(3, end);      /* chunky PS1 transitions */
+  --mgs-ease: steps(3, end); /* chunky PS1 transitions */
 }
 
 /* ---------- MGS2 ---------- */
-[data-mgs-theme="mgs2"] {
+[data-mgs-theme='mgs2'] {
   --mgs-bg: #060f0e;
   --mgs-surface: rgba(13, 22, 19, 0.86);
   --mgs-surface-2: rgba(22, 38, 42, 0.94);
@@ -117,7 +147,7 @@
   --mgs-line: rgba(96, 132, 121, 0.7);
   --mgs-line-strong: #8fb5aa;
   --mgs-line-width: 1px;
-  --mgs-frame: #2b5d78;                           /* blue screen-edge bars */
+  --mgs-frame: #2b5d78; /* blue screen-edge bars */
 
   --mgs-ink: #e4ecea;
   --mgs-ink-dim: #a3b8b2;
@@ -145,7 +175,7 @@
   --mgs-codec-bg: #101b18;
   --mgs-codec-ink: #cfe8e2;
   --mgs-codec-glow: 0 0 6px rgba(160, 220, 205, 0.4);
-  --mgs-portrait-tint: #86b085;                   /* olive-green portraits */
+  --mgs-portrait-tint: #86b085; /* olive-green portraits */
 
   --mgs-radar-bg: rgba(8, 26, 24, 0.7);
   --mgs-radar-line: #3be07a;
@@ -168,7 +198,7 @@
 }
 
 /* ---------- MGS3 ---------- */
-[data-mgs-theme="mgs3"] {
+[data-mgs-theme='mgs3'] {
   --mgs-bg: #14150f;
   --mgs-surface: rgba(25, 26, 16, 0.92);
   --mgs-surface-2: rgba(39, 40, 29, 0.96);
@@ -178,7 +208,7 @@
   --mgs-line: rgba(103, 106, 88, 0.85);
   --mgs-line-strong: #c0c2a8;
   --mgs-line-width: 1px;
-  --mgs-frame: #6f8f45;                           /* green screen border */
+  --mgs-frame: #6f8f45; /* green screen border */
 
   --mgs-ink: #f2f2e6;
   --mgs-ink-dim: #b9baa6;
@@ -188,7 +218,7 @@
   --mgs-accent: #d9dbc0;
   --mgs-accent-ink: #23241a;
   --mgs-accent-soft: rgba(240, 242, 214, 0.14);
-  --mgs-select-bg: #f0f2d6;                       /* cream selection bar */
+  --mgs-select-bg: #f0f2d6; /* cream selection bar */
   --mgs-select-ink: #23241a;
   --mgs-danger: #e0573d;
   --mgs-warning: #d9a441;
@@ -196,7 +226,7 @@
   --mgs-info: #9db8b0;
   --mgs-focus: #ffffff;
 
-  --mgs-life-start: #b8b8a8;                      /* pale grey life bar */
+  --mgs-life-start: #b8b8a8; /* pale grey life bar */
   --mgs-life-end: #f0f0e2;
   --mgs-life-low: #e0573d;
   --mgs-o2: #9db8b0;
@@ -206,14 +236,14 @@
   --mgs-codec-bg: #1e1e16;
   --mgs-codec-ink: #f2f2e6;
   --mgs-codec-glow: none;
-  --mgs-portrait-tint: #c9cab4;                   /* near-greyscale photo */
+  --mgs-portrait-tint: #c9cab4; /* near-greyscale photo */
 
   --mgs-radar-bg: rgba(20, 22, 14, 0.8);
   --mgs-radar-line: #9cc25a;
   --mgs-radar-cone: #d9a441;
 
-  --mgs-font-display: "MGS Sans", "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mgs-font-digits: "MGS Sans", "Arimo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mgs-font-display: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mgs-font-digits: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mgs-font-weight-display: 700;
   --mgs-tracking-display: 0.03em;
   --mgs-text-glow: none;

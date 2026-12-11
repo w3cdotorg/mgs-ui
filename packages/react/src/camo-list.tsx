@@ -55,7 +55,10 @@ export function CamoList({
     defaultValue: defaultValue ?? items[0]?.id ?? '',
     onChange: onValueChange,
   })
-  const index = Math.max(0, items.findIndex((i) => i.id === selected))
+  const index = Math.max(
+    0,
+    items.findIndex((i) => i.id === selected),
+  )
   const refs = React.useRef<Array<HTMLDivElement | null>>([])
   const current = items[index]
   const withDesc = showDescription ?? items.some((i) => i.description != null)
@@ -117,7 +120,9 @@ export function CamoList({
                 {item.name}
                 {item.isNew && <span className="mgs-sr-only"> (new)</span>}
               </span>
-              <span className={cn('mgs-camo-list__value', item.value < 0 && 'is-negative')}>{formatCamoValue(item.value)}</span>
+              <span className={cn('mgs-camo-list__value', item.value < 0 && 'is-negative')}>
+                {formatCamoValue(item.value)}
+              </span>
               <span className="mgs-camo-list__check">
                 {worn && (
                   <>

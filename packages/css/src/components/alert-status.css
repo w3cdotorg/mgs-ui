@@ -12,8 +12,16 @@
   box-shadow: 0 0 0 1px #000;
   overflow: hidden;
 }
-.mgs-alert-status--evasion { --_c: var(--mgs-warning); --_ink: color-mix(in srgb, #000 74%, var(--mgs-success)); --_band: color-mix(in srgb, var(--mgs-warning) 80%, #fff); }
-.mgs-alert-status--caution { --_c: color-mix(in srgb, var(--mgs-warning) 55%, var(--mgs-info)); --_ink: color-mix(in srgb, var(--mgs-bg) 80%, #000); --_band: color-mix(in srgb, var(--mgs-bg) 75%, var(--mgs-info)); }
+.mgs-alert-status--evasion {
+  --_c: var(--mgs-warning);
+  --_ink: color-mix(in srgb, #000 74%, var(--mgs-success));
+  --_band: color-mix(in srgb, var(--mgs-warning) 80%, #fff);
+}
+.mgs-alert-status--caution {
+  --_c: color-mix(in srgb, var(--mgs-warning) 55%, var(--mgs-info));
+  --_ink: color-mix(in srgb, var(--mgs-bg) 80%, #000);
+  --_band: color-mix(in srgb, var(--mgs-bg) 75%, var(--mgs-info));
+}
 .mgs-alert-status--clear {
   width: auto;
   color: var(--mgs-ink-dim);
@@ -27,7 +35,11 @@
   border-bottom: 2px solid color-mix(in srgb, var(--_c) 80%, #000);
   text-align: right;
 }
-.mgs-alert-status--clear .mgs-alert-status__header { background: none; border: 0; padding: 2px var(--mgs-space-3); }
+.mgs-alert-status--clear .mgs-alert-status__header {
+  background: none;
+  border: 0;
+  padding: 2px var(--mgs-space-3);
+}
 .mgs-alert-status__label {
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
@@ -36,9 +48,22 @@
   text-transform: uppercase;
   color: var(--_c);
 }
-.mgs-alert-status--evasion .mgs-alert-status__label { color: var(--_ink); }
-.mgs-alert-status--clear .mgs-alert-status__label { color: inherit; font-size: var(--mgs-font-size-sm); }
-.mgs-alert-status--alert .mgs-alert-status__label { animation: mgs-pulse 0.5s steps(2, end) infinite; }
+.mgs-alert-status--evasion .mgs-alert-status__label {
+  color: var(--_ink);
+}
+.mgs-alert-status--clear .mgs-alert-status__label {
+  color: inherit;
+  font-size: var(--mgs-font-size-sm);
+}
+/* Blink between two readable colours rather than fading out, so the word keeps its contrast. */
+@keyframes mgs-alert-status-blink {
+  50% {
+    color: var(--mgs-ink);
+  }
+}
+.mgs-alert-status--alert .mgs-alert-status__label {
+  animation: mgs-alert-status-blink 0.5s steps(2, end) infinite;
+}
 .mgs-alert-status__data {
   display: flex;
   align-items: center;
@@ -46,15 +71,40 @@
   padding: var(--mgs-space-1) var(--mgs-space-2) 0;
 }
 .mgs-alert-mark,
-.mgs-alert-status__glyph { flex: none; width: 34px; height: 28px; }
-.mgs-alert-mark__burst { fill: var(--_ink); }
-.mgs-alert-mark__bang { fill: color-mix(in srgb, var(--_c) 85%, #fff); }
-.mgs-alert-status__glyph { fill: var(--_ink); }
-.mgs-alert-status__lines { flex: 1; display: grid; gap: 3px; }
-.mgs-alert-status__lines > i { display: block; height: 2px; background: var(--_ink); opacity: 0.85; }
-.mgs-alert-status__lines > i:nth-child(2) { width: 82%; }
-.mgs-alert-status__lines > i:nth-child(3) { width: 94%; }
-.mgs-alert-status__lines > i:nth-child(4) { width: 68%; }
+.mgs-alert-status__glyph {
+  flex: none;
+  width: 34px;
+  height: 28px;
+}
+.mgs-alert-mark__burst {
+  fill: var(--_ink);
+}
+.mgs-alert-mark__bang {
+  fill: color-mix(in srgb, var(--_c) 85%, #fff);
+}
+.mgs-alert-status__glyph {
+  fill: var(--_ink);
+}
+.mgs-alert-status__lines {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.mgs-alert-status__lines > i {
+  display: block;
+  height: 2px;
+  background: var(--_ink);
+  opacity: 0.85;
+}
+.mgs-alert-status__lines > i:nth-child(2) {
+  width: 82%;
+}
+.mgs-alert-status__lines > i:nth-child(3) {
+  width: 94%;
+}
+.mgs-alert-status__lines > i:nth-child(4) {
+  width: 68%;
+}
 .mgs-alert-status__timer {
   position: relative;
   margin: var(--mgs-space-1) var(--mgs-space-2) var(--mgs-space-2);
@@ -68,11 +118,23 @@
   text-align: right;
   white-space: nowrap;
 }
-.mgs-alert-status__ghost { color: var(--_ink); opacity: 0.16; }
-.mgs-alert-status__value { position: absolute; inset: 4px 0; }
-[data-mgs-theme="mgs3"] .mgs-alert-status__ghost { visibility: hidden; }
-[data-mgs-theme="mgs3"] .mgs-alert-status__timer { font-size: 28px; }
+.mgs-alert-status__ghost {
+  color: var(--_ink);
+  opacity: 0.16;
+}
+.mgs-alert-status__value {
+  position: absolute;
+  inset: 4px 0;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status__ghost {
+  visibility: hidden;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status__timer {
+  font-size: 28px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .mgs-alert-status--alert .mgs-alert-status__label { animation: none; }
+  .mgs-alert-status--alert .mgs-alert-status__label {
+    animation: none;
+  }
 }

@@ -17,7 +17,11 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Av
   const [status, setStatus] = React.useState<Status>('idle')
   return (
     <AvatarContext.Provider value={{ status, setStatus }}>
-      <span ref={ref} className={cn('mgs-avatar', `mgs-avatar--${size}`, `mgs-avatar--${shape}`, className)} {...rest} />
+      <span
+        ref={ref}
+        className={cn('mgs-avatar', `mgs-avatar--${size}`, `mgs-avatar--${shape}`, className)}
+        {...rest}
+      />
     </AvatarContext.Provider>
   )
 })

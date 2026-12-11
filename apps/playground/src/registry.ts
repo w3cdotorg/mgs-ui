@@ -1,14 +1,6 @@
 import type * as React from 'react'
 
-export type DemoGroup =
-  | 'Foundations'
-  | 'Forms'
-  | 'Overlays'
-  | 'Menus'
-  | 'Navigation'
-  | 'Data'
-  | 'Feedback'
-  | 'Tactical'
+export type DemoGroup = 'Foundations' | 'Forms' | 'Overlays' | 'Menus' | 'Navigation' | 'Data' | 'Feedback' | 'Tactical'
 
 export interface Demo {
   /** URL slug, e.g. "button". */

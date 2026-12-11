@@ -278,7 +278,10 @@ describe('Dialog', () => {
   })
 })
 
-function AlertFixture({ onConfirm, ...props }: Partial<React.ComponentProps<typeof AlertDialog>> & { onConfirm?: (e: React.MouseEvent) => void }) {
+function AlertFixture({
+  onConfirm,
+  ...props
+}: Partial<React.ComponentProps<typeof AlertDialog>> & { onConfirm?: (e: React.MouseEvent) => void }) {
   return (
     <AlertDialog {...props}>
       <AlertDialogTrigger>Delete save</AlertDialogTrigger>

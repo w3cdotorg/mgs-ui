@@ -1,7 +1,19 @@
 /* Separator */
-.mgs-separator { flex: none; background: var(--mgs-line); }
-.mgs-separator--horizontal { height: var(--mgs-line-width); width: 100%; margin: var(--mgs-space-3) 0; }
-.mgs-separator--vertical { width: var(--mgs-line-width); align-self: stretch; min-height: 1em; margin: 0 var(--mgs-space-3); }
+.mgs-separator {
+  flex: none;
+  background: var(--mgs-line);
+}
+.mgs-separator--horizontal {
+  height: var(--mgs-line-width);
+  width: 100%;
+  margin: var(--mgs-space-3) 0;
+}
+.mgs-separator--vertical {
+  width: var(--mgs-line-width);
+  align-self: stretch;
+  min-height: 1em;
+  margin: 0 var(--mgs-space-3);
+}
 .mgs-separator--labelled {
   display: flex;
   align-items: center;
@@ -10,7 +22,12 @@
   background: none;
 }
 .mgs-separator--labelled::before,
-.mgs-separator--labelled::after { content: ""; flex: 1; height: var(--mgs-line-width); background: var(--mgs-line); }
+.mgs-separator--labelled::after {
+  content: '';
+  flex: 1;
+  height: var(--mgs-line-width);
+  background: var(--mgs-line);
+}
 .mgs-separator__label {
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);

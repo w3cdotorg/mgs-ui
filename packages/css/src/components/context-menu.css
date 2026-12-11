@@ -12,4 +12,7 @@
   background: repeating-linear-gradient(45deg, transparent 0 10px, var(--mgs-track) 10px 11px);
   user-select: none;
 }
-.mgs-context-menu__trigger:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
+.mgs-context-menu__trigger:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 2px;
+}

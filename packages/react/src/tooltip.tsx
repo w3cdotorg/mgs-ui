@@ -96,7 +96,11 @@ export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentPro
 ) {
   const { open, triggerRef, contentId } = useTooltip()
   const contentRef = React.useRef<HTMLDivElement | null>(null)
-  const { style: floating, side: placed, update } = useFloating(triggerRef, contentRef, open, { side, align, offset: sideOffset })
+  const {
+    style: floating,
+    side: placed,
+    update,
+  } = useFloating(triggerRef, contentRef, open, { side, align, offset: sideOffset })
   const floatingRef = useFloatingRef(contentRef, update, ref)
   if (!open) return null
   return (

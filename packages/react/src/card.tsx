@@ -26,7 +26,10 @@ export const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTML
   },
 )
 
-export const CardContent = React.forwardRef<HTMLDivElement, DivProps>(function CardContent({ className, ...rest }, ref) {
+export const CardContent = React.forwardRef<HTMLDivElement, DivProps>(function CardContent(
+  { className, ...rest },
+  ref,
+) {
   return <div ref={ref} className={cn('mgs-card__content', className)} {...rest} />
 })
 

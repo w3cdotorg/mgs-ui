@@ -11,8 +11,7 @@ export const CAMO_PATTERNS = {
     'radial-gradient(60% 45% at 20% 30%, #2f3a1f 0 60%, transparent 62%), radial-gradient(45% 55% at 75% 25%, #5b4a2c 0 60%, transparent 62%), radial-gradient(55% 40% at 60% 80%, #1d2414 0 60%, transparent 62%), radial-gradient(40% 40% at 15% 85%, #6c7144 0 60%, transparent 62%), #4a5631',
   tigerStripe:
     'repeating-linear-gradient(168deg, transparent 0 7px, #1c1f12 7px 10px, transparent 10px 15px, #2d331b 15px 19px), linear-gradient(90deg, #6f6a45, #575b38)',
-  leaf:
-    'radial-gradient(30% 30% at 25% 30%, #9fbf4a 0 60%, transparent 62%), radial-gradient(28% 32% at 70% 20%, #3f6a22 0 60%, transparent 62%), radial-gradient(34% 28% at 55% 70%, #cfe07a 0 60%, transparent 62%), radial-gradient(26% 30% at 15% 80%, #2c4a1a 0 60%, transparent 62%), #5e8a2e',
+  leaf: 'radial-gradient(30% 30% at 25% 30%, #9fbf4a 0 60%, transparent 62%), radial-gradient(28% 32% at 70% 20%, #3f6a22 0 60%, transparent 62%), radial-gradient(34% 28% at 55% 70%, #cfe07a 0 60%, transparent 62%), radial-gradient(26% 30% at 15% 80%, #2c4a1a 0 60%, transparent 62%), #5e8a2e',
   desert:
     'radial-gradient(22% 26% at 30% 30%, #6b4a2a 0 60%, transparent 62%), radial-gradient(18% 20% at 72% 62%, #6b4a2a 0 60%, transparent 62%), radial-gradient(40% 36% at 65% 22%, #e6d9ae 0 60%, transparent 62%), radial-gradient(36% 40% at 22% 78%, #c9b27a 0 60%, transparent 62%), #d8c796',
   splinter:
@@ -60,7 +59,11 @@ export function CamoIndex({
           {face != null && <span>{face}</span>}
         </div>
       )}
-      <div className="mgs-camo-index__swatch" style={typeof swatch === 'string' ? { background: swatch } : undefined} aria-hidden="true">
+      <div
+        className="mgs-camo-index__swatch"
+        style={typeof swatch === 'string' ? { background: swatch } : undefined}
+        aria-hidden="true"
+      >
         {typeof swatch === 'string' ? null : swatch}
       </div>
       <div className="mgs-camo-index__value">

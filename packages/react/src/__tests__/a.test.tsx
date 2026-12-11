@@ -22,7 +22,11 @@ import {
 describe('batch A', () => {
   it('Button fires onClick and applies variant classes', async () => {
     const onClick = vi.fn()
-    render(<Button variant="primary" size="lg" onClick={onClick}>Go</Button>)
+    render(
+      <Button variant="primary" size="lg" onClick={onClick}>
+        Go
+      </Button>,
+    )
     const btn = screen.getByRole('button', { name: 'Go' })
     expect(btn).toHaveClass('mgs-button--primary', 'mgs-button--lg')
     await userEvent.click(btn)

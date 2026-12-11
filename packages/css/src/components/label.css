@@ -12,5 +12,9 @@
   text-transform: var(--mgs-text-transform);
   cursor: default;
 }
-.mgs-label-text[for] { cursor: pointer; }
-.mgs-label-text__required { color: var(--mgs-danger); }
+.mgs-label-text[for] {
+  cursor: pointer;
+}
+.mgs-label-text__required {
+  color: var(--mgs-danger);
+}

@@ -18,7 +18,12 @@ export const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(functi
       ref={ref}
       role={decorative ? 'none' : 'separator'}
       aria-orientation={decorative ? undefined : orientation}
-      className={cn('mgs-separator', `mgs-separator--${orientation}`, label != null && 'mgs-separator--labelled', className)}
+      className={cn(
+        'mgs-separator',
+        `mgs-separator--${orientation}`,
+        label != null && 'mgs-separator--labelled',
+        className,
+      )}
       {...rest}
     >
       {label != null && orientation === 'horizontal' && <span className="mgs-separator__label">{label}</span>}

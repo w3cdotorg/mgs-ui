@@ -1,7 +1,15 @@
 /* Typewriter / Subtitle */
-.mgs-typewriter { white-space: pre-wrap; cursor: default; }
-.mgs-typewriter:not(.is-done) { cursor: pointer; }
-.mgs-typewriter:focus-visible { outline: 1px dotted var(--mgs-focus); outline-offset: 2px; }
+.mgs-typewriter {
+  white-space: pre-wrap;
+  cursor: default;
+}
+.mgs-typewriter:not(.is-done) {
+  cursor: pointer;
+}
+.mgs-typewriter:focus-visible {
+  outline: 1px dotted var(--mgs-focus);
+  outline-offset: 2px;
+}
 .mgs-typewriter__caret {
   display: inline-block;
   width: 0.55em;
@@ -28,8 +36,15 @@
   text-transform: var(--mgs-text-transform);
   white-space: nowrap;
 }
-.mgs-subtitle__speaker::after { content: ":"; }
-.mgs-subtitle__text { flex: 1; min-width: 12ch; }
+.mgs-subtitle__speaker::after {
+  content: ':';
+}
+.mgs-subtitle__text {
+  flex: 1;
+  min-width: 12ch;
+}
 @media (prefers-reduced-motion: reduce) {
-  .mgs-typewriter__caret { animation: none; }
+  .mgs-typewriter__caret {
+    animation: none;
+  }
 }

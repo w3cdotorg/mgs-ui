@@ -32,11 +32,12 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(function Alert
   )
 })
 
-export const AlertTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  function AlertTitle({ className, ...rest }, ref) {
-    return <div ref={ref} className={cn('mgs-alert__title', className)} {...rest} />
-  },
-)
+export const AlertTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function AlertTitle(
+  { className, ...rest },
+  ref,
+) {
+  return <div ref={ref} className={cn('mgs-alert__title', className)} {...rest} />
+})
 
 export const AlertDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   function AlertDescription({ className, ...rest }, ref) {

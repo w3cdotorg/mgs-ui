@@ -90,7 +90,11 @@ export const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(functi
         <React.Fragment key={i}>
           <span
             aria-hidden="true"
-            className={cn('mgs-otp__slot', ch && 'mgs-otp__slot--filled', focused && i === activeIndex && 'mgs-otp__slot--active')}
+            className={cn(
+              'mgs-otp__slot',
+              ch && 'mgs-otp__slot--filled',
+              focused && i === activeIndex && 'mgs-otp__slot--active',
+            )}
           >
             {ch}
             {focused && i === activeIndex && !ch && <span className="mgs-otp__caret" />}
@@ -120,7 +124,18 @@ export interface FrequencyInputProps extends Omit<InputOTPProps, 'length' | 'sep
  * `value` / `onValueChange` use the formatted string with the dot; partial values have no dot until the decimals start.
  */
 export const FrequencyInput = React.forwardRef<HTMLInputElement, FrequencyInputProps>(function FrequencyInput(
-  { integerDigits = 3, decimalDigits = 2, unit = 'MHz', value, defaultValue, onValueChange, onComplete, className, 'aria-label': ariaLabel = 'Frequency', ...rest },
+  {
+    integerDigits = 3,
+    decimalDigits = 2,
+    unit = 'MHz',
+    value,
+    defaultValue,
+    onValueChange,
+    onComplete,
+    className,
+    'aria-label': ariaLabel = 'Frequency',
+    ...rest
+  },
   ref,
 ) {
   const strip = (v?: string) => (v === undefined ? undefined : v.replace(/\D/g, ''))

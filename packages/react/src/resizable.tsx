@@ -16,7 +16,13 @@ export interface ResizablePanelGroupProps extends React.HTMLAttributes<HTMLDivEl
 }
 
 /** Container for ResizablePanel / ResizableHandle children (sizes in percent). */
-export function ResizablePanelGroup({ direction = 'horizontal', onLayout, className, children, ...rest }: ResizablePanelGroupProps) {
+export function ResizablePanelGroup({
+  direction = 'horizontal',
+  onLayout,
+  className,
+  children,
+  ...rest
+}: ResizablePanelGroupProps) {
   const groupRef = React.useRef<HTMLDivElement>(null)
   const items = React.Children.toArray(children).filter(React.isValidElement) as React.ReactElement<any>[]
   const panels = items.filter((c) => c.type === ResizablePanel)
@@ -57,15 +63,29 @@ export function ResizablePanelGroup({ direction = 'horizontal', onLayout, classN
     }
     if (child.type === ResizableHandle) {
       const idx = handleIdx++
-      return React.cloneElement(child, { key: child.key ?? i, __index: idx, __value: sizes[idx], __min: mins[idx], __max: (sizes[idx] ?? 0) + (sizes[idx + 1] ?? 0) - (mins[idx + 1] ?? 0) })
+      return React.cloneElement(child, {
+        key: child.key ?? i,
+        __index: idx,
+        __value: sizes[idx],
+        __min: mins[idx],
+        __max: (sizes[idx] ?? 0) + (sizes[idx + 1] ?? 0) - (mins[idx + 1] ?? 0),
+      })
     }
     return child
   })
 
-  const ctx = React.useMemo<GroupContextValue>(() => ({ direction, sizes, register: () => 0, resize, groupRef }), [direction, sizes, resize])
+  const ctx = React.useMemo<GroupContextValue>(
+    () => ({ direction, sizes, register: () => 0, resize, groupRef }),
+    [direction, sizes, resize],
+  )
   return (
     <GroupContext.Provider value={ctx}>
-      <div ref={groupRef} className={cn('mgs-resizable', `mgs-resizable--${direction}`, className)} data-direction={direction} {...rest}>
+      <div
+        ref={groupRef}
+        className={cn('mgs-resizable', `mgs-resizable--${direction}`, className)}
+        data-direction={direction}
+        {...rest}
+      >
         {content}
       </div>
     </GroupContext.Provider>
@@ -81,7 +101,13 @@ export interface ResizablePanelProps extends React.HTMLAttributes<HTMLDivElement
 
 export function ResizablePanel({ defaultSize: _d, minSize: _m, className, style, ...rest }: ResizablePanelProps) {
   const { __size, ...props } = rest as typeof rest & { __size?: number }
-  return <div className={cn('mgs-resizable__panel', className)} style={{ flexBasis: `${__size ?? 50}%`, ...style }} {...props} />
+  return (
+    <div
+      className={cn('mgs-resizable__panel', className)}
+      style={{ flexBasis: `${__size ?? 50}%`, ...style }}
+      {...props}
+    />
+  )
 }
 
 export interface ResizableHandleProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -92,7 +118,13 @@ export interface ResizableHandleProps extends React.HTMLAttributes<HTMLDivElemen
 export function ResizableHandle({ withHandle = true, className, ...rest }: ResizableHandleProps) {
   const ctx = React.useContext(GroupContext)
   if (!ctx) throw new Error('ResizableHandle must be used inside <ResizablePanelGroup>')
-  const { __index = 0, __value = 50, __min = 0, __max = 100, ...props } = rest as typeof rest & {
+  const {
+    __index = 0,
+    __value = 50,
+    __min = 0,
+    __max = 100,
+    ...props
+  } = rest as typeof rest & {
     __index?: number
     __value?: number
     __min?: number

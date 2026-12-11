@@ -8,28 +8,29 @@ import { useSound } from './sound'
 
 type AnyProps = Record<string, any>
 
-export const Slot = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement> & AnyProps>(
-  function Slot({ children, ...props }, ref) {
-    if (!React.isValidElement(children)) return null
-    const child = children as React.ReactElement<AnyProps>
-    const childProps = child.props as AnyProps
-    const merged: AnyProps = { ...props, ...childProps }
-    for (const key of Object.keys(props)) {
-      const ours = (props as AnyProps)[key]
-      const theirs = childProps[key]
-      if (/^on[A-Z]/.test(key) && typeof ours === 'function' && typeof theirs === 'function') {
-        merged[key] = (...args: unknown[]) => {
-          theirs(...args)
-          ours(...args)
-        }
+export const Slot = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement> & AnyProps>(function Slot(
+  { children, ...props },
+  ref,
+) {
+  if (!React.isValidElement(children)) return null
+  const child = children as React.ReactElement<AnyProps>
+  const childProps = child.props as AnyProps
+  const merged: AnyProps = { ...props, ...childProps }
+  for (const key of Object.keys(props)) {
+    const ours = (props as AnyProps)[key]
+    const theirs = childProps[key]
+    if (/^on[A-Z]/.test(key) && typeof ours === 'function' && typeof theirs === 'function') {
+      merged[key] = (...args: unknown[]) => {
+        theirs(...args)
+        ours(...args)
       }
     }
-    merged.className = cn((props as AnyProps).className, childProps.className)
-    merged.style = { ...(props as AnyProps).style, ...childProps.style }
-    merged.ref = composeRefs(ref as React.Ref<HTMLElement>, childProps.ref)
-    return React.cloneElement(child, merged)
-  },
-)
+  }
+  merged.className = cn((props as AnyProps).className, childProps.className)
+  merged.style = { ...(props as AnyProps).style, ...childProps.style }
+  merged.ref = composeRefs(ref as React.Ref<HTMLElement>, childProps.ref)
+  return React.cloneElement(child, merged)
+})
 
 export interface TriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** Render the single child element as the trigger instead of a <button>. */
@@ -72,11 +73,7 @@ export const MENU_ITEM_SELECTOR =
   '[role="menuitem"]:not([aria-disabled="true"]),[role="menuitemcheckbox"]:not([aria-disabled="true"]),[role="menuitemradio"]:not([aria-disabled="true"])'
 
 /** Move focus among `selector` items inside `container` for arrow/Home/End/typeahead keys. Returns true when handled. */
-export function handleRovingKey(
-  event: React.KeyboardEvent,
-  container: HTMLElement | null,
-  selector: string,
-): boolean {
+export function handleRovingKey(event: React.KeyboardEvent, container: HTMLElement | null, selector: string): boolean {
   if (!container) return false
   const items = Array.from(container.querySelectorAll<HTMLElement>(selector))
   if (items.length === 0) return false
@@ -157,7 +154,11 @@ export const MenuSurface = React.forwardRef<HTMLDivElement, MenuSurfaceProps>(fu
   const contentRef = React.useRef<HTMLDivElement | null>(null)
   const pointRef = React.useRef<HTMLSpanElement | null>(null)
   const anchor = point ? pointRef : (anchorRef ?? pointRef)
-  const { style, side: placed, update } = useFloating(anchor, contentRef, open, {
+  const {
+    style,
+    side: placed,
+    update,
+  } = useFloating(anchor, contentRef, open, {
     side: point ? 'bottom' : side,
     align: point ? 'start' : align,
     offset: point ? 2 : sideOffset,
@@ -281,7 +282,12 @@ export const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function
       tabIndex={-1}
       aria-disabled={disabled || undefined}
       data-mgs-sound="cursor"
-      className={cn('mgs-menu__item', inset && 'mgs-menu__item--inset', destructive && 'mgs-menu__item--destructive', className)}
+      className={cn(
+        'mgs-menu__item',
+        inset && 'mgs-menu__item--inset',
+        destructive && 'mgs-menu__item--destructive',
+        className,
+      )}
       {...rest}
       {...itemHandlers(activate, disabled)}
     >

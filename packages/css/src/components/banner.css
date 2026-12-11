@@ -15,19 +15,37 @@
   text-transform: var(--mgs-text-transform);
   white-space: nowrap;
 }
-.mgs-banner--danger { --_c: var(--mgs-danger); }
-.mgs-banner--warning { --_c: var(--mgs-warning); }
-.mgs-banner--info { --_c: var(--mgs-info); }
-.mgs-banner__text { text-shadow: 0 0 6px color-mix(in srgb, var(--_c) 50%, transparent); }
+.mgs-banner--danger {
+  --_c: var(--mgs-danger);
+}
+.mgs-banner--warning {
+  --_c: var(--mgs-warning);
+}
+.mgs-banner--info {
+  --_c: var(--mgs-info);
+}
+.mgs-banner__text {
+  text-shadow: 0 0 6px color-mix(in srgb, var(--_c) 50%, transparent);
+}
 .mgs-banner--marquee .mgs-banner__track {
   display: flex;
   gap: 4em;
   padding-right: 4em;
   animation: mgs-banner-scroll var(--mgs-banner-duration, 12s) linear infinite;
 }
-.mgs-banner--marquee .mgs-banner__text { flex: none; }
-@keyframes mgs-banner-scroll { to { transform: translateX(calc(-50% - 2em)); } }
+.mgs-banner--marquee .mgs-banner__text {
+  flex: none;
+}
+@keyframes mgs-banner-scroll {
+  to {
+    transform: translateX(calc(-50% - 2em));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .mgs-banner--marquee .mgs-banner__track { animation: none; }
-  .mgs-banner--marquee .mgs-banner__text[aria-hidden="true"] { display: none; }
+  .mgs-banner--marquee .mgs-banner__track {
+    animation: none;
+  }
+  .mgs-banner--marquee .mgs-banner__text[aria-hidden='true'] {
+    display: none;
+  }
 }

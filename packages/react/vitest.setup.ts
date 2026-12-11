@@ -6,5 +6,9 @@ afterEach(() => cleanup())
 // jsdom lacks these
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {}
 if (!('ResizeObserver' in globalThis)) {
-  ;(globalThis as any).ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
+  ;(globalThis as any).ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
 }

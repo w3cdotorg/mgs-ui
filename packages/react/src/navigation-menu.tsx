@@ -52,7 +52,9 @@ export function NavigationMenuList({ className, onKeyDown, ...rest }: React.HTML
         onKeyDown?.(e)
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
         const tops = Array.from(
-          e.currentTarget.querySelectorAll<HTMLElement>(':scope > li > .mgs-nav-menu__trigger, :scope > li > .mgs-nav-menu__link'),
+          e.currentTarget.querySelectorAll<HTMLElement>(
+            ':scope > li > .mgs-nav-menu__trigger, :scope > li > .mgs-nav-menu__link',
+          ),
         )
         const idx = tops.indexOf(document.activeElement as HTMLElement)
         if (idx === -1) return
@@ -69,7 +71,13 @@ export interface NavigationMenuItemProps extends React.LiHTMLAttributes<HTMLLIEl
   value?: string
 }
 
-export function NavigationMenuItem({ value, className, onPointerEnter, onPointerLeave, ...rest }: NavigationMenuItemProps) {
+export function NavigationMenuItem({
+  value,
+  className,
+  onPointerEnter,
+  onPointerLeave,
+  ...rest
+}: NavigationMenuItemProps) {
   const nav = useNav()
   const generated = React.useId()
   const v = value ?? generated
@@ -183,20 +191,19 @@ export interface NavigationMenuLinkProps extends React.AnchorHTMLAttributes<HTML
   description?: React.ReactNode
 }
 
-export const NavigationMenuLink = React.forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(function NavigationMenuLink(
-  { active, description, className, children, ...rest },
-  ref,
-) {
-  return (
-    <a
-      ref={ref}
-      aria-current={active ? 'page' : undefined}
-      data-mgs-sound="cursor"
-      className={cn('mgs-nav-menu__link', description != null && 'mgs-nav-menu__link--rich', className)}
-      {...rest}
-    >
-      <span className="mgs-nav-menu__link-label">{children}</span>
-      {description != null && <span className="mgs-nav-menu__link-desc">{description}</span>}
-    </a>
-  )
-})
+export const NavigationMenuLink = React.forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
+  function NavigationMenuLink({ active, description, className, children, ...rest }, ref) {
+    return (
+      <a
+        ref={ref}
+        aria-current={active ? 'page' : undefined}
+        data-mgs-sound="cursor"
+        className={cn('mgs-nav-menu__link', description != null && 'mgs-nav-menu__link--rich', className)}
+        {...rest}
+      >
+        <span className="mgs-nav-menu__link-label">{children}</span>
+        {description != null && <span className="mgs-nav-menu__link-desc">{description}</span>}
+      </a>
+    )
+  },
+)

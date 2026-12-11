@@ -61,8 +61,18 @@ export const SOUND_RECIPES: Record<SoundName, Recipe> = {
   },
   open: { tones: [{ at: 0, dur: 0.12, freq: 420, to: 1260, type: 'triangle', gain: 0.28 }] },
   close: { tones: [{ at: 0, dur: 0.1, freq: 1100, to: 360, type: 'triangle', gain: 0.26 }] },
-  toggleOn: { tones: [{ at: 0, dur: 0.06, freq: 1320, type: 'square', gain: 0.16 }, { at: 0.06, dur: 0.05, freq: 1760, type: 'square', gain: 0.14 }] },
-  toggleOff: { tones: [{ at: 0, dur: 0.06, freq: 1320, type: 'square', gain: 0.16 }, { at: 0.06, dur: 0.05, freq: 880, type: 'square', gain: 0.14 }] },
+  toggleOn: {
+    tones: [
+      { at: 0, dur: 0.06, freq: 1320, type: 'square', gain: 0.16 },
+      { at: 0.06, dur: 0.05, freq: 1760, type: 'square', gain: 0.14 },
+    ],
+  },
+  toggleOff: {
+    tones: [
+      { at: 0, dur: 0.06, freq: 1320, type: 'square', gain: 0.16 },
+      { at: 0.06, dur: 0.05, freq: 880, type: 'square', gain: 0.14 },
+    ],
+  },
   toast: {
     tones: [
       { at: 0, dur: 0.07, freq: 1175, type: 'sine', gain: 0.3 },
@@ -109,8 +119,7 @@ let noiseBuffer: AudioBuffer | null = null
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null
   const Ctor =
-    window.AudioContext ??
-    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
   if (!Ctor) return null
   if (!sharedCtx) {
     try {

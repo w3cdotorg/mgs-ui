@@ -172,7 +172,13 @@ export function Codec({
             <span>◄ Tune ►</span>
           </div>
           <div className="mgs-codec__state">
-            {status === 'ringing' ? <span className="mgs-codec__call">Call</span> : status === 'idle' ? 'Standby' : 'Connected'}
+            {status === 'ringing' ? (
+              <span className="mgs-codec__call">Call</span>
+            ) : status === 'idle' ? (
+              'Standby'
+            ) : (
+              'Connected'
+            )}
           </div>
         </div>
         {!single && (

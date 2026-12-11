@@ -116,7 +116,11 @@ for (const exported of checker.getExportsOfModule(moduleSymbol)) {
       let typeText =
         (ts.isPropertySignature(propDecl) || ts.isPropertyDeclaration(propDecl)) && propDecl.type
           ? propDecl.type.getText()
-          : checker.typeToString(checker.getTypeOfSymbolAtLocation(prop, propDecl), undefined, ts.TypeFormatFlags.NoTruncation)
+          : checker.typeToString(
+              checker.getTypeOfSymbolAtLocation(prop, propDecl),
+              undefined,
+              ts.TypeFormatFlags.NoTruncation,
+            )
       typeText = clean(typeText)
       const defaultTag = tags.find((t) => t.name === 'default' || t.name === 'defaultValue')
       props.push({

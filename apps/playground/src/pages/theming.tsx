@@ -5,7 +5,10 @@ import { PageTitle } from '../site/page-title'
 import { useTheme } from '../site/theme'
 
 const TOKEN_GROUPS: Array<{ title: string; tokens: string[] }> = [
-  { title: 'Grounds and surfaces', tokens: ['--mgs-bg', '--mgs-surface', '--mgs-surface-2', '--mgs-surface-hover', '--mgs-overlay'] },
+  {
+    title: 'Grounds and surfaces',
+    tokens: ['--mgs-bg', '--mgs-surface', '--mgs-surface-2', '--mgs-surface-hover', '--mgs-overlay'],
+  },
   { title: 'Lines', tokens: ['--mgs-line', '--mgs-line-strong', '--mgs-frame'] },
   { title: 'Ink', tokens: ['--mgs-ink', '--mgs-ink-dim', '--mgs-ink-muted', '--mgs-label'] },
   {
@@ -23,10 +26,20 @@ const TOKEN_GROUPS: Array<{ title: string; tokens: string[] }> = [
       '--mgs-focus',
     ],
   },
-  { title: 'Gauges', tokens: ['--mgs-life-start', '--mgs-life-end', '--mgs-life-low', '--mgs-o2', '--mgs-stamina', '--mgs-track'] },
+  {
+    title: 'Gauges',
+    tokens: ['--mgs-life-start', '--mgs-life-end', '--mgs-life-low', '--mgs-o2', '--mgs-stamina', '--mgs-track'],
+  },
   {
     title: 'Codec and radar',
-    tokens: ['--mgs-codec-bg', '--mgs-codec-ink', '--mgs-portrait-tint', '--mgs-radar-bg', '--mgs-radar-line', '--mgs-radar-cone'],
+    tokens: [
+      '--mgs-codec-bg',
+      '--mgs-codec-ink',
+      '--mgs-portrait-tint',
+      '--mgs-radar-bg',
+      '--mgs-radar-line',
+      '--mgs-radar-cone',
+    ],
   },
   {
     title: 'Type',
@@ -41,7 +54,10 @@ const TOKEN_GROUPS: Array<{ title: string; tokens: string[] }> = [
       '--mgs-text-transform',
     ],
   },
-  { title: 'Shape and motion', tokens: ['--mgs-radius', '--mgs-cut', '--mgs-bracket', '--mgs-line-width', '--mgs-duration', '--mgs-ease'] },
+  {
+    title: 'Shape and motion',
+    tokens: ['--mgs-radius', '--mgs-cut', '--mgs-bracket', '--mgs-line-width', '--mgs-duration', '--mgs-ease'],
+  },
 ]
 
 const isColor = (value: string) => /^(#|rgb|hsl)/i.test(value)
@@ -53,7 +69,8 @@ export function ThemingPage() {
   React.useEffect(() => {
     const style = getComputedStyle(document.documentElement)
     const next: Record<string, string> = {}
-    for (const group of TOKEN_GROUPS) for (const token of group.tokens) next[token] = style.getPropertyValue(token).trim()
+    for (const group of TOKEN_GROUPS)
+      for (const token of group.tokens) next[token] = style.getPropertyValue(token).trim()
     setValues(next)
   }, [theme])
   const current = MGS_THEMES.find((t) => t.value === theme)!
@@ -105,7 +122,8 @@ export function ThemingPage() {
           Tokens
         </h2>
         <p className="docs-note mgs-dim">
-          Live values for <strong>{current.label}</strong>, read from the page. Switch the game in the header to compare.
+          Live values for <strong>{current.label}</strong>, read from the page. Switch the game in the header to
+          compare.
         </p>
         {TOKEN_GROUPS.map((group) => (
           <div key={group.title} className="docs-props">

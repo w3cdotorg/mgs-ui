@@ -31,7 +31,16 @@ export function Progress({
   const pct = indeterminate ? 0 : Math.min(100, Math.max(0, (value / max) * 100))
   const lit = segments ? Math.round((pct / 100) * segments) : 0
   return (
-    <div className={cn('mgs-progress', `mgs-progress--${size}`, `mgs-progress--${tone}`, indeterminate && 'is-indeterminate', className)} {...rest}>
+    <div
+      className={cn(
+        'mgs-progress',
+        `mgs-progress--${size}`,
+        `mgs-progress--${tone}`,
+        indeterminate && 'is-indeterminate',
+        className,
+      )}
+      {...rest}
+    >
       {(label || showValue) && (
         <div className="mgs-progress__meta">
           {label && (
@@ -52,7 +61,9 @@ export function Progress({
         className={cn('mgs-progress__track', !!segments && 'mgs-progress__track--segmented')}
       >
         {segments ? (
-          Array.from({ length: segments }, (_, i) => <span key={i} className={cn('mgs-progress__segment', (indeterminate ? false : i < lit) && 'is-lit')} />)
+          Array.from({ length: segments }, (_, i) => (
+            <span key={i} className={cn('mgs-progress__segment', (indeterminate ? false : i < lit) && 'is-lit')} />
+          ))
         ) : (
           <span className="mgs-progress__fill" style={indeterminate ? undefined : { width: `${pct}%` }} />
         )}

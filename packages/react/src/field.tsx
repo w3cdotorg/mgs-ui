@@ -60,7 +60,12 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
     <FieldContext.Provider value={value}>
       <div
         ref={ref}
-        className={cn('mgs-field', orientation === 'horizontal' && 'mgs-field--horizontal', hasError && 'mgs-field--invalid', className)}
+        className={cn(
+          'mgs-field',
+          orientation === 'horizontal' && 'mgs-field--horizontal',
+          hasError && 'mgs-field--invalid',
+          className,
+        )}
         {...rest}
       >
         {children}
@@ -72,7 +77,14 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(function Field
 export const FieldLabel = React.forwardRef<HTMLLabelElement, React.LabelHTMLAttributes<HTMLLabelElement>>(
   function FieldLabel({ className, htmlFor, ...rest }, ref) {
     const ctx = React.useContext(FieldContext)
-    return <label ref={ref} htmlFor={htmlFor ?? ctx?.id} className={cn('mgs-label-text', 'mgs-field__label', className)} {...rest} />
+    return (
+      <label
+        ref={ref}
+        htmlFor={htmlFor ?? ctx?.id}
+        className={cn('mgs-label-text', 'mgs-field__label', className)}
+        {...rest}
+      />
+    )
   },
 )
 

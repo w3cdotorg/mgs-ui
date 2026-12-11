@@ -1,8 +1,26 @@
 // Batch B — overlays, menus and feedback.
-export { Slot, TriggerButton, MenuItem, MenuCheckboxItem, MenuLabel, MenuSeparator, MenuShortcut, MenuGroup } from './overlay-shared'
+export {
+  Slot,
+  TriggerButton,
+  MenuItem,
+  MenuCheckboxItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuShortcut,
+  MenuGroup,
+} from './overlay-shared'
 export type { TriggerProps, MenuItemProps, MenuCheckboxItemProps, MenuContentProps } from './overlay-shared'
 
-export { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup, SelectLabel, SelectSeparator } from './select'
+export {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+  SelectGroup,
+  SelectLabel,
+  SelectSeparator,
+} from './select'
 export type { SelectProps, SelectTriggerProps, SelectValueProps, SelectContentProps, SelectItemProps } from './select'
 
 export { Combobox } from './combobox'
@@ -68,7 +86,12 @@ export {
   NavigationMenuContent,
   NavigationMenuLink,
 } from './navigation-menu'
-export type { NavigationMenuProps, NavigationMenuItemProps, NavigationMenuContentProps, NavigationMenuLinkProps } from './navigation-menu'
+export type {
+  NavigationMenuProps,
+  NavigationMenuItemProps,
+  NavigationMenuContentProps,
+  NavigationMenuLinkProps,
+} from './navigation-menu'
 
 export {
   Dialog,

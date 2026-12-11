@@ -21,7 +21,11 @@
   border-bottom: var(--mgs-line-width) solid var(--mgs-line);
   background: var(--mgs-accent-soft);
 }
-.mgs-command__prompt { color: var(--mgs-accent); font-family: var(--mgs-font-mono); text-shadow: var(--mgs-text-glow); }
+.mgs-command__prompt {
+  color: var(--mgs-accent);
+  font-family: var(--mgs-font-mono);
+  text-shadow: var(--mgs-text-glow);
+}
 .mgs-command__input {
   flex: 1;
   min-width: 0;
@@ -34,7 +38,9 @@
   outline: none;
   caret-color: transparent;
 }
-.mgs-command__input::placeholder { color: var(--mgs-ink-muted); }
+.mgs-command__input::placeholder {
+  color: var(--mgs-ink-muted);
+}
 /* Block caret that blinks while focused */
 .mgs-command__caret {
   width: 0.55em;
@@ -42,7 +48,10 @@
   background: var(--mgs-accent);
   opacity: 0;
 }
-.mgs-command__input-wrap:focus-within .mgs-command__caret { opacity: 1; animation: mgs-blink 1s steps(1, end) infinite; }
+.mgs-command__input-wrap:focus-within .mgs-command__caret {
+  opacity: 1;
+  animation: mgs-blink 1s steps(1, end) infinite;
+}
 .mgs-command__list {
   max-height: 300px;
   overflow: auto;
@@ -50,7 +59,9 @@
   scrollbar-width: thin;
   scrollbar-color: var(--mgs-line) transparent;
 }
-.mgs-command__group[hidden] { display: none; }
+.mgs-command__group[hidden] {
+  display: none;
+}
 .mgs-command__empty {
   padding: var(--mgs-space-4);
   color: var(--mgs-ink-muted);
@@ -58,7 +69,11 @@
   font-size: var(--mgs-font-size-sm);
   text-align: center;
 }
-.mgs-command .mgs-menu__item { font-size: var(--mgs-font-size-sm); }
+.mgs-command .mgs-menu__item {
+  font-size: var(--mgs-font-size-sm);
+}
 @media (prefers-reduced-motion: reduce) {
-  .mgs-command__input-wrap:focus-within .mgs-command__caret { animation: none; }
+  .mgs-command__input-wrap:focus-within .mgs-command__caret {
+    animation: none;
+  }
 }

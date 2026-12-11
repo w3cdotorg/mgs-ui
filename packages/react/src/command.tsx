@@ -78,7 +78,11 @@ export const Command = React.forwardRef<HTMLDivElement, CommandProps>(function C
           if (e.defaultPrevented) return
           const opts = options()
           const idx = opts.findIndex((o) => o.id === active)
-          if (['ArrowDown', 'ArrowUp'].includes(e.key) || (e.key === 'Home' && e.ctrlKey) || (e.key === 'End' && e.ctrlKey)) {
+          if (
+            ['ArrowDown', 'ArrowUp'].includes(e.key) ||
+            (e.key === 'Home' && e.ctrlKey) ||
+            (e.key === 'End' && e.ctrlKey)
+          ) {
             e.preventDefault()
             const next = nextIndex(e.key, idx, opts.length)
             const el = opts[next]
@@ -233,7 +237,7 @@ export const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(fu
 export function CommandSeparator({ className, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   const { search } = useCommand()
   if (search) return null
-  return <div role="none" aria-hidden="true" className={cn('mgs-menu__separator', className)} {...rest} />
+  return <div aria-hidden="true" className={cn('mgs-menu__separator', className)} {...rest} />
 }
 
 export function CommandShortcut({ className, ...rest }: React.HTMLAttributes<HTMLSpanElement>) {

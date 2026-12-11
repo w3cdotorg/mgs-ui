@@ -17,12 +17,39 @@
   white-space: nowrap;
   vertical-align: middle;
 }
-.mgs-badge--accent { --_c: var(--mgs-accent); }
-.mgs-badge--success { --_c: var(--mgs-success); }
-.mgs-badge--warning { --_c: var(--mgs-warning); }
-.mgs-badge--danger { --_c: var(--mgs-danger); }
-.mgs-badge--info { --_c: var(--mgs-info); }
-.mgs-badge--outline { background: transparent; --_c: var(--mgs-ink); }
-.mgs-badge__dot { width: 0.5em; height: 0.5em; background: var(--_c); box-shadow: 0 0 4px var(--_c); animation: mgs-pulse 1.6s steps(4) infinite; }
-[data-mgs-theme="mgs3"] .mgs-badge { font-family: var(--mgs-font); font-weight: 700; letter-spacing: 0.04em; }
-@media (prefers-reduced-motion: reduce) { .mgs-badge__dot { animation: none; } }
+.mgs-badge--accent {
+  --_c: var(--mgs-accent);
+}
+.mgs-badge--success {
+  --_c: var(--mgs-success);
+}
+.mgs-badge--warning {
+  --_c: var(--mgs-warning);
+}
+.mgs-badge--danger {
+  --_c: var(--mgs-danger);
+}
+.mgs-badge--info {
+  --_c: var(--mgs-info);
+}
+.mgs-badge--outline {
+  background: transparent;
+  --_c: var(--mgs-ink);
+}
+.mgs-badge__dot {
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--_c);
+  box-shadow: 0 0 4px var(--_c);
+  animation: mgs-pulse 1.6s steps(4) infinite;
+}
+[data-mgs-theme='mgs3'] .mgs-badge {
+  font-family: var(--mgs-font);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mgs-badge__dot {
+    animation: none;
+  }
+}

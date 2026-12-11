@@ -47,11 +47,12 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
   )
 })
 
-export const InputGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  function InputGroup({ className, ...rest }, ref) {
-    return <div ref={ref} className={cn('mgs-input-group', className)} {...rest} />
-  },
-)
+export const InputGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function InputGroup(
+  { className, ...rest },
+  ref,
+) {
+  return <div ref={ref} className={cn('mgs-input-group', className)} {...rest} />
+})
 
 export const InputGroupAddon = React.forwardRef<HTMLSpanElement, React.HTMLAttributes<HTMLSpanElement>>(
   function InputGroupAddon({ className, ...rest }, ref) {

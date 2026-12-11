@@ -22,7 +22,14 @@ export interface CollapsibleProps extends React.HTMLAttributes<HTMLDivElement> {
   disabled?: boolean
 }
 
-export function Collapsible({ open, defaultOpen = false, onOpenChange, disabled, className, ...rest }: CollapsibleProps) {
+export function Collapsible({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  disabled,
+  className,
+  ...rest
+}: CollapsibleProps) {
   const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange })
   const contentId = React.useId()
   return (
@@ -32,7 +39,12 @@ export function Collapsible({ open, defaultOpen = false, onOpenChange, disabled,
   )
 }
 
-export function CollapsibleTrigger({ className, onClick, children, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+export function CollapsibleTrigger({
+  className,
+  onClick,
+  children,
+  ...rest
+}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const { open, setOpen, contentId, disabled } = useCollapsible()
   const { play } = useSound()
   return (

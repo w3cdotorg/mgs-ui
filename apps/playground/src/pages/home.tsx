@@ -14,8 +14,8 @@ export function HomePage() {
     <>
       <PageTitle eyebrow="Unofficial fan project">Tactical espionage UI kit</PageTitle>
       <p className="docs-lead">
-        {allDemos.length} React 19 components and a framework-free CSS kit, inspired by the menus, codec screens and HUDs
-        of the <em>Metal Gear Solid</em> series. Three eras, one API: pick a game and every component follows.
+        {allDemos.length} React 19 components and a framework-free CSS kit, inspired by the menus, codec screens and
+        HUDs of the <em>Metal Gear Solid</em> series. Three eras, one API: pick a game and every component follows.
       </p>
       <div className="docs-hero-actions">
         <a className="mgs-button mgs-button--primary mgs-button--md" href={href('/getting-started')}>

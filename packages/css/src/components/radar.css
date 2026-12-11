@@ -1,7 +1,19 @@
 /* Radar — translucent square minimap with wireframe walls */
-.mgs-radar { display: block; max-width: 100%; height: auto; color: var(--mgs-radar-line); background: transparent; }
-.mgs-radar__bg { fill: var(--mgs-radar-bg); }
-.mgs-radar__grid line { stroke: var(--mgs-radar-line); stroke-width: 0.25; opacity: 0.16; }
+.mgs-radar {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--mgs-radar-line);
+  background: transparent;
+}
+.mgs-radar__bg {
+  fill: var(--mgs-radar-bg);
+}
+.mgs-radar__grid line {
+  stroke: var(--mgs-radar-line);
+  stroke-width: 0.25;
+  opacity: 0.16;
+}
 .mgs-radar__walls polyline {
   fill: none;
   stroke: var(--mgs-radar-line);
@@ -10,23 +22,62 @@
   stroke-linecap: square;
   filter: drop-shadow(0 0 1.2px var(--mgs-radar-line));
 }
-.mgs-radar__frame { fill: none; stroke: color-mix(in srgb, var(--mgs-radar-line) 35%, var(--mgs-line)); stroke-width: 0.8; }
-.mgs-radar__sweep { transform-origin: 50px 50px; animation: mgs-sweep 3.2s linear infinite; }
-.mgs-radar__sweep path { fill: var(--mgs-radar-line); opacity: 0.14; }
-.mgs-radar__player circle { fill: var(--mgs-ink); }
-.mgs-radar__player-cone { fill: var(--mgs-ink); opacity: 0.22; }
-.mgs-radar__enemy { --_c: var(--mgs-radar-cone); }
-.mgs-radar__enemy.is-caution { --_c: var(--mgs-warning); }
-.mgs-radar__enemy.is-alert { --_c: var(--mgs-danger); }
-.mgs-radar__dot { fill: var(--mgs-danger); }
-.mgs-radar__cone { fill: var(--_c); opacity: 0.55; }
-.mgs-radar__enemy.is-alert .mgs-radar__cone { opacity: 0.7; animation: mgs-pulse 0.5s steps(2, end) infinite; }
+.mgs-radar__frame {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mgs-radar-line) 35%, var(--mgs-line));
+  stroke-width: 0.8;
+}
+.mgs-radar__sweep {
+  transform-origin: 50px 50px;
+  animation: mgs-sweep 3.2s linear infinite;
+}
+.mgs-radar__sweep path {
+  fill: var(--mgs-radar-line);
+  opacity: 0.14;
+}
+.mgs-radar__player circle {
+  fill: var(--mgs-ink);
+}
+.mgs-radar__player-cone {
+  fill: var(--mgs-ink);
+  opacity: 0.22;
+}
+.mgs-radar__enemy {
+  --_c: var(--mgs-radar-cone);
+}
+.mgs-radar__enemy.is-caution {
+  --_c: var(--mgs-warning);
+}
+.mgs-radar__enemy.is-alert {
+  --_c: var(--mgs-danger);
+}
+.mgs-radar__dot {
+  fill: var(--mgs-danger);
+}
+.mgs-radar__cone {
+  fill: var(--_c);
+  opacity: 0.55;
+}
+.mgs-radar__enemy.is-alert .mgs-radar__cone {
+  opacity: 0.7;
+  animation: mgs-pulse 0.5s steps(2, end) infinite;
+}
 .mgs-radar__noise {
   fill: var(--mgs-radar-line);
   opacity: 0.16;
   animation: mgs-radar-noise 0.12s steps(2, end) infinite;
 }
-@keyframes mgs-radar-noise { 0% { opacity: 0.08; } 50% { opacity: 0.24; } 100% { opacity: 0.14; } }
+@keyframes mgs-radar-noise {
+  0% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.24;
+  }
+  100% {
+    opacity: 0.14;
+  }
+}
 .mgs-radar__jam-text {
   fill: var(--mgs-danger);
   font-family: var(--mgs-font-display);
@@ -38,5 +89,7 @@
   .mgs-radar__sweep,
   .mgs-radar__noise,
   .mgs-radar__jam-text,
-  .mgs-radar__enemy.is-alert .mgs-radar__cone { animation: none; }
+  .mgs-radar__enemy.is-alert .mgs-radar__cone {
+    animation: none;
+  }
 }

@@ -42,7 +42,10 @@ export function SurvivalMenu({
     defaultValue: defaultValue ?? items.find((i) => !i.disabled)?.id ?? '',
     onChange: onValueChange,
   })
-  const index = Math.max(0, items.findIndex((i) => i.id === selected))
+  const index = Math.max(
+    0,
+    items.findIndex((i) => i.id === selected),
+  )
   const refs = React.useRef<Array<HTMLButtonElement | null>>([])
   const current = items[index]
   const withDesc = showDescription ?? items.some((i) => i.description != null)

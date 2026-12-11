@@ -25,8 +25,7 @@ export function useControllableState<T>({
   onChangeRef.current = onChange
   const set = React.useCallback(
     (next: T | ((prev: T) => T)) => {
-      const resolved =
-        typeof next === 'function' ? (next as (p: T) => T)(currentRef.current) : next
+      const resolved = typeof next === 'function' ? (next as (p: T) => T)(currentRef.current) : next
       if (Object.is(resolved, currentRef.current)) return
       if (!controlled) setInner(resolved)
       onChangeRef.current?.(resolved)
@@ -123,7 +122,12 @@ export function useFloating(
   anchor: React.RefObject<HTMLElement | null>,
   floating: React.RefObject<HTMLElement | null>,
   open: boolean,
-  { side = 'bottom', align = 'start', offset = 6, matchWidth = false }: {
+  {
+    side = 'bottom',
+    align = 'start',
+    offset = 6,
+    matchWidth = false,
+  }: {
     side?: Side
     align?: Align
     offset?: number
@@ -152,15 +156,16 @@ export function useFloating(
     else if (s === 'right' && ar.right + offset + fr.width > vw && ar.left - offset - fr.width > 0) s = 'left'
     else if (s === 'left' && ar.left - offset - fr.width < 0) s = 'right'
 
-    let top = 0
-    let left = 0
+    let top: number
+    let left: number
     const width = matchWidth ? ar.width : fr.width
     if (s === 'bottom' || s === 'top') {
       top = s === 'bottom' ? ar.bottom + offset : ar.top - offset - fr.height
       left = align === 'start' ? ar.left : align === 'end' ? ar.right - width : ar.left + ar.width / 2 - width / 2
     } else {
       left = s === 'right' ? ar.right + offset : ar.left - offset - fr.width
-      top = align === 'start' ? ar.top : align === 'end' ? ar.bottom - fr.height : ar.top + ar.height / 2 - fr.height / 2
+      top =
+        align === 'start' ? ar.top : align === 'end' ? ar.bottom - fr.height : ar.top + ar.height / 2 - fr.height / 2
     }
     left = Math.max(4, Math.min(left, vw - width - 4))
     top = Math.max(4, Math.min(top, vh - fr.height - 4))
@@ -198,8 +203,14 @@ export function nextIndex(
   { orientation = 'vertical', loop = true }: { orientation?: 'vertical' | 'horizontal' | 'both'; loop?: boolean } = {},
 ): number {
   if (count === 0) return -1
-  const prevKeys = orientation === 'horizontal' ? ['ArrowLeft'] : orientation === 'vertical' ? ['ArrowUp'] : ['ArrowUp', 'ArrowLeft']
-  const nextKeys = orientation === 'horizontal' ? ['ArrowRight'] : orientation === 'vertical' ? ['ArrowDown'] : ['ArrowDown', 'ArrowRight']
+  const prevKeys =
+    orientation === 'horizontal' ? ['ArrowLeft'] : orientation === 'vertical' ? ['ArrowUp'] : ['ArrowUp', 'ArrowLeft']
+  const nextKeys =
+    orientation === 'horizontal'
+      ? ['ArrowRight']
+      : orientation === 'vertical'
+        ? ['ArrowDown']
+        : ['ArrowDown', 'ArrowRight']
   if (key === 'Home') return 0
   if (key === 'End') return count - 1
   if (nextKeys.includes(key)) {

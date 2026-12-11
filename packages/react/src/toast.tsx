@@ -99,10 +99,7 @@ export function Toaster({ position = 'bottom-right', max = 4, className }: Toast
   const visible = toasts.slice(-max)
   return (
     <Portal>
-      <section
-        aria-label="Notifications"
-        className={cn('mgs-toaster', `mgs-toaster--${position}`, className)}
-      >
+      <section aria-label="Notifications" className={cn('mgs-toaster', `mgs-toaster--${position}`, className)}>
         <ol className="mgs-toaster__list">
           {visible.map((t) => (
             <ToastItem key={t.id} record={t} />

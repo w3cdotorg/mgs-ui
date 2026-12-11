@@ -74,23 +74,22 @@ export const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, TriggerPr
   )
 })
 
-export const DropdownMenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function DropdownMenuContent(
-  props,
-  ref,
-) {
-  const { open, setOpen, triggerRef, contentId } = useDropdown()
-  return (
-    <MenuSurface
-      ref={ref}
-      id={contentId}
-      open={open}
-      onClose={() => setOpen(false)}
-      anchorRef={triggerRef}
-      insideRefs={[triggerRef]}
-      {...props}
-    />
-  )
-})
+export const DropdownMenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(
+  function DropdownMenuContent(props, ref) {
+    const { open, setOpen, triggerRef, contentId } = useDropdown()
+    return (
+      <MenuSurface
+        ref={ref}
+        id={contentId}
+        open={open}
+        onClose={() => setOpen(false)}
+        anchorRef={triggerRef}
+        insideRefs={[triggerRef]}
+        {...props}
+      />
+    )
+  },
+)
 
 export const DropdownMenuItem = MenuItem
 export const DropdownMenuCheckboxItem = MenuCheckboxItem

@@ -24,10 +24,24 @@ describe('Chart', () => {
   it('mirrors the data in a table for assistive tech', () => {
     render(<Chart title="Patrols per sector" labels={LABELS} series={SERIES} />)
     const table = screen.getByRole('table', { name: 'Patrols per sector' })
-    expect(within(table).getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Label', 'Day', 'Night'])
-    expect(within(table).getAllByRole('rowheader').map((h) => h.textContent)).toEqual(LABELS)
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((h) => h.textContent),
+    ).toEqual(['Label', 'Day', 'Night'])
+    expect(
+      within(table)
+        .getAllByRole('rowheader')
+        .map((h) => h.textContent),
+    ).toEqual(LABELS)
     const rows = within(table).getAllByRole('row').slice(1)
-    expect(rows.map((r) => within(r).getAllByRole('cell').map((c) => c.textContent))).toEqual([
+    expect(
+      rows.map((r) =>
+        within(r)
+          .getAllByRole('cell')
+          .map((c) => c.textContent),
+      ),
+    ).toEqual([
       ['4', '2'],
       ['7', '5'],
       ['3', ''],
@@ -35,7 +49,14 @@ describe('Chart', () => {
   })
 
   it('formats values in the table', () => {
-    render(<Chart title="Noise" labels={['00', '04']} series={[{ name: 'Level', values: [0.25, 0.5] }]} format={(v) => `${v * 100}%`} />)
+    render(
+      <Chart
+        title="Noise"
+        labels={['00', '04']}
+        series={[{ name: 'Level', values: [0.25, 0.5] }]}
+        format={(v) => `${v * 100}%`}
+      />,
+    )
     expect(screen.getAllByRole('cell').map((c) => c.textContent)).toEqual(['25%', '50%'])
   })
 
@@ -52,7 +73,11 @@ describe('Chart', () => {
 
   it('shows a legend by default only when there are several series', () => {
     const { rerender } = render(<Chart title="Patrols" labels={LABELS} series={SERIES} />)
-    expect(within(screen.getByRole('list')).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Day', 'Night'])
+    expect(
+      within(screen.getByRole('list'))
+        .getAllByRole('listitem')
+        .map((li) => li.textContent),
+    ).toEqual(['Day', 'Night'])
     rerender(<Chart title="Patrols" labels={LABELS} series={SERIES.slice(0, 1)} />)
     expect(screen.queryByRole('list')).toBeNull()
   })
@@ -65,7 +90,9 @@ describe('Chart', () => {
   })
 
   it('shows a decorative tooltip for the hovered group and hides it on leave', () => {
-    const { container } = render(<Chart title="Patrols" labels={LABELS} series={SERIES} format={(v) => `${v} guards`} />)
+    const { container } = render(
+      <Chart title="Patrols" labels={LABELS} series={SERIES} format={(v) => `${v} guards`} />,
+    )
     const svg = screen.getByRole('img')
     const bars = Array.from(svg.querySelectorAll('rect'))
     expect(bars.length).toBeGreaterThan(0)

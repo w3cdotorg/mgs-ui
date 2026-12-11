@@ -217,29 +217,32 @@ export function Chart({
           ))}
         </ul>
       )}
-      <table className="mgs-sr-only">
-        <caption>{title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Label</th>
-            {series.map((s) => (
-              <th key={s.name} scope="col">
-                {s.name}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {Array.from({ length: count }, (_, i) => (
-            <tr key={i}>
-              <th scope="row">{labels[i] ?? i + 1}</th>
+      {/* A table ignores height/overflow, so the visually hidden box must be a wrapper. */}
+      <div className="mgs-sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Label</th>
               {series.map((s) => (
-                <td key={s.name}>{s.values[i] != null ? format(s.values[i]) : ''}</td>
+                <th key={s.name} scope="col">
+                  {s.name}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {Array.from({ length: count }, (_, i) => (
+              <tr key={i}>
+                <th scope="row">{labels[i] ?? i + 1}</th>
+                {series.map((s) => (
+                  <td key={s.name}>{s.values[i] != null ? format(s.values[i]) : ''}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

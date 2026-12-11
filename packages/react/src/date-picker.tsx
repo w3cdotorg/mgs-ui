@@ -76,11 +76,21 @@ export function DatePicker({
         {...aria}
       >
         <span className="mgs-date-picker__icon" aria-hidden="true" />
-        <span className="mgs-date-picker__value">{value ? new Intl.DateTimeFormat(locale, formatOptions).format(value) : placeholder}</span>
+        <span className="mgs-date-picker__value">
+          {value ? new Intl.DateTimeFormat(locale, formatOptions).format(value) : placeholder}
+        </span>
       </button>
       {open && (
         <Portal anchor={triggerRef}>
-          <div ref={setPopNode} id={dialogId} role="dialog" aria-modal="false" aria-label="Choose date" className="mgs-date-picker__popover" style={style}>
+          <div
+            ref={setPopNode}
+            id={dialogId}
+            role="dialog"
+            aria-modal="false"
+            aria-label="Choose date"
+            className="mgs-date-picker__popover"
+            style={style}
+          >
             <Calendar
               autoFocus
               selected={value}
