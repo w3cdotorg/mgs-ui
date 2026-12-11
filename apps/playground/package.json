@@ -3,10 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "props": "node scripts/extract-props.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "pretypecheck": "node scripts/extract-props.mjs",
+    "typecheck": "tsc --noEmit",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@w3cdotorg/mgs-ui": "workspace:*",

@@ -1,8 +1,13 @@
 import * as React from 'react'
 import {
+  Button,
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  Kbd,
   MGS_THEMES,
   type MgsTheme,
-  Panel,
   Select,
   SelectContent,
   SelectItem,
@@ -13,54 +18,173 @@ import {
   useSound,
 } from '@w3cdotorg/mgs-ui'
 import { allDemos } from './demos'
-import { GROUP_ORDER, type Demo } from './registry'
-import { CodeBlock } from './code-block'
+import { ComponentPage } from './pages/component'
+import { GettingStartedPage } from './pages/getting-started'
+import { HomePage } from './pages/home'
+import { OgCard } from './pages/og'
+import { SoundsPage } from './pages/sounds'
+import { ThemingPage } from './pages/theming'
+import { CommandPalette } from './site/command-palette'
+import { Footer } from './site/footer'
+import { PageTitle } from './site/page-title'
+import { GUIDES, href, type Route, useRouter } from './site/router'
+import { SidebarNav } from './site/sidebar'
+import { persistTheme, storedTheme, ThemeContext } from './site/theme'
 
-const THEME_KEY = 'mgs-ui:theme'
+const SITE = 'mgs-ui'
 
-function readInitialTheme(): MgsTheme {
-  const fromHash = new URLSearchParams(location.hash.split('?')[1] ?? '').get('theme')
-  const stored = fromHash ?? localStorage.getItem(THEME_KEY)
-  return MGS_THEMES.some((t) => t.value === stored) ? (stored as MgsTheme) : 'mgs1'
+function pageTitle(route: Route): string {
+  switch (route.page) {
+    case 'home':
+      return `${SITE} · tactical espionage UI kit (fan-made)`
+    case 'component':
+      return `${allDemos.find((d) => d.id === route.id)?.name ?? 'Component'} · ${SITE}`
+    case 'not-found':
+      return `Not found · ${SITE}`
+    case 'og':
+      return SITE
+    default:
+      return `${GUIDES.find((g) => g.path === `/${route.page}`)?.label ?? route.page} · ${SITE}`
+  }
 }
 
 export function App() {
-  const [theme, setTheme] = React.useState<MgsTheme>(readInitialTheme)
+  const router = useRouter()
+  const { route, path, navCount } = router
+  const [theme, setThemeState] = React.useState<MgsTheme>(() => router.theme ?? storedTheme())
   const [sound, setSound] = React.useState(false)
+  const [paletteOpen, setPaletteOpen] = React.useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
+  const mainRef = React.useRef<HTMLElement | null>(null)
 
+  // A `?theme=` in the URL wins when navigating to it.
   React.useEffect(() => {
-    // Theme lives on <html> so portalled overlays inherit it too.
+    if (router.theme) setThemeState(router.theme)
+  }, [router.theme, navCount])
+
+  // The era lives on <html> so portalled overlays inherit it too.
+  React.useLayoutEffect(() => {
     document.documentElement.setAttribute('data-mgs-theme', theme)
-    localStorage.setItem(THEME_KEY, theme)
+    persistTheme(theme)
   }, [theme])
 
+  const setTheme = React.useCallback((next: MgsTheme) => {
+    setThemeState(next)
+    // Drop a stale ?theme= so a reload keeps the user's choice.
+    const [hashPath, query] = window.location.hash.split('?')
+    if (query) window.history.replaceState(null, '', hashPath || '#/')
+  }, [])
+
+  React.useEffect(() => {
+    document.title = pageTitle(route)
+  }, [route])
+
+  // After each navigation: close menus, go to the top and move focus to the page heading.
+  React.useEffect(() => {
+    if (navCount === 0) return
+    setMenuOpen(false)
+    setPaletteOpen(false)
+    window.scrollTo(0, 0)
+    mainRef.current?.querySelector<HTMLElement>('[data-page-title]')?.focus({ preventScroll: true })
+  }, [navCount, path])
+
+  // Ctrl/⌘+K opens the command palette.
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPaletteOpen((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const themeContext = React.useMemo(() => ({ theme, setTheme }), [theme, setTheme])
+
+  if (route.page === 'og') {
+    return (
+      <ThemeContext.Provider value={themeContext}>
+        <OgCard />
+      </ThemeContext.Provider>
+    )
+  }
+
   return (
-    <SoundProvider enabled={sound} onEnabledChange={setSound}>
-      <div className="docs mgs-crt">
-        <Header theme={theme} onThemeChange={setTheme} sound={sound} onSoundChange={setSound} />
-        <div className="docs-body">
-          <Sidebar />
-          <main className="docs-main">
-            <Hero theme={theme} />
-            {GROUP_ORDER.map((group) => {
-              const demos = allDemos.filter((d) => d.group === group)
-              if (demos.length === 0) return null
-              return (
-                <section key={group} className="docs-group" aria-labelledby={`group-${group}`}>
-                  <h2 id={`group-${group}`} className="docs-group-title mgs-label">
-                    {group}
-                  </h2>
-                  {demos.map((demo) => (
-                    <DemoSection key={demo.id} demo={demo} />
-                  ))}
-                </section>
-              )
-            })}
-            <Footer />
-          </main>
+    <ThemeContext.Provider value={themeContext}>
+      <SoundProvider enabled={sound} onEnabledChange={setSound}>
+        <div className="docs mgs-crt">
+          <a
+            className="docs-skip"
+            href="#main"
+            onClick={(e) => {
+              e.preventDefault()
+              mainRef.current?.focus()
+            }}
+          >
+            Skip to content
+          </a>
+          <Header
+            theme={theme}
+            onThemeChange={setTheme}
+            sound={sound}
+            onSoundChange={setSound}
+            onOpenPalette={() => setPaletteOpen(true)}
+            onOpenMenu={() => setMenuOpen(true)}
+          />
+          <div className="docs-body">
+            <aside className="docs-sidebar">
+              <SidebarNav currentPath={path} label="Documentation" />
+            </aside>
+            <main id="main" className="docs-main" ref={mainRef} tabIndex={-1}>
+              <Page route={route} />
+              <Footer />
+            </main>
+          </div>
+          <Drawer open={menuOpen} onOpenChange={setMenuOpen}>
+            <DrawerContent side="left" className="docs-drawer">
+              <DrawerTitle className="mgs-label docs-drawer-title">Menu</DrawerTitle>
+              <DrawerDescription className="mgs-sr-only">Guides and components</DrawerDescription>
+              <SidebarNav currentPath={path} label="Documentation menu" onNavigate={() => setMenuOpen(false)} />
+            </DrawerContent>
+          </Drawer>
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
         </div>
-      </div>
-    </SoundProvider>
+      </SoundProvider>
+    </ThemeContext.Provider>
+  )
+}
+
+function Page({ route }: { route: Route }) {
+  switch (route.page) {
+    case 'home':
+      return <HomePage />
+    case 'getting-started':
+      return <GettingStartedPage />
+    case 'theming':
+      return <ThemingPage />
+    case 'sounds':
+      return <SoundsPage />
+    case 'component': {
+      const demo = allDemos.find((d) => d.id === route.id)
+      return demo ? <ComponentPage key={demo.id} demo={demo} /> : <NotFound path={route.id} />
+    }
+    case 'not-found':
+      return <NotFound path={route.path} />
+    default:
+      return null
+  }
+}
+
+function NotFound({ path }: { path: string }) {
+  return (
+    <>
+      <PageTitle eyebrow="Signal lost">Page not found</PageTitle>
+      <p className="docs-lead">
+        Nothing at <code>{path}</code>. Head back to the <a href={href('/')}>overview</a> or search with{' '}
+        <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>.
+      </p>
+    </>
   )
 }
 
@@ -69,22 +193,38 @@ function Header({
   onThemeChange,
   sound,
   onSoundChange,
+  onOpenPalette,
+  onOpenMenu,
 }: {
   theme: MgsTheme
   onThemeChange: (t: MgsTheme) => void
   sound: boolean
   onSoundChange: (on: boolean) => void
+  onOpenPalette: () => void
+  onOpenMenu: () => void
 }) {
   const { play } = useSound()
   return (
     <header className="docs-header">
-      <a className="docs-brand mgs-display" href="#top">
-        <span className="docs-brand-mark" aria-hidden="true" />
-        mgs-ui
-        <span className="docs-brand-tag">fan-made</span>
-      </a>
+      <div className="docs-header-start">
+        <Button className="docs-menu-button" size="sm" onClick={onOpenMenu} aria-haspopup="dialog">
+          Menu
+        </Button>
+        <a className="docs-brand mgs-display" href={href('/')} aria-label="mgs-ui home">
+          <span className="docs-brand-mark" aria-hidden="true" />
+          mgs-ui
+          <span className="docs-brand-tag">fan-made</span>
+        </a>
+      </div>
       <div className="docs-header-controls">
-        <label className="docs-control">
+        <button type="button" className="docs-search-button" onClick={onOpenPalette} aria-keyshortcuts="Control+K Meta+K">
+          <span>Search</span>
+          <span className="docs-search-keys" aria-hidden="true">
+            <Kbd>Ctrl</Kbd>
+            <Kbd>K</Kbd>
+          </span>
+        </button>
+        <div className="docs-control">
           <span className="mgs-label docs-control-label" id="theme-label">
             Game
           </span>
@@ -101,12 +241,12 @@ function Header({
             <SelectContent>
               {MGS_THEMES.map((t) => (
                 <SelectItem key={t.value} value={t.value}>
-                  {t.label} <span className="mgs-muted">({t.year})</span>
+                  {t.label} <span className="mgs-dim">({t.year})</span>
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-        </label>
+        </div>
         <label className="docs-control">
           <span className="mgs-label docs-control-label">Sound</span>
           <Switch checked={sound} onCheckedChange={onSoundChange} aria-label="Sound effects" />
@@ -116,87 +256,5 @@ function Header({
         </a>
       </div>
     </header>
-  )
-}
-
-function Sidebar() {
-  return (
-    <nav className="docs-sidebar" aria-label="Components">
-      {GROUP_ORDER.map((group) => {
-        const demos = allDemos.filter((d) => d.group === group)
-        if (demos.length === 0) return null
-        return (
-          <div key={group} className="docs-nav-group">
-            <div className="docs-nav-title mgs-label">{group}</div>
-            <ul>
-              {demos.map((d) => (
-                <li key={d.id}>
-                  <a href={`#${d.id}`} data-mgs-sound="cursor">
-                    {d.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      })}
-    </nav>
-  )
-}
-
-function Hero({ theme }: { theme: MgsTheme }) {
-  const meta = MGS_THEMES.find((t) => t.value === theme)!
-  return (
-    <section className="docs-hero" id="top">
-      <Panel glow title="Mission briefing">
-        <h1 className="docs-hero-title mgs-display">Tactical espionage UI kit</h1>
-        <p className="docs-hero-text">
-          {allDemos.length} React 19 components and a framework-free CSS kit, inspired by the menus,
-          codec screens and HUDs of the <em>Metal Gear Solid</em> series. Switch the era with the
-          <strong> Game </strong> menu: now showing <span className="mgs-label">{meta.label}</span>{' '}
-          <span className="mgs-muted">— {meta.description}</span>.
-        </p>
-        <CodeBlock
-          code={`npm install @w3cdotorg/mgs-ui
-
-import '@w3cdotorg/mgs-ui/styles.css'
-import { ThemeRoot, Panel, Button } from '@w3cdotorg/mgs-ui'
-
-<ThemeRoot theme="${theme}">
-  <Panel title="Mission"><Button>Start</Button></Panel>
-</ThemeRoot>`}
-        />
-      </Panel>
-    </section>
-  )
-}
-
-function DemoSection({ demo }: { demo: Demo }) {
-  return (
-    <article className="docs-demo" id={demo.id} aria-labelledby={`${demo.id}-title`}>
-      <header className="docs-demo-header">
-        <h3 id={`${demo.id}-title`} className="mgs-display docs-demo-title">
-          {demo.name}
-        </h3>
-        <p className="mgs-dim docs-demo-desc">{demo.description}</p>
-      </header>
-      <div className="docs-demo-stage">{demo.render()}</div>
-      <CodeBlock code={demo.code} />
-    </article>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="docs-footer mgs-muted">
-      <p>
-        <strong>Unofficial fan project.</strong> <em>Metal Gear</em>, <em>Metal Gear Solid</em>,{' '}
-        <em>Sons of Liberty</em> and <em>Snake Eater</em> are trademarks of Konami Digital
-        Entertainment. mgs-ui is not affiliated with, sponsored or endorsed by Konami, and ships no
-        logos, artwork, audio or other assets from the games: all visuals and sounds are original and
-        synthesized in code. Fonts are under the SIL Open Font License 1.1.
-      </p>
-      <p>MIT licensed · Inspired by materia-ui.</p>
-    </footer>
   )
 }
