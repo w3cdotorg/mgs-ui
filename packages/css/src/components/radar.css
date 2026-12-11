@@ -1,0 +1,28 @@
+/* Radar — top-down minimap */
+.mgs-radar { display: block; color: var(--mgs-accent); max-width: 100%; height: auto; }
+.mgs-radar__bg { fill: var(--mgs-codec-bg); }
+.mgs-radar__grid line { stroke: var(--mgs-line); stroke-width: 0.25; opacity: 0.5; }
+.mgs-radar__grid .mgs-radar__axis { opacity: 0.9; stroke-width: 0.35; }
+.mgs-radar__frame { fill: none; stroke: var(--mgs-line-strong); stroke-width: 1; }
+.mgs-radar__sweep { transform-origin: 50px 50px; animation: mgs-sweep 3.2s linear infinite; }
+.mgs-radar__sweep path { fill: var(--mgs-accent); opacity: 0.12; }
+.mgs-radar__player path { fill: var(--mgs-ink); stroke: var(--mgs-bg); stroke-width: 0.4; }
+.mgs-radar__dot { fill: var(--mgs-danger); }
+.mgs-radar__cone { fill: var(--mgs-info); opacity: 0.32; stroke: var(--mgs-info); stroke-width: 0.3; }
+.mgs-radar__enemy.is-caution .mgs-radar__cone { fill: var(--mgs-warning); stroke: var(--mgs-warning); }
+.mgs-radar__enemy.is-caution .mgs-radar__dot { fill: var(--mgs-warning); }
+.mgs-radar__enemy.is-alert .mgs-radar__cone { fill: var(--mgs-danger); stroke: var(--mgs-danger); opacity: 0.45; }
+.mgs-radar__enemy.is-alert .mgs-radar__dot { animation: mgs-pulse 0.5s steps(2, end) infinite; }
+.mgs-radar__noise {
+  fill: var(--mgs-codec-ink);
+  opacity: 0.18;
+  animation: mgs-radar-noise 0.12s steps(2, end) infinite;
+}
+@keyframes mgs-radar-noise { 50% { opacity: 0.05; } }
+.mgs-radar__jam-text {
+  fill: var(--mgs-danger);
+  font-family: var(--mgs-font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  animation: mgs-blink 0.8s steps(1, end) infinite;
+}

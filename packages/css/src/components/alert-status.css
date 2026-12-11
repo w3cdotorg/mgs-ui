@@ -1,0 +1,37 @@
+/* AlertStatus — HUD status banner with countdown */
+.mgs-alert-status {
+  --_c: var(--mgs-danger);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mgs-space-3);
+  padding: var(--mgs-space-1) var(--mgs-space-4);
+  color: var(--_c);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--_c) 28%, transparent), color-mix(in srgb, var(--_c) 6%, transparent));
+  border: 1px solid var(--_c);
+  border-left-width: 6px;
+  font-family: var(--mgs-font-display);
+  text-transform: uppercase;
+  letter-spacing: var(--mgs-tracking-display);
+}
+.mgs-alert-status--evasion { --_c: var(--mgs-warning); }
+.mgs-alert-status--caution { --_c: var(--mgs-info); }
+.mgs-alert-status--clear { --_c: var(--mgs-success); }
+.mgs-alert-status__label { font-size: var(--mgs-font-size-lg); text-shadow: 0 0 8px color-mix(in srgb, var(--_c) 60%, transparent); }
+.mgs-alert-status--alert .mgs-alert-status__label { animation: mgs-blink 0.9s steps(1, end) infinite; }
+.mgs-alert-status__timer {
+  font-family: var(--mgs-font-mono);
+  font-size: var(--mgs-font-size-lg);
+  font-variant-numeric: tabular-nums;
+  color: var(--mgs-ink);
+  min-width: 5ch;
+  text-align: right;
+}
+.mgs-alert-mark { width: 40px; height: 48px; flex: none; }
+.mgs-alert-mark__burst { fill: var(--mgs-danger); stroke: var(--mgs-ink); stroke-width: 1; }
+.mgs-alert-mark__bang { fill: var(--mgs-ink); }
+.mgs-alert-status--alert .mgs-alert-mark { animation: mgs-alert-pop 0.35s var(--mgs-ease) both; }
+@keyframes mgs-alert-pop {
+  0% { transform: scale(0.2) translateY(10px); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: none; }
+}
