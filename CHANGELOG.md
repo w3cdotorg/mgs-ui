@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to `@w3cdotorg/mgs-ui` and `@w3cdotorg/mgs-ui-css` are listed here.
+Both packages are always released together under the same version.
+
+## 0.1.0 - 2026-12-11
+
+- First release: framework-free CSS kit and React 19 component library.
+- Three era themes (`mgs1`, `mgs2`, `mgs3`) switched with `data-mgs-theme` / `ThemeRoot`.
+- Base, form, overlay, menu, navigation and data components, plus tactical components
+  (codec, radar, alert status, item selector, HUD, survival viewer...).
+- Synthesized sound effects (`SoundProvider`, `useSound`).

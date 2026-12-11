@@ -8,19 +8,23 @@ three era themes:
 
 | Theme  | Game (inspiration)              | Look |
 |--------|---------------------------------|------|
-| `mgs1` | Metal Gear Solid (PS1, 1998)    | Green phosphor codec, scanlines, pixel type |
-| `mgs2` | MGS2: Sons of Liberty (2001)    | Cyan digital HUD, chamfered panels, crisp type |
-| `mgs3` | MGS3: Snake Eater (2004)        | 1960s jungle, olive & khaki field gear, stencil type |
+| `mgs1` | Metal Gear Solid (PS1, 1998)    | Mint-on-black codec, wide square caps, 7-segment readouts |
+| `mgs2` | MGS2: Sons of Liberty (2001)    | Steel-teal frames, translucent chamfered panels |
+| `mgs3` | MGS3: Snake Eater (2004)        | Olive drab field viewer, cream selection bars |
 
 Structure and approach follow [materia-ui](https://github.com/bruceblay/materia-ui) (the FF7 equivalent).
 
-**Live playground:** https://w3cdotorg.github.io/mgs-ui/
+**Live docs:** https://w3cdotorg.github.io/mgs-ui/
+
+| MGS1 | MGS2 | MGS3 |
+|------|------|------|
+| ![mgs-ui, MGS1 theme](./docs/screenshots/mgs1.png) | ![mgs-ui, MGS2 theme](./docs/screenshots/mgs2.png) | ![mgs-ui, MGS3 theme](./docs/screenshots/mgs3.png) |
 
 ## Packages
 
 - [`@w3cdotorg/mgs-ui`](./packages/react): React components, hooks and synthesized sound effects
 - [`@w3cdotorg/mgs-ui-css`](./packages/css): framework-free CSS, tokens and OFL fonts
-- [`apps/playground`](./apps/playground): interactive documentation site (deployed to GitHub Pages)
+- [`apps/playground`](./apps/playground): documentation site (deployed to GitHub Pages)
 
 ## Quick start
 
@@ -52,19 +56,22 @@ Every visual value is a CSS custom property (`--mgs-*`, see `packages/css/src/to
 
 ```bash
 pnpm install
-pnpm dev        # playground on http://localhost:5173/mgs-ui/
+pnpm dev        # docs site on http://localhost:5173/mgs-ui/
 pnpm build      # CSS kit + React library
 pnpm test
+pnpm lint
 ```
 
-Pushing to `main` builds and deploys the playground to GitHub Pages
-(`.github/workflows/deploy-pages.yml`). In the repository settings, set
-**Pages → Source** to **GitHub Actions** once.
+Pushing to `main` builds and deploys the docs site to GitHub Pages
+(`.github/workflows/deploy-pages.yml`). Pull requests run lint, build and tests
+(`.github/workflows/ci.yml`). Releases to npm are tag-driven: see
+[CONTRIBUTING.md](./CONTRIBUTING.md#releasing).
 
 ## Reference screenshots
 
-Put reference captures in `references/` for local visual comparison only. That folder is
-gitignored: game screenshots are copyrighted and must never be committed.
+Themes were tuned against captures of each game's codec, HUD and menus. Put reference captures in
+`references/` for local visual comparison only. That folder is gitignored: game screenshots are
+copyrighted and must never be committed.
 
 ## Disclaimer
 

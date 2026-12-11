@@ -1,0 +1,56 @@
+# Contributing
+
+## Setup
+
+```bash
+pnpm install
+pnpm dev          # docs site on http://localhost:5173/mgs-ui/
+```
+
+## Checks
+
+```bash
+pnpm lint
+pnpm format:check   # pnpm format to fix
+pnpm build
+pnpm typecheck
+pnpm test
+pnpm --filter @w3cdotorg/mgs-ui test:coverage
+```
+
+Pull requests run the same checks in CI (`.github/workflows/ci.yml`).
+
+## Project rules
+
+- **No game assets.** Never commit screenshots, logos, artwork, character likenesses, audio or
+  text taken from the games. Reference captures live in `references/` (gitignored) for local
+  comparison only. Portraits, icons, camo patterns, dialogue and sounds must be original.
+- **Tokens only.** Component styles use `--mgs-*` custom properties from
+  `packages/css/src/tokens.css`; era-specific rules are scoped with `[data-mgs-theme="mgsN"]`.
+- **Accessible by default.** Components ship with roles, keyboard support and a
+  `prefers-reduced-motion` fallback, and each has unit tests for that behaviour.
+- **Fonts** must be under the SIL Open Font License and listed in `packages/css/fonts/FONTS.md`.
+
+## Releasing
+
+Both packages (`@w3cdotorg/mgs-ui-css` and `@w3cdotorg/mgs-ui`) share one version.
+
+One-time setup:
+
+1. Create the `w3cdotorg` organization (or user scope) on npmjs.com.
+2. Create an npm **granular access token** with read/write on the `@w3cdotorg` scope and add it
+   to the GitHub repository as the secret `NPM_TOKEN` (Settings → Secrets and variables → Actions).
+
+For each release:
+
+```bash
+pnpm release:version 0.2.0     # bumps both packages and adds a CHANGELOG entry
+# edit CHANGELOG.md, then:
+git commit -am "Release v0.2.0"
+git tag v0.2.0
+git push origin main v0.2.0
+```
+
+Pushing the tag runs `.github/workflows/release.yml`: it checks that the tag matches the package
+versions, runs lint, build and tests, publishes both packages to npm with provenance, and creates
+the GitHub release from the CHANGELOG entry.

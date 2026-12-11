@@ -1,0 +1,40 @@
+name: Release to npm
+
+# Publishes @w3cdotorg/mgs-ui-css and @w3cdotorg/mgs-ui when a tag like v0.1.0 is pushed.
+# Requires the repository secret NPM_TOKEN (an npm automation/granular token with publish
+# rights on the @w3cdotorg scope). See CONTRIBUTING.md > Releasing.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write   # create the GitHub release
+  id-token: write   # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Check that the tag matches the package versions
+        run: node scripts/release.mjs check "${GITHUB_REF_NAME}"
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Publish
+        run: pnpm --filter "./packages/*" publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+      - name: Create GitHub release
+        run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file <(node scripts/release.mjs notes "${GITHUB_REF_NAME}")
+        env:
+          GH_TOKEN: ${{ github.token }}
