@@ -1,0 +1,164 @@
+/* @w3cdotorg/mgs-ui-css — Base layer
+ * Apply .mgs-root (or data-mgs-theme) to a container to get the ground, type and helpers.
+ */
+
+.mgs-root,
+[data-mgs-theme] {
+  background: var(--mgs-bg);
+  color: var(--mgs-ink);
+  font-family: var(--mgs-font);
+  font-size: var(--mgs-font-size);
+  line-height: var(--mgs-line-height);
+  letter-spacing: var(--mgs-tracking);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mgs-root *,
+.mgs-root *::before,
+.mgs-root *::after,
+[data-mgs-theme] *,
+[data-mgs-theme] *::before,
+[data-mgs-theme] *::after {
+  box-sizing: border-box;
+}
+
+/* Full-screen CRT scanline overlay (opt-in) */
+.mgs-crt {
+  position: relative;
+  isolation: isolate;
+}
+.mgs-crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mgs-scanlines);
+  opacity: var(--mgs-scanline-opacity);
+  z-index: 9999;
+}
+
+/* Shared focus ring */
+.mgs-focusable:focus-visible,
+.mgs-root :focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 2px;
+}
+
+/* Typography helpers */
+.mgs-display {
+  font-family: var(--mgs-font-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+  text-shadow: var(--mgs-text-glow);
+}
+.mgs-label {
+  color: var(--mgs-label);
+  font-family: var(--mgs-font-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+}
+.mgs-mono { font-family: var(--mgs-font-mono); }
+.mgs-muted { color: var(--mgs-ink-muted); }
+.mgs-dim { color: var(--mgs-ink-dim); }
+.mgs-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Blinking caret / cursor used across menus */
+@keyframes mgs-blink { 50% { opacity: 0; } }
+@keyframes mgs-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes mgs-sweep { to { transform: rotate(360deg); } }
+@keyframes mgs-pop-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes mgs-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mgs-root *, [data-mgs-theme] * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Panel: the base window of the kit ---------- */
+.mgs-panel {
+  --_cut: var(--mgs-cut);
+  position: relative;
+  padding: var(--mgs-space-4);
+  color: var(--mgs-ink);
+  background: var(--mgs-texture), var(--mgs-surface);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  border-radius: var(--mgs-radius);
+  box-shadow: var(--mgs-shadow);
+  clip-path: polygon(
+    var(--_cut) 0, 100% 0, 100% calc(100% - var(--_cut)),
+    calc(100% - var(--_cut)) 100%, 0 100%, 0 var(--_cut)
+  );
+}
+/* Chamfer edges get a drawn line so cut corners stay outlined */
+.mgs-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--mgs-line-strong) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) top left / var(--_cut) var(--_cut) no-repeat,
+    linear-gradient(to bottom right, transparent calc(50% - 0.75px), var(--mgs-line-strong) calc(50% - 0.75px) calc(50% + 0.75px), transparent calc(50% + 0.75px)) bottom right / var(--_cut) var(--_cut) no-repeat;
+}
+/* Scanlines on the panel surface */
+.mgs-panel--scanlines::after,
+.mgs-panel:not(.mgs-panel--clean)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mgs-scanlines);
+  opacity: var(--mgs-scanline-opacity);
+}
+/* Corner brackets (MGS3 field-manual feel, or opt-in) */
+.mgs-panel > .mgs-panel__brackets {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --_b: var(--mgs-bracket);
+  background:
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top left / var(--_b) 2px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top left / 2px var(--_b) no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top right / var(--_b) 2px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) top right / 2px var(--_b) no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom left / var(--_b) 2px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom left / 2px var(--_b) no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom right / var(--_b) 2px no-repeat,
+    linear-gradient(var(--mgs-line-strong), var(--mgs-line-strong)) bottom right / 2px var(--_b) no-repeat;
+}
+.mgs-panel--brackets > .mgs-panel__brackets { --_b: max(var(--mgs-bracket), 10px); }
+
+.mgs-panel--compact { padding: var(--mgs-space-2) var(--mgs-space-3); }
+.mgs-panel--flush { padding: 0; }
+.mgs-panel--raised { background: var(--mgs-texture), var(--mgs-surface-2); }
+.mgs-panel--glow { box-shadow: var(--mgs-shadow), var(--mgs-glow); }
+.mgs-panel--danger { --mgs-line: var(--mgs-danger); --mgs-line-strong: var(--mgs-danger); }
+
+/* Panel title strip */
+.mgs-panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--mgs-space-2);
+  margin: calc(var(--mgs-space-4) * -1) calc(var(--mgs-space-4) * -1) var(--mgs-space-3);
+  padding: var(--mgs-space-1) var(--mgs-space-4);
+  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
+  background: var(--mgs-accent-soft);
+  color: var(--mgs-label);
+  font-family: var(--mgs-font-display);
+  font-size: var(--mgs-font-size-sm);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: var(--mgs-text-transform);
+}
+.mgs-panel--compact > .mgs-panel__title { margin: calc(var(--mgs-space-2) * -1) calc(var(--mgs-space-3) * -1) var(--mgs-space-2); padding-inline: var(--mgs-space-3); }
+.mgs-panel__title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--mgs-accent);
+  box-shadow: var(--mgs-glow);
+}

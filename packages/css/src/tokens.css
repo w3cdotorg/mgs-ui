@@ -1,0 +1,222 @@
+/* @w3cdotorg/mgs-ui-css — Design tokens
+ * Unofficial fan-made tactical-espionage UI kit. Not affiliated with Konami.
+ *
+ * Three era themes, switched with the data-mgs-theme attribute on any element:
+ *   data-mgs-theme="mgs1"  1998 PS1: green phosphor codec, scanlines, pixel type (default)
+ *   data-mgs-theme="mgs2"  2001 PS2: cool cyan/blue digital HUD, cut corners, crisp type
+ *   data-mgs-theme="mgs3"  2004 PS2: 1960s jungle, olive & khaki field gear, stencil type
+ */
+
+@font-face { font-family: "MGS Pixel"; src: url("../fonts/vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MGS Mono"; src: url("../fonts/share-tech-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MGS Digital"; src: url("../fonts/rajdhani-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "MGS Digital"; src: url("../fonts/rajdhani-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "MGS Tech"; src: url("../fonts/chakra-petch-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "MGS Tech"; src: url("../fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "MGS Stencil"; src: url("../fonts/saira-stencil-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MGS Field"; src: url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "MGS Field"; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------- MGS1 (default) ---------- */
+:root,
+[data-mgs-theme="mgs1"] {
+  color-scheme: dark;
+
+  /* Grounds & surfaces */
+  --mgs-bg: #020403;
+  --mgs-surface: rgba(6, 14, 10, 0.92);
+  --mgs-surface-2: rgba(16, 34, 24, 0.95);
+  --mgs-surface-hover: rgba(60, 220, 120, 0.12);
+  --mgs-overlay: rgba(0, 0, 0, 0.72);
+
+  /* Lines */
+  --mgs-line: rgba(150, 255, 190, 0.38);
+  --mgs-line-strong: #b8f5c8;
+  --mgs-line-width: 1px;
+
+  /* Ink */
+  --mgs-ink: #d8ffe2;
+  --mgs-ink-dim: #8fd4a2;
+  --mgs-ink-muted: #4f7a5c;
+  --mgs-label: #f2d14a;           /* yellow item labels */
+
+  /* Accent & states */
+  --mgs-accent: #3cf07a;
+  --mgs-accent-ink: #021a0a;
+  --mgs-accent-soft: rgba(60, 240, 122, 0.16);
+  --mgs-danger: #ff3b30;
+  --mgs-warning: #ffb020;
+  --mgs-success: #3cf07a;
+  --mgs-info: #6fd6ff;
+  --mgs-focus: #f2d14a;
+
+  /* Gauges */
+  --mgs-life-start: #1f9e4a;
+  --mgs-life-end: #8dffb0;
+  --mgs-life-low: #ff3b30;
+  --mgs-o2: #5cc8ff;
+  --mgs-stamina: #f2d14a;
+  --mgs-track: rgba(150, 255, 190, 0.12);
+
+  /* Codec screen */
+  --mgs-codec-bg: #031208;
+  --mgs-codec-ink: #5dff8f;
+  --mgs-codec-glow: 0 0 6px rgba(93, 255, 143, 0.65);
+
+  /* Type */
+  --mgs-font: "MGS Pixel", "VT323", ui-monospace, monospace;
+  --mgs-font-display: "MGS Pixel", "VT323", ui-monospace, monospace;
+  --mgs-font-mono: "MGS Mono", "Share Tech Mono", ui-monospace, monospace;
+  --mgs-font-size: 22px;
+  --mgs-font-size-sm: 18px;
+  --mgs-font-size-lg: 28px;
+  --mgs-font-size-xl: 40px;
+  --mgs-line-height: 1.1;
+  --mgs-tracking: 0.04em;
+  --mgs-tracking-display: 0.12em;
+  --mgs-text-transform: uppercase;
+  --mgs-text-glow: 0 0 4px rgba(93, 255, 143, 0.45);
+
+  /* Shape & fx */
+  --mgs-radius: 0px;
+  --mgs-cut: 0px;                 /* corner chamfer size for panels */
+  --mgs-bracket: 0px;             /* corner bracket length (0 = off) */
+  --mgs-shadow: 0 0 0 1px #000, 0 8px 24px rgba(0, 0, 0, 0.6);
+  --mgs-glow: 0 0 10px rgba(60, 240, 122, 0.35);
+  --mgs-scanlines: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.28) 2px 3px);
+  --mgs-scanline-opacity: 1;
+  --mgs-texture: none;
+  --mgs-space-1: 4px;
+  --mgs-space-2: 8px;
+  --mgs-space-3: 12px;
+  --mgs-space-4: 16px;
+  --mgs-space-6: 24px;
+  --mgs-duration: 120ms;
+  --mgs-ease: steps(3, end);      /* chunky PS1 transitions */
+}
+
+/* ---------- MGS2 ---------- */
+[data-mgs-theme="mgs2"] {
+  --mgs-bg: #03070d;
+  --mgs-surface: rgba(6, 16, 28, 0.9);
+  --mgs-surface-2: rgba(14, 34, 56, 0.94);
+  --mgs-surface-hover: rgba(80, 200, 255, 0.12);
+  --mgs-overlay: rgba(1, 6, 14, 0.74);
+
+  --mgs-line: rgba(110, 200, 255, 0.42);
+  --mgs-line-strong: #8fe0ff;
+  --mgs-line-width: 1px;
+
+  --mgs-ink: #e6f6ff;
+  --mgs-ink-dim: #93bdd6;
+  --mgs-ink-muted: #4d6a80;
+  --mgs-label: #7ee8ff;
+
+  --mgs-accent: #29c4ff;
+  --mgs-accent-ink: #001424;
+  --mgs-accent-soft: rgba(41, 196, 255, 0.16);
+  --mgs-danger: #ff4a5a;
+  --mgs-warning: #ffc23d;
+  --mgs-success: #4dffb8;
+  --mgs-info: #29c4ff;
+  --mgs-focus: #ffffff;
+
+  --mgs-life-start: #138ad8;
+  --mgs-life-end: #9ef0ff;
+  --mgs-life-low: #ff4a5a;
+  --mgs-o2: #4dffb8;
+  --mgs-stamina: #ffc23d;
+  --mgs-track: rgba(110, 200, 255, 0.12);
+
+  --mgs-codec-bg: #021220;
+  --mgs-codec-ink: #63e6ff;
+  --mgs-codec-glow: 0 0 8px rgba(99, 230, 255, 0.6);
+
+  --mgs-font: "MGS Digital", "Rajdhani", system-ui, sans-serif;
+  --mgs-font-display: "MGS Tech", "Chakra Petch", system-ui, sans-serif;
+  --mgs-font-mono: "MGS Mono", "Share Tech Mono", ui-monospace, monospace;
+  --mgs-font-size: 17px;
+  --mgs-font-size-sm: 14px;
+  --mgs-font-size-lg: 21px;
+  --mgs-font-size-xl: 32px;
+  --mgs-line-height: 1.25;
+  --mgs-tracking: 0.05em;
+  --mgs-tracking-display: 0.18em;
+  --mgs-text-transform: uppercase;
+  --mgs-text-glow: 0 0 6px rgba(41, 196, 255, 0.35);
+
+  --mgs-radius: 0px;
+  --mgs-cut: 10px;
+  --mgs-bracket: 0px;
+  --mgs-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 10, 30, 0.7);
+  --mgs-glow: 0 0 14px rgba(41, 196, 255, 0.35);
+  --mgs-scanlines: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 3px, rgba(0, 20, 40, 0.18) 3px 4px);
+  --mgs-scanline-opacity: 0.6;
+  --mgs-texture: linear-gradient(160deg, rgba(41, 196, 255, 0.07), transparent 45%);
+  --mgs-duration: 160ms;
+  --mgs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- MGS3 ---------- */
+[data-mgs-theme="mgs3"] {
+  --mgs-bg: #0c0d07;
+  --mgs-surface: rgba(30, 32, 20, 0.93);
+  --mgs-surface-2: rgba(48, 50, 32, 0.96);
+  --mgs-surface-hover: rgba(214, 196, 130, 0.12);
+  --mgs-overlay: rgba(8, 8, 4, 0.76);
+
+  --mgs-line: rgba(214, 196, 130, 0.4);
+  --mgs-line-strong: #d9c88f;
+  --mgs-line-width: 1px;
+
+  --mgs-ink: #efe6c6;
+  --mgs-ink-dim: #b9ad84;
+  --mgs-ink-muted: #75704f;
+  --mgs-label: #e8a33c;
+
+  --mgs-accent: #c9b46a;
+  --mgs-accent-ink: #1a1708;
+  --mgs-accent-soft: rgba(201, 180, 106, 0.18);
+  --mgs-danger: #d9482b;
+  --mgs-warning: #e8a33c;
+  --mgs-success: #9cc25a;
+  --mgs-info: #8fb3a8;
+  --mgs-focus: #f3e2a0;
+
+  --mgs-life-start: #5d7a2a;
+  --mgs-life-end: #c4dd7a;
+  --mgs-life-low: #d9482b;
+  --mgs-o2: #8fb3a8;
+  --mgs-stamina: #e8c25a;
+  --mgs-track: rgba(214, 196, 130, 0.12);
+
+  --mgs-codec-bg: #0d1209;
+  --mgs-codec-ink: #b7dc7a;
+  --mgs-codec-glow: 0 0 6px rgba(183, 220, 122, 0.45);
+
+  --mgs-font: "MGS Field", "Barlow Condensed", system-ui, sans-serif;
+  --mgs-font-display: "MGS Stencil", "Saira Stencil One", "MGS Field", sans-serif;
+  --mgs-font-mono: "MGS Mono", "Share Tech Mono", ui-monospace, monospace;
+  --mgs-font-size: 18px;
+  --mgs-font-size-sm: 15px;
+  --mgs-font-size-lg: 22px;
+  --mgs-font-size-xl: 34px;
+  --mgs-line-height: 1.2;
+  --mgs-tracking: 0.03em;
+  --mgs-tracking-display: 0.08em;
+  --mgs-text-transform: uppercase;
+  --mgs-text-glow: none;
+
+  --mgs-radius: 2px;
+  --mgs-cut: 0px;
+  --mgs-bracket: 10px;
+  --mgs-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 10px 26px rgba(0, 0, 0, 0.65);
+  --mgs-glow: 0 0 0 1px rgba(201, 180, 106, 0.3);
+  --mgs-scanlines: none;
+  --mgs-scanline-opacity: 0;
+  --mgs-texture:
+    radial-gradient(120% 80% at 0% 0%, rgba(120, 130, 70, 0.18), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(70, 60, 30, 0.25), transparent 60%);
+  --mgs-duration: 140ms;
+  --mgs-ease: cubic-bezier(0.3, 0.7, 0.3, 1);
+}

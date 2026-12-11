@@ -1,0 +1,27 @@
+{
+  "name": "@w3cdotorg/mgs-ui-css",
+  "version": "0.1.0",
+  "description": "Unofficial fan-made CSS kit inspired by the tactical-espionage menus of the Metal Gear Solid series (MGS1, MGS2, MGS3 themes). Framework-free.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/w3cdotorg/mgs-ui.git", "directory": "packages/css" },
+  "type": "module",
+  "files": ["dist", "README.md", "LICENSE"],
+  "main": "./dist/mgs.css",
+  "style": "./dist/mgs.css",
+  "exports": {
+    ".": "./dist/mgs.css",
+    "./mgs.css": "./dist/mgs.css",
+    "./mgs.min.css": "./dist/mgs.min.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "keywords": ["css", "ui", "retro", "game-ui", "psx", "ps2", "tactical", "codec", "hud"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.30.0"
+  }
+}

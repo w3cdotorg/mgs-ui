@@ -1,0 +1,26 @@
+# @w3cdotorg/mgs-ui
+
+React 19 components for **mgs-ui**, an unofficial fan-made UI kit inspired by the menus of the
+*Metal Gear Solid* series, with three era themes (`mgs1`, `mgs2`, `mgs3`), keyboard-accessible
+widgets and synthesized sound effects.
+
+```tsx
+import '@w3cdotorg/mgs-ui/styles.css'
+import { ThemeRoot, SoundProvider, Panel, Button } from '@w3cdotorg/mgs-ui'
+
+export function App() {
+  return (
+    <ThemeRoot theme="mgs1">
+      <SoundProvider defaultEnabled>
+        <Panel title="Mission">
+          <Button>Start</Button>
+        </Panel>
+      </SoundProvider>
+    </ThemeRoot>
+  )
+}
+```
+
+*Metal Gear*, *Metal Gear Solid* and related names are trademarks of Konami Digital
+Entertainment. This project is not affiliated with or endorsed by Konami and ships no
+assets from the games.

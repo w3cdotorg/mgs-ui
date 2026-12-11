@@ -1,0 +1,12 @@
+{
+  "name": "mgs-ui-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.10.0",
+  "scripts": {
+    "build": "pnpm --filter @w3cdotorg/mgs-ui-css build && pnpm --filter @w3cdotorg/mgs-ui build",
+    "dev": "pnpm --filter playground dev",
+    "test": "pnpm --filter \"./packages/*\" test",
+    "typecheck": "pnpm -r --if-present typecheck"
+  }
+}
