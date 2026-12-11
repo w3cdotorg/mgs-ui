@@ -7,6 +7,8 @@ interface TabsContextValue {
   setValue: (v: string) => void
   baseId: string
   orientation: 'horizontal' | 'vertical'
+  /** Tab that takes the tab stop while no enabled tab is selected. */
+  fallback: string | undefined
 }
 const TabsContext = React.createContext<TabsContextValue | null>(null)
 function useTabs() {
@@ -25,10 +27,21 @@ export interface TabsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
 export function Tabs({ value, defaultValue = '', onValueChange, orientation = 'horizontal', className, ...rest }: TabsProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange })
   const baseId = React.useId()
-  const ctx = React.useMemo(() => ({ value: current, setValue: setCurrent, baseId, orientation }), [current, setCurrent, baseId, orientation])
+  // Keep the tablist reachable by keyboard when no (enabled) tab is selected: the first enabled tab takes the tab stop.
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const [fallback, setFallback] = React.useState<string | undefined>()
+  React.useLayoutEffect(() => {
+    const tabs = Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[role="tab"]:not(:disabled)') ?? [])
+    const next = tabs.some((t) => t.getAttribute('aria-selected') === 'true') ? undefined : tabs[0]?.dataset.value
+    if (next !== fallback) setFallback(next)
+  })
+  const ctx = React.useMemo(
+    () => ({ value: current, setValue: setCurrent, baseId, orientation, fallback }),
+    [current, setCurrent, baseId, orientation, fallback],
+  )
   return (
     <TabsContext.Provider value={ctx}>
-      <div className={cn('mgs-tabs', orientation === 'vertical' && 'mgs-tabs--vertical', className)} data-orientation={orientation} {...rest} />
+      <div ref={rootRef} className={cn('mgs-tabs', orientation === 'vertical' && 'mgs-tabs--vertical', className)} data-orientation={orientation} {...rest} />
     </TabsContext.Provider>
   )
 }
@@ -63,7 +76,7 @@ export interface TabProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElem
 }
 
 export function Tab({ value, className, onClick, disabled, ...rest }: TabProps) {
-  const { value: current, setValue, baseId } = useTabs()
+  const { value: current, setValue, baseId, fallback } = useTabs()
   const { play } = useSound()
   const selected = current === value
   return (
@@ -73,8 +86,9 @@ export function Tab({ value, className, onClick, disabled, ...rest }: TabProps) 
       id={`${baseId}-tab-${value}`}
       aria-controls={`${baseId}-panel-${value}`}
       aria-selected={selected}
-      tabIndex={selected ? 0 : -1}
+      tabIndex={selected || fallback === value ? 0 : -1}
       disabled={disabled}
+      data-value={value}
       data-state={selected ? 'active' : 'inactive'}
       data-mgs-sound="cursor"
       className={cn('mgs-tabs__tab', className)}

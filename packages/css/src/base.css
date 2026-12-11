@@ -83,14 +83,35 @@
   }
 }
 
+/* ---------- Display type scale ----------
+ * The display face is very wide in MGS1/MGS2 (square extended caps) and a plain bold
+ * sans in MGS3, so captions use their own scale instead of the body font sizes. */
+:root,
+[data-mgs-theme] {
+  --mgs-display-xs: 10px;
+  --mgs-display-sm: 11px;
+  --mgs-display-md: 13px;
+  --mgs-display-lg: 16px;
+  --mgs-display-xl: 22px;
+}
+[data-mgs-theme="mgs3"] {
+  --mgs-display-xs: 11px;
+  --mgs-display-sm: 13px;
+  --mgs-display-md: 15px;
+  --mgs-display-lg: 19px;
+  --mgs-display-xl: 28px;
+}
+
 /* ---------- Panel: the base window of the kit ---------- */
 .mgs-panel {
   --_cut: var(--mgs-cut);
+  --_pad: var(--mgs-space-4);
   position: relative;
-  padding: var(--mgs-space-4);
+  padding: var(--_pad);
   color: var(--mgs-ink);
   background: var(--mgs-texture), var(--mgs-surface);
-  border: var(--mgs-line-width) solid var(--mgs-line);
+  /* MGS1: a translucent navy-teal info box, barely outlined */
+  border: var(--mgs-line-width) solid color-mix(in srgb, var(--mgs-line) 45%, transparent);
   border-radius: var(--mgs-radius);
   box-shadow: var(--mgs-shadow);
   clip-path: polygon(
@@ -118,7 +139,7 @@
   background: var(--mgs-scanlines);
   opacity: var(--mgs-scanline-opacity);
 }
-/* Corner brackets (MGS3 field-manual feel, or opt-in) */
+/* Corner brackets (opt-in, or via --mgs-bracket) */
 .mgs-panel > .mgs-panel__brackets {
   position: absolute;
   inset: -1px;
@@ -136,33 +157,82 @@
 }
 .mgs-panel--brackets > .mgs-panel__brackets { --_b: max(var(--mgs-bracket), 10px); }
 
-.mgs-panel--compact { padding: var(--mgs-space-2) var(--mgs-space-3); }
-.mgs-panel--flush { padding: 0; }
+.mgs-panel--compact { --_pad: var(--mgs-space-3); padding: var(--mgs-space-2) var(--mgs-space-3); }
+.mgs-panel--flush { --_pad: 0px; padding: 0; }
 .mgs-panel--raised { background: var(--mgs-texture), var(--mgs-surface-2); }
-.mgs-panel--glow { box-shadow: var(--mgs-shadow), var(--mgs-glow); }
-.mgs-panel--danger { --mgs-line: var(--mgs-danger); --mgs-line-strong: var(--mgs-danger); }
+.mgs-panel--glow { border-color: var(--mgs-line); box-shadow: var(--mgs-shadow), var(--mgs-glow); }
+.mgs-panel--danger { --mgs-line: var(--mgs-danger); --mgs-line-strong: var(--mgs-danger); border-color: var(--mgs-danger); }
 
-/* Panel title strip */
+/* Panel title.
+ * MGS1 (default): a small caption tab pinned to the top-left corner of the box. */
 .mgs-panel__title {
   display: flex;
   align-items: center;
   gap: var(--mgs-space-2);
-  margin: calc(var(--mgs-space-4) * -1) calc(var(--mgs-space-4) * -1) var(--mgs-space-3);
-  padding: var(--mgs-space-1) var(--mgs-space-4);
-  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
-  background: var(--mgs-accent-soft);
-  color: var(--mgs-label);
+  width: fit-content;
+  max-width: calc(100% + var(--_pad) * 2);
+  margin: calc(var(--mgs-space-4) * -1) 0 var(--mgs-space-3) calc(var(--mgs-space-4) * -1);
+  padding: 3px calc(var(--mgs-space-3) + 10px) 3px var(--mgs-space-3);
+  color: var(--mgs-ink);
+  background: color-mix(in srgb, var(--mgs-frame) 34%, transparent);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-font-size-sm);
+  font-size: var(--mgs-display-xs);
+  line-height: 1.5;
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
 }
-.mgs-panel--compact > .mgs-panel__title { margin: calc(var(--mgs-space-2) * -1) calc(var(--mgs-space-3) * -1) var(--mgs-space-2); padding-inline: var(--mgs-space-3); }
-.mgs-panel__title::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: var(--mgs-accent);
-  box-shadow: var(--mgs-glow);
+.mgs-panel--compact > .mgs-panel__title { margin: calc(var(--mgs-space-2) * -1) 0 var(--mgs-space-2) calc(var(--mgs-space-3) * -1); }
+.mgs-panel--flush > .mgs-panel__title { margin: 0; }
+.mgs-panel--danger > .mgs-panel__title { color: var(--mgs-bg); background: var(--mgs-danger); }
+
+/* MGS2: a thin header line across the box, with a small lit marker. */
+[data-mgs-theme="mgs2"] .mgs-panel { border-color: var(--mgs-line); }
+[data-mgs-theme="mgs2"] .mgs-panel__title {
+  width: auto;
+  max-width: none;
+  margin-right: calc(var(--mgs-space-4) * -1);
+  padding: var(--mgs-space-1) var(--mgs-space-4);
+  color: var(--mgs-label);
+  background: none;
+  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
+  clip-path: none;
 }
+[data-mgs-theme="mgs2"] .mgs-panel--compact > .mgs-panel__title { margin-right: calc(var(--mgs-space-3) * -1); padding-inline: var(--mgs-space-3); }
+[data-mgs-theme="mgs2"] .mgs-panel--flush > .mgs-panel__title { margin-right: 0; }
+[data-mgs-theme="mgs2"] .mgs-panel__title::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--mgs-accent);
+}
+[data-mgs-theme="mgs2"] .mgs-panel--danger > .mgs-panel__title { color: var(--mgs-danger); background: none; }
+[data-mgs-theme="mgs2"] .mgs-panel--danger > .mgs-panel__title::before { background: var(--mgs-danger); }
+
+/* MGS3: a header row with a small solid rectangle bullet and bold caps. */
+[data-mgs-theme="mgs3"] .mgs-panel { border-color: var(--mgs-line); }
+[data-mgs-theme="mgs3"] .mgs-panel__title {
+  width: auto;
+  max-width: none;
+  margin-right: calc(var(--mgs-space-4) * -1);
+  padding: var(--mgs-space-1) var(--mgs-space-4);
+  color: var(--mgs-ink);
+  background: none;
+  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
+  clip-path: none;
+  font-size: var(--mgs-display-md);
+}
+[data-mgs-theme="mgs3"] .mgs-panel--compact > .mgs-panel__title { margin-right: calc(var(--mgs-space-3) * -1); padding-inline: var(--mgs-space-3); font-size: var(--mgs-display-sm); }
+[data-mgs-theme="mgs3"] .mgs-panel--flush > .mgs-panel__title { margin-right: 0; }
+[data-mgs-theme="mgs3"] .mgs-panel__title::before {
+  content: "";
+  flex: none;
+  width: 1.5em;
+  height: 0.62em;
+  background: color-mix(in srgb, var(--mgs-line-strong) 62%, var(--mgs-bg));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+[data-mgs-theme="mgs3"] .mgs-panel--danger > .mgs-panel__title { color: var(--mgs-danger); background: none; }
+[data-mgs-theme="mgs3"] .mgs-panel--danger > .mgs-panel__title::before { background: var(--mgs-danger); }

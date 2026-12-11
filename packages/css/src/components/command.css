@@ -17,6 +17,7 @@
   align-items: center;
   gap: var(--mgs-space-2);
   padding: var(--mgs-space-2) var(--mgs-space-3);
+  font-size: var(--mgs-font-size-sm);
   border-bottom: var(--mgs-line-width) solid var(--mgs-line);
   background: var(--mgs-accent-soft);
 }
@@ -56,4 +57,8 @@
   font-family: var(--mgs-font-mono);
   font-size: var(--mgs-font-size-sm);
   text-align: center;
+}
+.mgs-command .mgs-menu__item { font-size: var(--mgs-font-size-sm); }
+@media (prefers-reduced-motion: reduce) {
+  .mgs-command__input-wrap:focus-within .mgs-command__caret { animation: none; }
 }

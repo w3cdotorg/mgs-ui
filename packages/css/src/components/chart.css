@@ -1,7 +1,7 @@
 /* Chart — SVG bar / line / sparkline */
-.mgs-chart { position: relative; display: flex; flex-direction: column; gap: var(--mgs-space-2); width: 100%; }
+.mgs-chart { position: relative; display: flex; flex-direction: column; gap: var(--mgs-space-2); width: 100%; min-width: 0; }
 .mgs-chart--sparkline { display: inline-flex; width: 120px; vertical-align: middle; }
-.mgs-chart__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mgs-chart__svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .mgs-chart__grid line { stroke: var(--mgs-track); stroke-width: 1; }
 .mgs-chart__axis { stroke: var(--mgs-line-strong); stroke-width: 1; }
 .mgs-chart__tick,
@@ -35,3 +35,4 @@
 .mgs-chart__tooltip-row i,
 .mgs-chart__legend i { width: 8px; height: 8px; display: inline-block; }
 .mgs-chart__legend { display: flex; flex-wrap: wrap; gap: var(--mgs-space-3); margin: 0; padding: 0; list-style: none; font-size: var(--mgs-font-size-sm); color: var(--mgs-ink-dim); text-transform: var(--mgs-text-transform); }
+@media (prefers-reduced-motion: reduce) { .mgs-chart__bar { transition: none; } }

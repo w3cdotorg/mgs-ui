@@ -16,8 +16,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 1.6em;
-  height: 2em;
+  width: 30px;
+  height: 36px;
   font-family: var(--mgs-font-mono);
   font-size: var(--mgs-font-size-lg);
   color: var(--mgs-ink);
@@ -35,19 +35,36 @@
   gap: var(--mgs-space-2);
   padding: var(--mgs-space-2) var(--mgs-space-3);
   background: var(--mgs-codec-bg);
-  border: var(--mgs-line-width) solid var(--mgs-line);
+  border: var(--mgs-line-width) solid var(--mgs-frame);
 }
 .mgs-otp--frequency { gap: 2px; }
 .mgs-otp--frequency .mgs-otp__slot {
-  width: 1.05em;
+  width: 0.92em;
   height: 1.5em;
-  font-size: calc(var(--mgs-font-size-xl) * 0.95);
+  font-family: var(--mgs-font-digits);
+  font-weight: 700;
+  font-size: var(--mgs-font-size-xl);
   background: transparent;
   border-color: transparent;
   border-bottom-color: var(--mgs-line);
   color: var(--mgs-codec-ink);
   text-shadow: var(--mgs-codec-glow);
 }
+/* Unlit segments behind each digit, like an LCD readout */
+.mgs-otp--frequency .mgs-otp__slot::before {
+  content: "8";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mgs-codec-ink);
+  opacity: 0.1;
+  text-shadow: none;
+  pointer-events: none;
+}
+[data-mgs-theme="mgs3"] .mgs-otp--frequency .mgs-otp__slot::before { content: none; }
+[data-mgs-theme="mgs3"] .mgs-otp--frequency .mgs-otp__slot { width: 0.7em; }
 .mgs-otp--frequency .mgs-otp__slot--active { border-bottom-color: var(--mgs-codec-ink); box-shadow: none; }
-.mgs-otp--frequency .mgs-otp__separator { color: var(--mgs-codec-ink); font-size: calc(var(--mgs-font-size-xl) * 0.95); text-shadow: var(--mgs-codec-glow); }
-.mgs-frequency__unit { margin-bottom: 0.3em; font-family: var(--mgs-font-mono); font-size: var(--mgs-font-size-sm); color: var(--mgs-ink-dim); }
+.mgs-otp--frequency .mgs-otp__separator { color: var(--mgs-codec-ink); font-family: var(--mgs-font-digits); font-weight: 700; font-size: var(--mgs-font-size-xl); text-shadow: var(--mgs-codec-glow); }
+.mgs-frequency__unit { margin-bottom: 0.5em; font-family: var(--mgs-font-display); font-weight: var(--mgs-font-weight-display); font-size: var(--mgs-display-xs); letter-spacing: var(--mgs-tracking-display); color: var(--mgs-ink-dim); }
+@media (prefers-reduced-motion: reduce) { .mgs-otp__caret { animation: none; } }

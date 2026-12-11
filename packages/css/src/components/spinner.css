@@ -42,3 +42,10 @@
   box-shadow: 0 0 4px var(--mgs-danger);
   animation: mgs-pulse 1.2s steps(3) infinite;
 }
+@media (prefers-reduced-motion: reduce) {
+  /* static states: an equaliser frozen mid-beat, a radar with its sweep parked */
+  .mgs-spinner__bars > span { animation: none; opacity: 0.85; }
+  .mgs-spinner__bars > span:nth-child(odd) { transform: scaleY(0.5); }
+  .mgs-spinner__sweep,
+  .mgs-spinner__blip { animation: none; }
+}

@@ -1,6 +1,6 @@
 /* Field */
 .mgs-field { display: flex; flex-direction: column; gap: var(--mgs-space-1); min-width: 0; }
 .mgs-field--horizontal { flex-direction: row; align-items: center; gap: var(--mgs-space-3); flex-wrap: wrap; }
-.mgs-field__description { margin: 0; color: var(--mgs-ink-muted); font-size: calc(var(--mgs-font-size-sm) * 0.9); }
-.mgs-field__error { margin: 0; color: var(--mgs-danger); font-size: calc(var(--mgs-font-size-sm) * 0.9); }
+.mgs-field__description { margin: 0; color: var(--mgs-ink-muted); font-size: 12px; }
+.mgs-field__error { margin: 0; color: var(--mgs-danger); font-size: 12px; }
 .mgs-field__error::before { content: "! "; font-weight: 700; }

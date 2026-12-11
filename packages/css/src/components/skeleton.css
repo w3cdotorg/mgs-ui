@@ -10,3 +10,4 @@
   animation: mgs-skeleton-scan 1.6s linear infinite;
 }
 .mgs-skeleton--text { height: 0.8em; min-height: 0; margin: 0.25em 0; }
+@media (prefers-reduced-motion: reduce) { .mgs-skeleton { animation: none; background-position: 50% 0; } }

@@ -42,6 +42,10 @@
 .mgs-data-table__checkbox:checked::before,
 .mgs-data-table__checkbox:indeterminate::before { content: ""; width: 8px; height: 8px; background: var(--mgs-accent); box-shadow: var(--mgs-glow); }
 .mgs-data-table__checkbox:indeterminate::before { height: 2px; }
-.mgs-data-table .mgs-table__row[data-state="selected"] { background: var(--mgs-accent-soft); }
-.mgs-data-table .mgs-table__row[data-state="selected"] .mgs-table__cell { color: var(--mgs-ink); }
+.mgs-data-table .mgs-table__body .mgs-table__row[data-state="selected"],
+.mgs-data-table .mgs-table__body .mgs-table__row[data-state="selected"]:hover { background: var(--mgs-select-bg); }
+.mgs-data-table .mgs-table__row[data-state="selected"] .mgs-table__cell { color: var(--mgs-select-ink); font-weight: 700; border-bottom-color: transparent; }
+.mgs-data-table .mgs-table__row[data-state="selected"] .mgs-data-table__checkbox { border-color: var(--mgs-select-ink); }
+.mgs-data-table__checkbox:focus-visible,
+.mgs-data-table__sort:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
 .mgs-data-table__empty { text-align: center; color: var(--mgs-ink-muted); padding: var(--mgs-space-6); }

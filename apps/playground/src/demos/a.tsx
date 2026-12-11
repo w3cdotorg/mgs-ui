@@ -310,8 +310,8 @@ export const demos: Demo[] = [
             <Checkbox defaultChecked={def as boolean | 'indeterminate'} /> {label}
           </label>
         ))}
-        <label className="demo-row" style={{ alignItems: 'center', gap: 8 }}>
-          <Checkbox disabled /> <span className="mgs-muted">Locked option</span>
+        <label htmlFor="demo-checkbox-locked" className="demo-row" style={{ alignItems: 'center', gap: 8 }}>
+          <Checkbox id="demo-checkbox-locked" disabled /> <span className="mgs-muted">Locked option</span>
         </label>
       </div>
     ),
@@ -352,14 +352,14 @@ export const demos: Demo[] = [
     description: 'ON/OFF toggle switch with sound feedback.',
     render: () => (
       <div className="demo-col">
-        <label className="demo-row" style={{ alignItems: 'center', gap: 12 }}>
-          <Switch defaultChecked aria-label="Radar" /> Radar
+        <label htmlFor="demo-switch-radar" className="demo-row" style={{ alignItems: 'center', gap: 12 }}>
+          <Switch id="demo-switch-radar" defaultChecked aria-label="Radar" /> Radar
         </label>
-        <label className="demo-row" style={{ alignItems: 'center', gap: 12 }}>
-          <Switch aria-label="Night vision" /> Night vision
+        <label htmlFor="demo-switch-nv" className="demo-row" style={{ alignItems: 'center', gap: 12 }}>
+          <Switch id="demo-switch-nv" aria-label="Night vision" /> Night vision
         </label>
-        <label className="demo-row" style={{ alignItems: 'center', gap: 12 }}>
-          <Switch disabled aria-label="Stealth" /> <span className="mgs-muted">Stealth (locked)</span>
+        <label htmlFor="demo-switch-stealth" className="demo-row" style={{ alignItems: 'center', gap: 12 }}>
+          <Switch id="demo-switch-stealth" disabled aria-label="Stealth" /> <span className="mgs-muted">Stealth (locked)</span>
         </label>
       </div>
     ),
@@ -390,7 +390,7 @@ export const demos: Demo[] = [
   },
   {
     id: 'frequency-input',
-    name: 'Frequency Input / OTP',
+    name: 'Input OTP & Frequency Input',
     group: 'Forms',
     description: 'Digit-slot entry backed by one native input. FrequencyInput formats a codec frequency like 140.85; InputOTP is the generic version.',
     render: () => <FrequencyDemo />,

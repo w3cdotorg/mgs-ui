@@ -6,10 +6,11 @@
   justify-content: space-between;
   gap: var(--mgs-space-3);
   min-width: 200px;
-  min-height: 34px;
+  min-height: 30px;
   padding: var(--mgs-space-1) var(--mgs-space-3);
   color: var(--mgs-ink);
   font: inherit;
+  font-size: var(--mgs-font-size-sm);
   letter-spacing: var(--mgs-tracking);
   text-align: left;
   text-transform: var(--mgs-text-transform);
@@ -53,10 +54,18 @@
   border: var(--mgs-line-width) solid var(--mgs-line);
   transform: rotate(45deg);
 }
-.mgs-select__item[aria-selected="true"] { color: var(--mgs-label); }
+.mgs-select__item[aria-selected="true"]:not([data-highlighted]):not(:focus) { color: var(--mgs-label); }
+.mgs-select__item:focus .mgs-select__indicator,
+.mgs-select__item[data-highlighted] .mgs-select__indicator { border-color: currentColor; }
 .mgs-select__item[aria-selected="true"] .mgs-select__indicator {
   background: var(--mgs-accent);
   border-color: var(--mgs-accent);
-  box-shadow: var(--mgs-glow);
 }
+.mgs-select__item[aria-selected="true"]:focus .mgs-select__indicator,
+.mgs-select__item[aria-selected="true"][data-highlighted] .mgs-select__indicator { background: currentColor; border-color: currentColor; }
 .mgs-select__group + .mgs-select__group { border-top: var(--mgs-line-width) dashed var(--mgs-line); margin-top: var(--mgs-space-1); }
+/* MGS3: the selected entry carries a check mark, like the equipped camouflage */
+[data-mgs-theme="mgs3"] .mgs-select__trigger { font-weight: 700; }
+[data-mgs-theme="mgs3"] .mgs-select__indicator { width: 6px; height: 11px; border: 0; background: none !important; transform: rotate(40deg); }
+[data-mgs-theme="mgs3"] .mgs-select__item[aria-selected="true"] .mgs-select__indicator { border: solid currentColor; border-width: 0 2px 2px 0; }
+@media (prefers-reduced-motion: reduce) { .mgs-select__chevron { transition: none; } }

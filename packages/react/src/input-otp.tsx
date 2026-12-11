@@ -74,7 +74,6 @@ export const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(functi
         inputMode={pattern.source === '\\d' ? 'numeric' : 'text'}
         autoComplete="one-time-code"
         aria-label={ariaLabel}
-        maxLength={length}
         name={name}
         disabled={disabled}
         value={current}

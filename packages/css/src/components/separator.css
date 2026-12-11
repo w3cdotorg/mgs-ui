@@ -14,7 +14,8 @@
 .mgs-separator__label {
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
-  font-size: var(--mgs-font-size-sm);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-xs);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
 }

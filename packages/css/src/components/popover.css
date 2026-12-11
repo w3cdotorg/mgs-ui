@@ -5,3 +5,6 @@
   animation: mgs-pop-in var(--mgs-duration) var(--mgs-ease);
 }
 .mgs-popover:focus { outline: none; }
+.mgs-panel.mgs-popover { border-color: var(--mgs-line); font-size: var(--mgs-font-size-sm); }
+[data-mgs-theme="mgs2"] .mgs-panel.mgs-popover { border-color: var(--mgs-line-strong); }
+@media (prefers-reduced-motion: reduce) { .mgs-panel.mgs-popover { animation: none; } }

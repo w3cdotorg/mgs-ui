@@ -14,6 +14,9 @@
   color: var(--mgs-ink);
   font: inherit;
   font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-sm);
+  line-height: 1.5;
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   text-align: left;
@@ -44,7 +47,12 @@
 .mgs-accordion__content {
   padding: var(--mgs-space-2) var(--mgs-space-3) var(--mgs-space-3) calc(var(--mgs-space-3) + 2px);
   color: var(--mgs-ink-dim);
+  font-size: var(--mgs-font-size-sm);
   border-left: 2px solid var(--mgs-accent);
   margin-left: var(--mgs-space-3);
   animation: mgs-fade-in var(--mgs-duration) var(--mgs-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mgs-accordion__content { animation: none; }
+  .mgs-accordion__icon::after { transition: none; }
 }

@@ -13,13 +13,14 @@
 .mgs-calendar__month {
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
-  font-size: var(--mgs-font-size-sm);
+  font-size: var(--mgs-display-sm);
 }
 .mgs-calendar__nav {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   background: transparent;
   border: var(--mgs-line-width) solid var(--mgs-line);
   color: var(--mgs-accent);
@@ -40,8 +41,8 @@
   letter-spacing: 0.08em;
 }
 .mgs-calendar__day {
-  width: 2.1em;
-  height: 2.1em;
+  width: 2.3em;
+  height: 2.3em;
   padding: 0;
   background: transparent;
   border: var(--mgs-line-width) solid transparent;
@@ -55,6 +56,13 @@
 .mgs-calendar__day:hover { background: var(--mgs-surface-hover); border-color: var(--mgs-line); }
 .mgs-calendar__day.is-outside { color: var(--mgs-ink-muted); }
 .mgs-calendar__day.is-today { border-color: var(--mgs-label); color: var(--mgs-label); }
-.mgs-calendar__day.is-selected { background: var(--mgs-accent); border-color: var(--mgs-accent); color: var(--mgs-accent-ink); box-shadow: var(--mgs-glow); }
+.mgs-calendar__day.is-selected { background: var(--mgs-select-bg); border-color: var(--mgs-select-bg); color: var(--mgs-select-ink); font-weight: 700; box-shadow: 0 0 8px color-mix(in srgb, var(--mgs-select-bg) 50%, transparent); }
 .mgs-calendar__day.is-disabled { opacity: 0.25; cursor: not-allowed; text-decoration: line-through; }
 .mgs-calendar__day:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 1px; }
+.mgs-calendar { border-color: color-mix(in srgb, var(--mgs-line) 60%, transparent); }
+.mgs-calendar__nav:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
+[data-mgs-theme="mgs2"] .mgs-calendar,
+[data-mgs-theme="mgs3"] .mgs-calendar { border-color: var(--mgs-line); }
+[data-mgs-theme="mgs2"] .mgs-calendar__day.is-selected,
+[data-mgs-theme="mgs3"] .mgs-calendar__day.is-selected { box-shadow: none; }
+[data-mgs-theme="mgs3"] .mgs-calendar__day { font-family: var(--mgs-font); }

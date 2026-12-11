@@ -6,7 +6,7 @@
   gap: 0.4em;
   padding: 1px 0.6em;
   font-family: var(--mgs-font-mono);
-  font-size: 0.72em;
+  font-size: 11px;
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -24,3 +24,5 @@
 .mgs-badge--info { --_c: var(--mgs-info); }
 .mgs-badge--outline { background: transparent; --_c: var(--mgs-ink); }
 .mgs-badge__dot { width: 0.5em; height: 0.5em; background: var(--_c); box-shadow: 0 0 4px var(--_c); animation: mgs-pulse 1.6s steps(4) infinite; }
+[data-mgs-theme="mgs3"] .mgs-badge { font-family: var(--mgs-font); font-weight: 700; letter-spacing: 0.04em; }
+@media (prefers-reduced-motion: reduce) { .mgs-badge__dot { animation: none; } }

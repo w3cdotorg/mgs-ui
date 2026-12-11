@@ -1,5 +1,6 @@
 import * as React from 'react'
 import {
+  Button,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -132,7 +133,13 @@ function ComboboxDemo() {
   const [value, setValue] = React.useState<string | null>('famas')
   return (
     <div className="demo-col">
-      <Combobox aria-label="Weapon" options={WEAPONS} value={value} onValueChange={setValue} placeholder="Search weapon…" />
+      <Combobox
+        aria-label="Weapon"
+        options={WEAPONS}
+        value={value}
+        onValueChange={setValue}
+        placeholder="Search weapon…"
+      />
       <span className="mgs-muted">Equipped: {value ?? 'none'}</span>
     </div>
   )
@@ -177,7 +184,9 @@ function DropdownDemo() {
   const [subs, setSubs] = React.useState(false)
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="mgs-button">Options ▾</DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
+        <Button silent>Options ▾</Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>Mission</DropdownMenuLabel>
         <DropdownMenuItem onSelect={() => toast('Game saved')}>
@@ -316,7 +325,9 @@ function NavigationMenuDemo() {
 function DialogDemo() {
   return (
     <Dialog>
-      <DialogTrigger className="mgs-button">Open briefing</DialogTrigger>
+      <DialogTrigger asChild>
+        <Button silent>Open briefing</Button>
+      </DialogTrigger>
       <DialogContent title="Mission briefing">
         <DialogHeader>
           <DialogTitle>Infiltrate the facility</DialogTitle>
@@ -339,7 +350,9 @@ function DialogDemo() {
 function AlertDialogDemo() {
   return (
     <AlertDialog>
-      <AlertDialogTrigger className="mgs-button">Abort mission…</AlertDialogTrigger>
+      <AlertDialogTrigger asChild>
+        <Button silent>Abort mission…</Button>
+      </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Abort mission?</AlertDialogTitle>
@@ -362,8 +375,8 @@ function DrawerDemo() {
     <div className="demo-row">
       {(['left', 'right', 'top', 'bottom'] as const).map((s) => (
         <Drawer key={s}>
-          <DrawerTrigger className="mgs-button" onClick={() => setSide(s)}>
-            {s}
+          <DrawerTrigger asChild onClick={() => setSide(s)}>
+            <Button silent>{s}</Button>
           </DrawerTrigger>
           <DrawerContent side={side} title="Inventory">
             <DrawerHeader>
@@ -388,7 +401,9 @@ function DrawerDemo() {
 function PopoverDemo() {
   return (
     <Popover>
-      <PopoverTrigger className="mgs-button">Frequency</PopoverTrigger>
+      <PopoverTrigger asChild>
+        <Button silent>Frequency</Button>
+      </PopoverTrigger>
       <PopoverContent title="Codec memory">
         <ul style={{ margin: 0, paddingLeft: '1.1em' }}>
           <li>141.20 — Command</li>
@@ -396,7 +411,9 @@ function PopoverDemo() {
           <li>140.33 — Save point</li>
         </ul>
         <div style={{ marginTop: 8 }}>
-          <PopoverClose className="mgs-button">Close</PopoverClose>
+          <PopoverClose asChild>
+            <Button silent>Close</Button>
+          </PopoverClose>
         </div>
       </PopoverContent>
     </Popover>
@@ -409,9 +426,7 @@ function TooltipDemo() {
       {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
         <Tooltip key={side}>
           <TooltipTrigger>
-            <button type="button" className="mgs-button">
-              {side}
-            </button>
+            <Button>{side}</Button>
           </TooltipTrigger>
           <TooltipContent side={side}>Hold to aim · {side}</TooltipContent>
         </Tooltip>
@@ -446,21 +461,20 @@ function ToastDemo() {
   return (
     <div className="demo-row">
       <Toaster />
-      <button type="button" className="mgs-button" onClick={() => toast({ title: 'Game saved', description: 'Slot 03 · Rooftop' })}>
-        Default
-      </button>
-      <button type="button" className="mgs-button" onClick={() => toast.success('Item acquired', { description: 'Thermal goggles' })}>
-        Success
-      </button>
-      <button type="button" className="mgs-button" onClick={() => toast.info('Incoming call', { description: '141.20', action: { label: 'Answer', onClick: () => toast('Connected') } })}>
+      <Button onClick={() => toast({ title: 'Game saved', description: 'Slot 03 · Rooftop' })}>Default</Button>
+      <Button onClick={() => toast.success('Item acquired', { description: 'Thermal goggles' })}>Success</Button>
+      <Button
+        onClick={() =>
+          toast.info('Incoming call', {
+            description: '141.20',
+            action: { label: 'Answer', onClick: () => toast('Connected') },
+          })
+        }
+      >
         Info + action
-      </button>
-      <button type="button" className="mgs-button" onClick={() => toast.warning('Caution', { description: 'Enemy searching the area' })}>
-        Warning
-      </button>
-      <button type="button" className="mgs-button" onClick={() => toast.danger('Alert!', { description: 'You have been spotted' })}>
-        Danger
-      </button>
+      </Button>
+      <Button onClick={() => toast.warning('Caution', { description: 'Enemy searching the area' })}>Warning</Button>
+      <Button onClick={() => toast.danger('Alert!', { description: 'You have been spotted' })}>Danger</Button>
     </div>
   )
 }
@@ -520,10 +534,11 @@ export const demos: Demo[] = [
     id: 'dropdown-menu',
     name: 'Dropdown Menu',
     group: 'Menus',
-    description: 'Menu button with a blinking pointer cursor, labels, shortcuts, checkbox items and a destructive action.',
+    description:
+      'Menu button with a blinking pointer cursor, labels, shortcuts, checkbox items and a destructive action.',
     render: () => <DropdownDemo />,
     code: `<DropdownMenu>
-  <DropdownMenuTrigger className="mgs-button">Options</DropdownMenuTrigger>
+  <DropdownMenuTrigger asChild><Button>Options</Button></DropdownMenuTrigger>
   <DropdownMenuContent>
     <DropdownMenuLabel>Mission</DropdownMenuLabel>
     <DropdownMenuItem onSelect={save}>Save <DropdownMenuShortcut>⌘S</DropdownMenuShortcut></DropdownMenuItem>
@@ -589,7 +604,7 @@ export const demos: Demo[] = [
     description: 'Modal window with focus trap, Escape, backdrop dismiss, scroll lock and open/close sounds.',
     render: () => <DialogDemo />,
     code: `<Dialog>
-  <DialogTrigger className="mgs-button">Open briefing</DialogTrigger>
+  <DialogTrigger asChild><Button>Open briefing</Button></DialogTrigger>
   <DialogContent title="Mission briefing">
     <DialogHeader>
       <DialogTitle>Infiltrate the facility</DialogTitle>
@@ -606,10 +621,11 @@ export const demos: Demo[] = [
     id: 'alert-dialog',
     name: 'Alert Dialog',
     group: 'Overlays',
-    description: 'Confirmation that must be answered: red frame, pulsing "!" mark, no backdrop dismiss, alert stinger sound.',
+    description:
+      'Confirmation that must be answered: red frame, pulsing "!" mark, no backdrop dismiss, alert stinger sound.',
     render: () => <AlertDialogDemo />,
     code: `<AlertDialog>
-  <AlertDialogTrigger className="mgs-button">Abort mission…</AlertDialogTrigger>
+  <AlertDialogTrigger asChild><Button>Abort mission…</Button></AlertDialogTrigger>
   <AlertDialogContent>
     <AlertDialogHeader>
       <AlertDialogTitle>Abort mission?</AlertDialogTitle>
@@ -629,7 +645,7 @@ export const demos: Demo[] = [
     description: 'A dialog that slides in from any screen edge.',
     render: () => <DrawerDemo />,
     code: `<Drawer>
-  <DrawerTrigger className="mgs-button">Inventory</DrawerTrigger>
+  <DrawerTrigger asChild><Button>Inventory</Button></DrawerTrigger>
   <DrawerContent side="right" title="Inventory">
     <DrawerHeader><DrawerTitle>Field pack</DrawerTitle></DrawerHeader>
     …
@@ -644,7 +660,7 @@ export const demos: Demo[] = [
     description: 'Non-modal floating panel anchored to its trigger; flips when it would overflow.',
     render: () => <PopoverDemo />,
     code: `<Popover>
-  <PopoverTrigger className="mgs-button">Frequency</PopoverTrigger>
+  <PopoverTrigger asChild><Button>Frequency</Button></PopoverTrigger>
   <PopoverContent title="Codec memory">…</PopoverContent>
 </Popover>`,
   },
@@ -655,7 +671,7 @@ export const demos: Demo[] = [
     description: 'Short hint on hover (after a delay) or focus (immediately). Escape hides it.',
     render: () => <TooltipDemo />,
     code: `<Tooltip>
-  <TooltipTrigger><button className="mgs-button">Aim</button></TooltipTrigger>
+  <TooltipTrigger><Button>Aim</Button></TooltipTrigger>
   <TooltipContent side="top">Hold to aim</TooltipContent>
 </Tooltip>`,
   },

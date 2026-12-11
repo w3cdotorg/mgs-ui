@@ -7,6 +7,8 @@
   text-align: left;
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-xs);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   background: var(--mgs-accent-soft);
@@ -15,9 +17,10 @@
 .mgs-table__head {
   padding: var(--mgs-space-2) var(--mgs-space-3);
   text-align: left;
-  font-weight: normal;
+  font-weight: var(--mgs-font-weight-display);
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
+  font-size: var(--mgs-display-xs);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   border-bottom: var(--mgs-line-width) solid var(--mgs-line-strong);
@@ -29,3 +32,4 @@
 .mgs-table--striped .mgs-table__body .mgs-table__row:nth-child(even) { background: var(--mgs-track); }
 .mgs-table__body .mgs-table__row:hover { background: var(--mgs-surface-hover); }
 .mgs-table__footer .mgs-table__cell { color: var(--mgs-ink-dim); border-top: var(--mgs-line-width) solid var(--mgs-line); border-bottom: 0; }
+[data-mgs-theme="mgs3"] .mgs-table__caption { color: var(--mgs-select-ink); background: color-mix(in srgb, var(--mgs-select-bg) 62%, var(--mgs-bg)); font-size: var(--mgs-display-sm); }

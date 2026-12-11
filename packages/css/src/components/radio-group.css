@@ -21,12 +21,15 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 1em;
-  height: 1em;
+  width: 16px;
+  height: 16px;
   border: var(--mgs-line-width) solid var(--mgs-line-strong);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.5);
 }
-.mgs-radio__dot::after { content: ""; width: 0.45em; height: 0.45em; border-radius: 50%; background: transparent; }
+.mgs-radio__dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: transparent; }
 .mgs-radio[data-state="checked"] .mgs-radio__dot { border-color: var(--mgs-accent); }
-.mgs-radio[data-state="checked"] .mgs-radio__dot::after { background: var(--mgs-accent); box-shadow: 0 0 6px var(--mgs-accent); }
+.mgs-radio[data-state="checked"] .mgs-radio__dot::after { background: var(--mgs-select-bg); box-shadow: 0 0 6px color-mix(in srgb, var(--mgs-select-bg) 60%, transparent); }
+[data-mgs-theme="mgs2"] .mgs-radio[data-state="checked"] .mgs-radio__dot::after,
+[data-mgs-theme="mgs3"] .mgs-radio[data-state="checked"] .mgs-radio__dot::after { box-shadow: none; }
+[data-mgs-theme="mgs3"] .mgs-radio[data-state="checked"] { font-weight: 700; }

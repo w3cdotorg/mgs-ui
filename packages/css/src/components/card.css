@@ -5,8 +5,9 @@
 .mgs-card__title {
   margin: 0;
   font-family: var(--mgs-font-display);
-  font-size: var(--mgs-font-size-lg);
-  font-weight: 400;
+  font-size: var(--mgs-display-md);
+  font-weight: var(--mgs-font-weight-display);
+  line-height: 1.35;
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   color: var(--mgs-ink);
@@ -23,3 +24,12 @@
   margin-top: var(--mgs-space-2);
   border-top: var(--mgs-line-width) solid var(--mgs-line);
 }
+[data-mgs-theme="mgs2"] .mgs-card > .mgs-panel__title,
+[data-mgs-theme="mgs3"] .mgs-card > .mgs-panel__title { margin: 0; }
+[data-mgs-theme="mgs3"] .mgs-card > .mgs-panel__title {
+  color: var(--mgs-select-ink);
+  background: color-mix(in srgb, var(--mgs-select-bg) 62%, var(--mgs-bg));
+  border-bottom: 0;
+  font-size: var(--mgs-display-sm);
+}
+[data-mgs-theme="mgs3"] .mgs-card > .mgs-panel__title::before { display: none; }

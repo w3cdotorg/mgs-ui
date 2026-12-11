@@ -1,10 +1,10 @@
 /* Input / Textarea / InputGroup */
 .mgs-input {
   width: 100%;
-  min-height: 2.1em;
+  min-height: 30px;
   padding: var(--mgs-space-1) var(--mgs-space-3);
   font-family: var(--mgs-font-mono);
-  font-size: calc(var(--mgs-font-size-sm) * 0.95);
+  font-size: var(--mgs-font-size-sm);
   letter-spacing: 0.04em;
   color: var(--mgs-ink);
   caret-color: var(--mgs-accent);
@@ -30,10 +30,14 @@
   display: inline-flex;
   align-items: center;
   padding: 0 var(--mgs-space-3);
-  font-family: var(--mgs-font-mono);
-  font-size: var(--mgs-font-size-sm);
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-xs);
+  letter-spacing: var(--mgs-tracking-display);
   color: var(--mgs-label);
   background: var(--mgs-accent-soft);
   border: var(--mgs-line-width) solid var(--mgs-line);
   white-space: nowrap;
 }
+[data-mgs-theme="mgs3"] .mgs-input { font-family: var(--mgs-font); letter-spacing: var(--mgs-tracking); }
+@media (prefers-reduced-motion: reduce) { .mgs-input { transition: none; } }

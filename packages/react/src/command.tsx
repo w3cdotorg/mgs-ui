@@ -157,6 +157,8 @@ export interface CommandGroupProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 export function CommandGroup({ heading, className, children, ...rest }: CommandGroupProps) {
+  // Subscribe to the search so the group re-checks its visibility when its items filter out.
+  useCommand()
   const ref = React.useRef<HTMLDivElement | null>(null)
   const [visible, setVisible] = React.useState(true)
   const headingId = React.useId()

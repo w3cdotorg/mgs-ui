@@ -2,16 +2,18 @@
   z-index: 1250;
   max-width: 260px;
   padding: 2px var(--mgs-space-2);
-  color: var(--mgs-accent-ink);
-  font-family: var(--mgs-font-mono);
+  color: var(--mgs-select-ink);
+  font-family: var(--mgs-font);
+  font-weight: 700;
   font-size: 12px;
   line-height: 1.4;
   letter-spacing: 0.06em;
   text-transform: var(--mgs-text-transform);
-  background: var(--mgs-accent);
+  background: var(--mgs-select-bg);
   border-radius: var(--mgs-radius);
-  box-shadow: var(--mgs-glow);
+  box-shadow: var(--mgs-shadow);
   pointer-events: none;
   animation: mgs-fade-in var(--mgs-duration) var(--mgs-ease);
 }
 .mgs-tooltip__trigger { text-decoration: underline dotted var(--mgs-line-strong); cursor: help; }
+@media (prefers-reduced-motion: reduce) { .mgs-tooltip { animation: none; } }

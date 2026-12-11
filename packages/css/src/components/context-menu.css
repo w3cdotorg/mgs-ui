@@ -1,7 +1,7 @@
 .mgs-context-menu__trigger {
   display: grid;
   place-items: center;
-  min-height: 140px;
+  min-height: 120px;
   padding: var(--mgs-space-4);
   color: var(--mgs-ink-dim);
   font-family: var(--mgs-font-mono);

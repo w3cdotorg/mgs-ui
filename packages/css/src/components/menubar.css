@@ -11,7 +11,8 @@
   padding: var(--mgs-space-1) var(--mgs-space-3);
   color: var(--mgs-ink-dim);
   font-family: var(--mgs-font-display);
-  font-size: var(--mgs-font-size-sm);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-sm);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   background: transparent;
@@ -26,7 +27,7 @@
   outline: none;
 }
 .mgs-menubar__trigger[data-state="open"] {
-  color: var(--mgs-accent-ink);
-  background: var(--mgs-accent);
+  color: var(--mgs-select-ink);
+  background: var(--mgs-select-bg);
   text-shadow: none;
 }

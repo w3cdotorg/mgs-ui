@@ -27,3 +27,4 @@
   background-repeat: no-repeat;
 }
 .mgs-resizable--vertical .mgs-resizable__grip { width: 22px; height: 9px; background-image: repeating-linear-gradient(to right, var(--mgs-line-strong) 0 1px, transparent 1px 4px); background-size: 100% 3px; }
+.mgs-resizable__panel { font-size: var(--mgs-font-size-sm); }

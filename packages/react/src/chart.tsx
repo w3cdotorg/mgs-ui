@@ -15,6 +15,7 @@ export interface ChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   /** Accessible title (required for screen readers). */
   title: string
   description?: string
+  /** Chart height in px (default 220). The width always follows the container. */
   height?: number
   /** Fixed y max (default: data max, rounded up). */
   max?: number
@@ -24,7 +25,13 @@ export interface ChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   format?: (value: number) => string
 }
 
-const PALETTE = ['var(--mgs-accent)', 'var(--mgs-label)', 'var(--mgs-info)', 'var(--mgs-danger)', 'var(--mgs-success)']
+const PALETTE = [
+  'var(--mgs-accent)',
+  'var(--mgs-warning)',
+  'var(--mgs-info)',
+  'var(--mgs-danger)',
+  'var(--mgs-success)',
+]
 
 function niceMax(v: number) {
   if (v <= 0) return 1
@@ -51,10 +58,27 @@ export function Chart({
   const id = React.useId()
   const [hover, setHover] = React.useState<number | null>(null)
   const spark = type === 'sparkline'
+  // Responsive: the viewBox follows the measured container width, so text and strokes
+  // keep their size instead of scaling with the chart. 600 is the unmeasured fallback (SSR).
+  const wrapRef = React.useRef<HTMLDivElement>(null)
+  const [measured, setMeasured] = React.useState(0)
+  React.useLayoutEffect(() => {
+    const node = wrapRef.current
+    if (!node || spark) return
+    const read = () => {
+      const w = Math.round(node.getBoundingClientRect().width)
+      if (w > 0) setMeasured((prev) => (prev === w ? prev : w))
+    }
+    read()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(read)
+    ro.observe(node)
+    return () => ro.disconnect()
+  }, [spark])
   const count = Math.max(labels.length, ...series.map((s) => s.values.length))
   const dataMax = Math.max(0, ...series.flatMap((s) => s.values))
   const yMax = max ?? (spark ? dataMax || 1 : niceMax(dataMax))
-  const W = spark ? 120 : 600
+  const W = spark ? 120 : Math.max(160, measured || 600)
   const H = spark ? 32 : height
   const pad = spark ? { t: 2, r: 2, b: 2, l: 2 } : { t: 12, r: 12, b: 28, l: 40 }
   const iw = W - pad.l - pad.r
@@ -67,17 +91,21 @@ export function Chart({
   const xLine = (i: number) => pad.l + (count <= 1 ? iw / 2 : (i / (count - 1)) * iw)
   const band = iw / Math.max(1, count)
   const barW = (band * 0.7) / Math.max(1, series.length)
+  // Thin out x labels when they would collide on narrow charts.
+  const labelRoom = type === 'bar' ? band : iw / Math.max(1, count - 1)
+  const longest = Math.max(1, ...labels.map((l) => l.length))
+  const labelStep = Math.max(1, Math.ceil((longest * 7.5 + 8) / Math.max(1, labelRoom)))
 
   return (
-    <div className={cn('mgs-chart', spark && 'mgs-chart--sparkline', className)} {...rest}>
+    <div ref={wrapRef} className={cn('mgs-chart', spark && 'mgs-chart--sparkline', className)} {...rest}>
       <svg
         className="mgs-chart__svg"
         viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio={spark ? 'none' : 'xMidYMid meet'}
+        preserveAspectRatio="none"
         role="img"
         aria-labelledby={`${id}-title${description ? ` ${id}-desc` : ''}`}
         onMouseLeave={() => setHover(null)}
-        style={spark ? { height: H } : undefined}
+        style={{ height: H }}
       >
         <title id={`${id}-title`}>{title}</title>
         {description && <desc id={`${id}-desc`}>{description}</desc>}
@@ -92,11 +120,19 @@ export function Chart({
           ))}
         {!spark && <line className="mgs-chart__axis" x1={pad.l} x2={W - pad.r} y1={pad.t + ih} y2={pad.t + ih} />}
         {!spark &&
-          labels.map((l, i) => (
-            <text key={i} className="mgs-chart__label" x={type === 'bar' ? pad.l + band * i + band / 2 : xLine(i)} y={H - 8} textAnchor="middle">
-              {l}
-            </text>
-          ))}
+          labels.map((l, i) =>
+            i % labelStep !== 0 ? null : (
+              <text
+                key={i}
+                className="mgs-chart__label"
+                x={type === 'bar' ? pad.l + band * i + band / 2 : xLine(i)}
+                y={H - 8}
+                textAnchor="middle"
+              >
+                {l}
+              </text>
+            ),
+          )}
         {type === 'bar'
           ? series.map((s, si) =>
               s.values.map((v, i) => (
@@ -123,7 +159,12 @@ export function Chart({
                       fill={colorOf(si)}
                     />
                   )}
-                  <polyline className="mgs-chart__line" points={pts} stroke={colorOf(si)} vectorEffect="non-scaling-stroke" />
+                  <polyline
+                    className="mgs-chart__line"
+                    points={pts}
+                    stroke={colorOf(si)}
+                    vectorEffect="non-scaling-stroke"
+                  />
                   {!spark &&
                     s.values.map((v, i) => (
                       <rect
@@ -151,7 +192,9 @@ export function Chart({
               onMouseEnter={() => setHover(i)}
             />
           ))}
-        {hover != null && type === 'line' && <line className="mgs-chart__crosshair" x1={xLine(hover)} x2={xLine(hover)} y1={pad.t} y2={pad.t + ih} />}
+        {hover != null && type === 'line' && (
+          <line className="mgs-chart__crosshair" x1={xLine(hover)} x2={xLine(hover)} y1={pad.t} y2={pad.t + ih} />
+        )}
       </svg>
       {hover != null && !spark && (
         <div className="mgs-chart__tooltip" aria-hidden="true">

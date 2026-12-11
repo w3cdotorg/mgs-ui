@@ -4,7 +4,8 @@
   align-items: center;
   gap: var(--mgs-space-2);
   min-width: 240px;
-  min-height: 34px;
+  min-height: 30px;
+  font-size: var(--mgs-font-size-sm);
   padding: 0 var(--mgs-space-1) 0 var(--mgs-space-3);
   background: var(--mgs-surface);
   border: var(--mgs-line-width) solid var(--mgs-line);
@@ -43,10 +44,11 @@
   cursor: pointer;
 }
 .mgs-combobox--open .mgs-select__chevron { transform: rotate(180deg); }
-.mgs-combobox__option[aria-selected="true"] { color: var(--mgs-label); }
+.mgs-combobox__option[aria-selected="true"]:not([data-highlighted]):not(:focus) { color: var(--mgs-label); }
 .mgs-combobox__empty {
   padding: var(--mgs-space-2) var(--mgs-space-3);
   color: var(--mgs-ink-muted);
   font-family: var(--mgs-font-mono);
   font-size: var(--mgs-font-size-sm);
 }
+@media (prefers-reduced-motion: reduce) { .mgs-combobox { transition: none; } }

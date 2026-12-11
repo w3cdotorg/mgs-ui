@@ -1,52 +1,46 @@
-/* Tabs — HUD menu tabs */
-.mgs-tabs { display: flex; flex-direction: column; gap: var(--mgs-space-3); }
+/* Tabs — boxed menu tabs; the selected one is the filled selection bar */
+.mgs-tabs { display: flex; flex-direction: column; gap: var(--mgs-space-3); min-width: 0; }
 .mgs-tabs--vertical { flex-direction: row; }
-.mgs-tabs__list {
-  display: flex;
-  gap: var(--mgs-space-1);
-  border-bottom: var(--mgs-line-width) solid var(--mgs-line);
-}
-.mgs-tabs--vertical > .mgs-tabs__list {
-  flex-direction: column;
-  border-bottom: 0;
-  border-right: var(--mgs-line-width) solid var(--mgs-line);
-  padding-right: var(--mgs-space-1);
-}
+.mgs-tabs__list { display: flex; flex-wrap: wrap; min-width: 0; }
+.mgs-tabs--vertical > .mgs-tabs__list { flex-direction: column; flex-wrap: nowrap; flex: none; }
 .mgs-tabs__tab {
   position: relative;
+  min-height: 28px;
   padding: var(--mgs-space-1) var(--mgs-space-4);
-  background: transparent;
-  border: var(--mgs-line-width) solid transparent;
-  border-bottom: 0;
-  color: var(--mgs-ink-muted);
+  background: color-mix(in srgb, var(--mgs-bg) 60%, transparent);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+  color: var(--mgs-ink-dim);
   font: inherit;
   font-family: var(--mgs-font-display);
-  font-size: var(--mgs-font-size-sm);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-sm);
+  line-height: 1.2;
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   cursor: pointer;
-  transition: color var(--mgs-duration) var(--mgs-ease), background var(--mgs-duration) var(--mgs-ease);
 }
-.mgs-tabs--vertical .mgs-tabs__tab { border: var(--mgs-line-width) solid transparent; border-right: 0; text-align: left; }
-.mgs-tabs__tab:hover:not(:disabled) { color: var(--mgs-ink); background: var(--mgs-surface-hover); }
-.mgs-tabs__tab[aria-selected="true"] {
-  color: var(--mgs-label);
-  background: var(--mgs-accent-soft);
-  border-color: var(--mgs-line);
-  text-shadow: var(--mgs-text-glow);
+.mgs-tabs__tab + .mgs-tabs__tab { margin-left: calc(var(--mgs-line-width) * -1); }
+.mgs-tabs--vertical .mgs-tabs__tab { text-align: left; }
+.mgs-tabs--vertical .mgs-tabs__tab + .mgs-tabs__tab { margin-left: 0; margin-top: calc(var(--mgs-line-width) * -1); }
+.mgs-tabs__tab:hover:not(:disabled) { color: var(--mgs-ink); background: var(--mgs-surface-hover); border-color: var(--mgs-line-strong); z-index: 1; }
+.mgs-tabs__tab[aria-selected="true"],
+.mgs-tabs__tab[aria-selected="true"]:hover {
+  z-index: 2;
+  color: var(--mgs-select-ink);
+  background: var(--mgs-select-bg);
+  border-color: var(--mgs-select-bg);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mgs-select-bg) 50%, transparent);
+  text-shadow: none;
 }
-.mgs-tabs__tab[aria-selected="true"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--mgs-accent);
-  box-shadow: var(--mgs-glow);
-}
-.mgs-tabs--vertical .mgs-tabs__tab[aria-selected="true"]::after { left: auto; top: 0; right: -1px; width: 2px; height: auto; }
 .mgs-tabs__tab:disabled { opacity: 0.4; cursor: not-allowed; }
-.mgs-tabs__tab:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: -3px; }
-.mgs-tabs__panel { animation: mgs-fade-in var(--mgs-duration) var(--mgs-ease); }
+.mgs-tabs__tab:focus-visible { z-index: 3; outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
+.mgs-tabs__panel { min-width: 0; animation: mgs-fade-in var(--mgs-duration) var(--mgs-ease); }
 .mgs-tabs__panel:focus-visible { outline: 1px dashed var(--mgs-focus); outline-offset: 4px; }
+
+[data-mgs-theme="mgs2"] .mgs-tabs__tab[aria-selected="true"] { box-shadow: none; }
+/* MGS3: UNIFORM | FACE — equal cells, cream fill on the active one */
+[data-mgs-theme="mgs3"] .mgs-tabs:not(.mgs-tabs--vertical) > .mgs-tabs__list > .mgs-tabs__tab { flex: 1 1 0; min-width: max-content; text-align: center; }
+[data-mgs-theme="mgs3"] .mgs-tabs__tab { color: var(--mgs-ink); }
+[data-mgs-theme="mgs3"] .mgs-tabs__tab[aria-selected="true"] { color: var(--mgs-select-ink); box-shadow: none; background: color-mix(in srgb, var(--mgs-select-bg) 82%, var(--mgs-bg)); border-color: var(--mgs-line-strong); }
+
+@media (prefers-reduced-motion: reduce) { .mgs-tabs__panel { animation: none; } }

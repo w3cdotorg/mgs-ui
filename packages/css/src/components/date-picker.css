@@ -4,6 +4,7 @@
   align-items: center;
   gap: var(--mgs-space-2);
   min-width: 200px;
+  min-height: 30px;
   padding: var(--mgs-space-1) var(--mgs-space-3);
   background: var(--mgs-surface);
   border: var(--mgs-line-width) solid var(--mgs-line);
@@ -27,3 +28,5 @@
   border-top-width: 3px;
 }
 .mgs-date-picker__popover { z-index: 1000; animation: mgs-pop-in var(--mgs-duration) var(--mgs-ease); }
+.mgs-date-picker__trigger:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .mgs-date-picker__popover { animation: none; } }

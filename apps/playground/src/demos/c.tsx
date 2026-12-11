@@ -1,5 +1,6 @@
 import * as React from 'react'
 import {
+  Button,
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -67,12 +68,8 @@ function LifeBarDemo() {
       <LifeBar variant="stamina" value={85} label="Stamina" />
       <LifeBar value={18} label="Life" showValue />
       <div className="demo-row">
-        <button type="button" className="mgs-button" onClick={() => setLife((v) => Math.max(0, v - 15))}>
-          Take hit
-        </button>
-        <button type="button" className="mgs-button" onClick={() => setLife(100)}>
-          Use ration
-        </button>
+        <Button onClick={() => setLife((v) => Math.max(0, v - 15))}>Take hit</Button>
+        <Button onClick={() => setLife(100)}>Use ration</Button>
       </div>
     </div>
   )
@@ -115,7 +112,7 @@ function DatePickerDemo() {
 export const demos: Demo[] = [
   {
     id: 'life-bar',
-    name: 'LifeBar',
+    name: 'Life Bar',
     group: 'Tactical',
     description:
       'The HUD gauge. LIFE turns red and pulses under 25%, with a fading ghost showing the damage just taken. O2 and STAMINA variants share the same frame.',
@@ -174,7 +171,8 @@ export const demos: Demo[] = [
     id: 'accordion',
     name: 'Accordion',
     group: 'Navigation',
-    description: 'Stacked briefing files. Single (collapsible) or multiple open items, arrow keys move between headers.',
+    description:
+      'Stacked briefing files. Single (collapsible) or multiple open items, arrow keys move between headers.',
     render: () => (
       <Accordion type="single" defaultValue="objective" style={{ width: '100%', maxWidth: 520 }}>
         <AccordionItem value="objective">
@@ -224,7 +222,14 @@ export const demos: Demo[] = [
     group: 'Navigation',
     description: 'Location trail; the last item is the current page.',
     render: () => (
-      <Breadcrumb items={[{ label: 'Base', href: '#breadcrumb' }, { label: 'Hangar', href: '#breadcrumb' }, { label: 'Level B2', href: '#breadcrumb' }, { label: 'Storage' }]} />
+      <Breadcrumb
+        items={[
+          { label: 'Base', href: '#breadcrumb' },
+          { label: 'Hangar', href: '#breadcrumb' },
+          { label: 'Level B2', href: '#breadcrumb' },
+          { label: 'Storage' },
+        ]}
+      />
     ),
     code: `<Breadcrumb items={[
   { label: 'Base', href: '/' },
@@ -247,33 +252,35 @@ export const demos: Demo[] = [
     group: 'Data',
     description: 'Plain semantic table primitives.',
     render: () => (
-      <Table compact striped style={{ maxWidth: 520 }}>
-        <TableCaption>Supply inventory</TableCaption>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Item</TableHead>
-            <TableHead>Qty</TableHead>
-            <TableHead>Weight</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          <TableRow>
-            <TableCell>Field ration</TableCell>
-            <TableCell>3</TableCell>
-            <TableCell>0.6 kg</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Smoke charge</TableCell>
-            <TableCell>2</TableCell>
-            <TableCell>0.4 kg</TableCell>
-          </TableRow>
-          <TableRow>
-            <TableCell>Rope (20 m)</TableCell>
-            <TableCell>1</TableCell>
-            <TableCell>1.8 kg</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
+      <div style={{ width: '100%', maxWidth: 520 }}>
+        <Table compact striped>
+          <TableCaption>Supply inventory</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Item</TableHead>
+              <TableHead>Qty</TableHead>
+              <TableHead>Weight</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Field ration</TableCell>
+              <TableCell>3</TableCell>
+              <TableCell>0.6 kg</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Smoke charge</TableCell>
+              <TableCell>2</TableCell>
+              <TableCell>0.4 kg</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>Rope (20 m)</TableCell>
+              <TableCell>1</TableCell>
+              <TableCell>1.8 kg</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
     ),
     code: `<Table compact striped>
   <TableCaption>Supply inventory</TableCaption>
@@ -283,7 +290,7 @@ export const demos: Demo[] = [
   },
   {
     id: 'data-table',
-    name: 'DataTable',
+    name: 'Data Table',
     group: 'Data',
     description: 'Column definitions, sortable headers (aria-sort) and row selection.',
     render: () => <DataTableDemo />,
@@ -301,7 +308,8 @@ export const demos: Demo[] = [
     id: 'chart',
     name: 'Chart',
     group: 'Data',
-    description: 'Dependency-free SVG charts in theme colours: bar, line and sparkline, with a hidden data table for screen readers.',
+    description:
+      'Dependency-free SVG charts in theme colours: bar, line and sparkline, with a hidden data table for screen readers.',
     render: () => (
       <div className="demo-col" style={{ width: '100%', maxWidth: 620 }}>
         <Chart
@@ -321,7 +329,8 @@ export const demos: Demo[] = [
           format={(v) => `${v}%`}
         />
         <span>
-          Noise level <Chart type="sparkline" title="Noise level" series={[{ name: 'Noise', values: [3, 5, 2, 8, 6, 9, 4, 7] }]} />
+          Noise level{' '}
+          <Chart type="sparkline" title="Noise level" series={[{ name: 'Noise', values: [3, 5, 2, 8, 6, 9, 4, 7] }]} />
         </span>
       </div>
     ),
@@ -340,7 +349,7 @@ export const demos: Demo[] = [
   },
   {
     id: 'date-picker',
-    name: 'DatePicker',
+    name: 'Date Picker',
     group: 'Data',
     description: 'A trigger button opening the Calendar in a popover. Escape or a click outside closes it.',
     render: () => <DatePickerDemo />,
@@ -387,7 +396,7 @@ export const demos: Demo[] = [
   },
   {
     id: 'scroll-area',
-    name: 'ScrollArea',
+    name: 'Scroll Area',
     group: 'Data',
     description: 'Themed scroll viewport, keyboard focusable.',
     render: () => (

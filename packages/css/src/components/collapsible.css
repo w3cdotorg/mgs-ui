@@ -10,7 +10,10 @@
   border: var(--mgs-line-width) solid var(--mgs-line);
   color: var(--mgs-ink);
   font: inherit;
-  font-size: var(--mgs-font-size-sm);
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-xs);
+  line-height: 1.6;
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   cursor: pointer;
@@ -30,5 +33,11 @@
   padding: var(--mgs-space-2) var(--mgs-space-3);
   border-left: 2px solid var(--mgs-line);
   color: var(--mgs-ink-dim);
+  font-size: var(--mgs-font-size-sm);
   animation: mgs-fade-in var(--mgs-duration) var(--mgs-ease);
+}
+.mgs-collapsible__trigger:focus-visible { outline: 1px solid var(--mgs-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .mgs-collapsible__content { animation: none; }
+  .mgs-collapsible__chevron { transition: none; }
 }

@@ -9,7 +9,7 @@
   height: var(--_s);
   overflow: hidden;
   background: var(--mgs-codec-bg);
-  border: var(--mgs-line-width) solid var(--mgs-line-strong);
+  border: var(--mgs-line-width) solid var(--mgs-frame);
   border-radius: var(--mgs-radius);
   vertical-align: middle;
 }
@@ -32,10 +32,13 @@
   width: 100%;
   height: 100%;
   font-family: var(--mgs-font-display);
-  font-size: calc(var(--_s) * 0.38);
-  letter-spacing: 0.05em;
-  color: var(--mgs-codec-ink);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: calc(var(--_s) * 0.27);
+  letter-spacing: 0.02em;
+  color: var(--mgs-portrait-tint);
   text-shadow: var(--mgs-codec-glow);
   text-transform: uppercase;
 }
 .mgs-avatar__fallback > svg { width: 100%; height: 100%; }
+[data-mgs-theme="mgs3"] .mgs-avatar__fallback { font-size: calc(var(--_s) * 0.36); }
+[data-mgs-theme="mgs3"] .mgs-avatar { border-color: var(--mgs-line-strong); }
