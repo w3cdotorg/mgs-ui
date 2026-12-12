@@ -7,8 +7,9 @@ export function Footer() {
         affiliated with, sponsored or endorsed by Konami, and ships no logos, artwork, audio or other files taken from
         the games: all visuals are original CSS and SVG, all sounds are synthesized in code. The MGS1 theme uses{' '}
         <a href="https://gleeson.itch.io/mgs1-fonts">MGS1 Fonts</a> by Andrew Gleeson, fan recreations of the
-        game&apos;s bitmap fonts (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); the other
-        fonts are under the SIL Open Font License 1.1.
+        game&apos;s bitmap fonts (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). The MGS2
+        theme uses the &quot;MGS2 Menu&quot; font from Solid Snake&apos;s Game Shrine, under CC BY-SA 4.0 by permission
+        of its author. The other fonts are under the SIL Open Font License 1.1.
       </p>
       <p>
         MIT licensed · Inspired by <a href="https://github.com/bruceblay/materia-ui">materia-ui</a> ·{' '}

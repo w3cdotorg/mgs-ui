@@ -36,6 +36,14 @@
   font-weight: 400;
   font-display: swap;
 }
+/* "MGS2 Menu" from Solid Snake's Game Shrine, CC BY-SA 4.0 by permission of its author (see
+ * fonts/MGS2-MENU-FONT-LICENSE.txt). Drawn on a 10-unit grid: sharpest at multiples of 10px. */
+@font-face {
+  font-family: 'MGS2 Menu';
+  src: url('../fonts/mgs2-menu.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 @font-face {
   font-family: 'MGS Sans';
   src: url('../fonts/arimo-latin-400-normal.woff2') format('woff2');
@@ -212,16 +220,17 @@
   --mgs-radar-line: #3be07a;
   --mgs-radar-cone: #6cc0d0;
 
-  --mgs-font-display: 'MGS Wide', 'Bruno Ace', 'Eurostile', 'MGS Sans', sans-serif; /* thin extended menu caps */
+  --mgs-font-display: 'MGS2 Menu', 'MGS Wide', 'Bruno Ace', 'MGS Sans', sans-serif; /* thin, very extended menu caps */
   --mgs-font-label: var(--mgs-font-display);
   --mgs-font-count: var(--mgs-font-display);
   --mgs-font-weight-display: 400;
+  /* The menu face is twice as wide as it is tall and drawn on a 10-unit grid. */
   --mgs-display-xs: 10px;
-  --mgs-display-sm: 11px;
-  --mgs-display-md: 13px;
-  --mgs-display-lg: 16px;
-  --mgs-display-xl: 22px;
-  --mgs-tracking-display: 0.1em;
+  --mgs-display-sm: 10px;
+  --mgs-display-md: 10px;
+  --mgs-display-lg: 15px;
+  --mgs-display-xl: 20px;
+  --mgs-tracking-display: 0;
   --mgs-leading-display: 1.2;
   --mgs-text-glow: none;
 

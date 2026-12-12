@@ -70,3 +70,6 @@
 [data-mgs-theme='mgs1'] .mgs-avatar__fallback {
   font-size: 16px;
 }
+[data-mgs-theme='mgs2'] .mgs-avatar__fallback {
+  font-size: 10px;
+}

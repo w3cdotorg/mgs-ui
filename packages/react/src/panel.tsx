@@ -61,7 +61,7 @@ export const MGS_THEMES: ReadonlyArray<{ value: MgsTheme; label: string; year: n
     value: 'mgs2',
     label: 'MGS2: Sons of Liberty',
     year: 2001,
-    description: 'PS2 · steel-teal frames, translucent chamfered panels',
+    description: 'PS2 · steel-teal frames, thin extended menu caps',
   },
   {
     value: 'mgs3',

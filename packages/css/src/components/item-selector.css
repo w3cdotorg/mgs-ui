@@ -197,6 +197,19 @@
   --_w: 132px;
   --_h: 56px;
 }
+/* MGS2: room for the very wide menu face. */
+[data-mgs-theme='mgs2'] .mgs-item-slot {
+  --_w: 140px;
+  --_h: 48px;
+}
+[data-mgs-theme='mgs2'] .mgs-item-slot--sm {
+  --_w: 124px;
+  --_h: 42px;
+}
+[data-mgs-theme='mgs2'] .mgs-item-slot--lg {
+  --_w: 156px;
+  --_h: 56px;
+}
 [data-mgs-theme='mgs1'] .mgs-item-slot__icon {
   opacity: 0.5;
 }

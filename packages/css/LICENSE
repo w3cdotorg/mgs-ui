@@ -28,6 +28,9 @@ Fonts in packages/css/fonts are not covered by the MIT license above; each keeps
     Mono, Saira Stencil One and DSEG7;
   - Creative Commons Attribution-ShareAlike 4.0 (packages/css/fonts/MGS1-FONTS-LICENSE.txt)
     for "MGS1 Fonts" (MGS1 Codec, MGS1 HUD, MGS1 Ammo) © 2025 Andrew Gleeson,
-    https://gleeson.itch.io/mgs1-fonts, converted here to WOFF2.
+    https://gleeson.itch.io/mgs1-fonts, converted here to WOFF2;
+  - Creative Commons Attribution-ShareAlike 4.0, by written permission of its author
+    (packages/css/fonts/MGS2-MENU-FONT-LICENSE.txt), for "MGS2 Menu" from Solid Snake's
+    Game Shrine, converted here to WOFF2.
 All sound effects are synthesized at runtime from original code; no audio or image is taken
 from any game.

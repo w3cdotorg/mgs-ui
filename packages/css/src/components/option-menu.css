@@ -178,3 +178,8 @@
     padding-inline: calc(var(--_hex) + 2px);
   }
 }
+
+/* MGS2: the menu face is very wide, so rows use the small crisp size. */
+[data-mgs-theme='mgs2'] .mgs-option-menu {
+  font-size: var(--mgs-display-md);
+}

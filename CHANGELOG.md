@@ -3,6 +3,12 @@
 All notable changes to `@w3cdotorg/mgs-ui` and `@w3cdotorg/mgs-ui-css` are listed here.
 Both packages are always released together under the same version.
 
+## 0.1.1 - 2026-12-12
+
+- The MGS2 theme uses the "MGS2 Menu" font (Solid Snake's Game Shrine), redistributed under
+  CC BY-SA 4.0 with the written permission of its author. Its display scale is snapped to the
+  sizes where that face is sharpest.
+
 ## 0.1.0 - 2026-12-11
 
 - First release: framework-free CSS kit and React 19 component library.

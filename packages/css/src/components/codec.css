@@ -358,8 +358,8 @@
   justify-self: start;
   width: auto;
   padding: 0;
-  font-size: 9px;
-  letter-spacing: 0.16em;
+  font-size: var(--mgs-display-sm);
+  letter-spacing: var(--mgs-tracking-display);
   background: none;
   color: color-mix(in srgb, var(--_ink) 55%, var(--mgs-codec-bg));
 }

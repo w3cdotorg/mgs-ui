@@ -9,7 +9,7 @@ three era themes:
 | Theme  | Game (inspiration)           | Look                                                           |
 | ------ | ---------------------------- | -------------------------------------------------------------- |
 | `mgs1` | Metal Gear Solid (PS1, 1998) | Mint-on-black codec, the game's pixel caps, 7-segment readouts |
-| `mgs2` | MGS2: Sons of Liberty (2001) | Steel-teal frames, translucent chamfered panels                |
+| `mgs2` | MGS2: Sons of Liberty (2001) | Steel-teal frames, thin extended menu caps                     |
 | `mgs3` | MGS3: Snake Eater (2004)     | Olive drab field viewer, cream selection bars                  |
 
 Structure and approach follow [materia-ui](https://github.com/bruceblay/materia-ui) (the FF7 equivalent).
@@ -89,6 +89,9 @@ Fonts keep their own licenses, separate from the MIT license of the code (detail
   fan recreations of the game's bitmap fonts, licensed under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you redistribute or modify
   those three font files, keep the credit and the same license.
+- The MGS2 theme uses **MGS2 Menu**, a fan recreation of that game's menu lettering from Solid
+  Snake's Game Shrine, redistributed under CC BY-SA 4.0 with the written permission of its author
+  (see [`MGS2-MENU-FONT-LICENSE.txt`](./packages/css/fonts/MGS2-MENU-FONT-LICENSE.txt)).
 - Bruno Ace, Arimo, Share Tech Mono, Saira Stencil One and DSEG7 are under the SIL Open Font
   License 1.1.
 
