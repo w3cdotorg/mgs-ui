@@ -4,7 +4,7 @@
 
 | File | Family | Copyright |
 | --- | --- | --- |
-| `goldman-latin-700-normal.woff2` | Goldman (Bold) | The Goldman Project Authors |
+| `bruno-ace-latin-400-normal.woff2` | Bruno Ace | The Bruno Ace Project Authors |
 | `arimo-latin-{400,700}-normal.woff2` | Arimo | The Arimo Project Authors |
 | `share-tech-mono-latin-400-normal.woff2` | Share Tech Mono | Carrois Type Design |
 | `saira-stencil-one-latin-400-normal.woff2` | Saira Stencil One | The Saira Project Authors |

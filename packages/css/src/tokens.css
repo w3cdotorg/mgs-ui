@@ -3,7 +3,7 @@
  *
  * Three era themes, switched with the data-mgs-theme attribute on any element:
  *   data-mgs-theme="mgs1"  1998 PS1: mint-on-black codec, the game's pixel caps, 7-segment readouts (default)
- *   data-mgs-theme="mgs2"  2001 PS2: desaturated steel-teal frames, translucent panels, chamfered corners
+ *   data-mgs-theme="mgs2"  2001 PS2: desaturated steel-teal frames, thin extended caps, chamfered corners
  *   data-mgs-theme="mgs3"  2004 PS2: olive drab field viewer, cream selection bars, plain bold caps
  *
  * Palettes were tuned against reference captures of each game's codec, HUD and menus.
@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: 'MGS Wide';
-  src: url('../fonts/goldman-latin-700-normal.woff2') format('woff2');
+  src: url('../fonts/bruno-ace-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -124,8 +124,8 @@
 
   /* Type */
   --mgs-font: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --mgs-font-display: 'MGS1 Codec', 'MGS Wide', 'Goldman', 'MGS Sans', sans-serif; /* wide 8×6 menu caps */
-  --mgs-font-label: 'MGS1 HUD', 'MGS Wide', 'Goldman', 'MGS Sans', sans-serif; /* square 5×5 HUD captions */
+  --mgs-font-display: 'MGS1 Codec', 'MGS Wide', 'MGS Sans', sans-serif; /* wide 8×6 menu caps */
+  --mgs-font-label: 'MGS1 HUD', 'MGS Wide', 'MGS Sans', sans-serif; /* square 5×5 HUD captions */
   --mgs-font-count: 'MGS1 Ammo', 'MGS1 HUD', 'MGS Wide', sans-serif; /* ammo / item counts */
   --mgs-font-mono: 'MGS Mono', 'Share Tech Mono', ui-monospace, monospace;
   --mgs-font-digits: 'MGS Segment', 'MGS Mono', ui-monospace, monospace;
@@ -212,7 +212,7 @@
   --mgs-radar-line: #3be07a;
   --mgs-radar-cone: #6cc0d0;
 
-  --mgs-font-display: 'MGS Wide', 'Goldman', 'Eurostile', 'MGS Sans', sans-serif; /* one heavy cut */
+  --mgs-font-display: 'MGS Wide', 'Bruno Ace', 'Eurostile', 'MGS Sans', sans-serif; /* thin extended menu caps */
   --mgs-font-label: var(--mgs-font-display);
   --mgs-font-count: var(--mgs-font-display);
   --mgs-font-weight-display: 400;

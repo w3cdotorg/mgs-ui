@@ -47,6 +47,17 @@ jobs:
           echo "tag=v${raw#v}" >> "$GITHUB_OUTPUT"
       - name: Check that the version matches the packages and the changelog
         run: node scripts/release.mjs check "${{ steps.version.outputs.tag }}"
+      - name: Check the npm token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::The NPM_TOKEN repository secret is empty or missing."
+            exit 1
+          fi
+          # Fails here, before the long steps, when the token is invalid or expired.
+          echo "Publishing as npm user: $(npm whoami)"
+          echo "If publishing later fails with 404, this user's token has no write access to the @w3cdotorg scope."
       - run: pnpm lint
       - run: pnpm build
       - run: pnpm typecheck

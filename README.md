@@ -89,7 +89,7 @@ Fonts keep their own licenses, separate from the MIT license of the code (detail
   fan recreations of the game's bitmap fonts, licensed under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you redistribute or modify
   those three font files, keep the credit and the same license.
-- Goldman, Arimo, Share Tech Mono, Saira Stencil One and DSEG7 are under the SIL Open Font
+- Bruno Ace, Arimo, Share Tech Mono, Saira Stencil One and DSEG7 are under the SIL Open Font
   License 1.1.
 
 ## License
