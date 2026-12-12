@@ -47,10 +47,14 @@ For each release:
 pnpm release:version 0.2.0     # bumps both packages and adds a CHANGELOG entry
 # edit CHANGELOG.md, then:
 git commit -am "Release v0.2.0"
-git tag v0.2.0
-git push origin main v0.2.0
+git push origin main
 ```
 
-Pushing the tag runs `.github/workflows/release.yml`: it checks that the tag matches the package
-versions, runs lint, build and tests, publishes both packages to npm with provenance, and creates
-the GitHub release from the CHANGELOG entry.
+Then start the release, either way:
+
+- on GitHub: **Actions → Release to npm → Run workflow**, branch `main`, version `0.2.0`; or
+- from a clone: `git tag v0.2.0 && git push origin v0.2.0`.
+
+`.github/workflows/release.yml` checks that the version matches both packages and the CHANGELOG,
+runs lint, build and tests, publishes both packages to npm with provenance, and creates the
+GitHub release (and its tag) from the CHANGELOG entry.

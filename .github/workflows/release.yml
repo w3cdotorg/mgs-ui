@@ -1,18 +1,33 @@
 name: Release to npm
 
-# Publishes @w3cdotorg/mgs-ui-css and @w3cdotorg/mgs-ui when a tag like v0.1.0 is pushed.
+# Publishes @w3cdotorg/mgs-ui-css and @w3cdotorg/mgs-ui, then creates the GitHub release (and
+# its tag). Two ways to start it:
+#   - Actions > "Release to npm" > Run workflow, on main, with the version to release; or
+#   - push a tag like v0.1.0.
 # Requires the repository secret NPM_TOKEN (an npm automation/granular token with publish
 # rights on the @w3cdotorg scope). See CONTRIBUTING.md > Releasing.
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, e.g. 0.1.0 (must match both package.json files)
+        required: true
+        type: string
 
 permissions:
-  contents: write # create the GitHub release
+  contents: write # create the GitHub release and its tag
   id-token: write # npm provenance
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   publish:
+    # Manual runs are only allowed from main.
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,8 +38,15 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-      - name: Check that the tag matches the package versions
-        run: node scripts/release.mjs check "${GITHUB_REF_NAME}"
+      - name: Resolve the version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          raw="${INPUT_VERSION:-$GITHUB_REF_NAME}"
+          echo "tag=v${raw#v}" >> "$GITHUB_OUTPUT"
+      - name: Check that the version matches the packages and the changelog
+        run: node scripts/release.mjs check "${{ steps.version.outputs.tag }}"
       - run: pnpm lint
       - run: pnpm build
       - run: pnpm typecheck
@@ -35,6 +57,13 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
       - name: Create GitHub release
-        run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file <(node scripts/release.mjs notes "${GITHUB_REF_NAME}")
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" \
+              --notes-file <(node scripts/release.mjs notes "$TAG")
+          fi
