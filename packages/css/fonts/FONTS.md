@@ -4,7 +4,7 @@ All fonts are distributed under the SIL Open Font License 1.1 (see `OFL.txt`).
 
 | File | Family | Copyright |
 |------|--------|-----------|
-| `days-one-latin-400-normal.woff2` | Days One | Alexander Kalachev, Alexey Maslov, Jovanny Lemonad |
+| `goldman-latin-700-normal.woff2` | Goldman (Bold) | The Goldman Project Authors |
 | `arimo-latin-{400,700}-normal.woff2` | Arimo | The Arimo Project Authors |
 | `share-tech-mono-latin-400-normal.woff2` | Share Tech Mono | Carrois Type Design |
 | `saira-stencil-one-latin-400-normal.woff2` | Saira Stencil One | The Saira Project Authors |

@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: 'MGS Wide';
-  src: url('../fonts/days-one-latin-400-normal.woff2') format('woff2');
+  src: url('../fonts/goldman-latin-700-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -103,11 +103,11 @@
 
   /* Type */
   --mgs-font: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --mgs-font-display: 'MGS Wide', 'Days One', 'Eurostile', 'MGS Sans', sans-serif;
+  --mgs-font-display: 'MGS Wide', 'Goldman', 'Eurostile', 'MGS Sans', sans-serif;
   --mgs-font-mono: 'MGS Mono', 'Share Tech Mono', ui-monospace, monospace;
   --mgs-font-digits: 'MGS Segment', 'MGS Mono', ui-monospace, monospace;
   --mgs-font-stencil: 'MGS Stencil', 'MGS Wide', sans-serif;
-  --mgs-font-weight-display: 400; /* Days One is a single heavy cut */
+  --mgs-font-weight-display: 400; /* the face ships as one heavy cut (Goldman Bold) */
   --mgs-font-size: 16px;
   --mgs-font-size-sm: 13px;
   --mgs-font-size-lg: 19px;

@@ -11,7 +11,7 @@
   color: var(--mgs-label);
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-font-size-sm);
+  font-size: 15px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   container-type: inline-size;
@@ -22,7 +22,7 @@
   text-align: center;
   background: var(--mgs-label);
   color: var(--mgs-accent-ink);
-  font-size: var(--mgs-font-size);
+  font-size: var(--mgs-font-size-lg);
 }
 .mgs-option-menu__rows {
   display: flex;

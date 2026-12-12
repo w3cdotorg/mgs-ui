@@ -17,7 +17,7 @@
 .mgs-alert-status--evasion {
   --_c: var(--mgs-warning);
   --_ink: color-mix(in srgb, #000 74%, var(--mgs-success));
-  --_band: color-mix(in srgb, #000 45%, var(--mgs-success));
+  --_band: color-mix(in srgb, #000 62%, var(--mgs-success));
 }
 .mgs-alert-status--evasion .mgs-alert-status__label {
   color: color-mix(in srgb, var(--mgs-warning) 70%, #fff);
