@@ -45,10 +45,10 @@
 }
 .mgs-alert__title {
   color: var(--_c);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-sm);
-  line-height: 1.6;
+  line-height: var(--mgs-leading-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   margin-bottom: 2px;

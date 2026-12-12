@@ -50,10 +50,11 @@
 }
 .mgs-save-slot__location {
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-font-size-sm);
+  font-size: var(--mgs-display-md);
   text-transform: var(--mgs-text-transform);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--mgs-tracking-display);
   color: var(--mgs-ink);
   overflow: hidden;
   text-overflow: ellipsis;

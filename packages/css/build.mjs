@@ -1,5 +1,5 @@
 // Concatenates tokens + base + every component stylesheet into dist/mgs.css,
-// writes a minified copy and copies the OFL fonts next to them.
+// writes a minified copy and copies the fonts (with their licenses) next to them.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync, existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -21,7 +21,7 @@ const parts = [
   ...components.map((f) => [`components/${f}`, readFileSync(join(componentsDir, f), 'utf8')]),
 ]
 const banner =
-  '/*! @w3cdotorg/mgs-ui-css | MIT | Unofficial fan project, not affiliated with or endorsed by Konami. Fonts: SIL OFL 1.1 */\n'
+  '/*! @w3cdotorg/mgs-ui-css | MIT | Unofficial fan project, not affiliated with or endorsed by Konami. Fonts keep their own licenses (OFL 1.1; MGS1 Fonts by Andrew Gleeson, CC BY-SA 4.0): see fonts/FONTS.md */\n'
 // Sources reference ../fonts (from src/); dist sits next to fonts/.
 const full =
   banner +

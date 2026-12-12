@@ -47,9 +47,10 @@
   width: 100%;
   height: 100%;
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
   font-size: calc(var(--_s) * 0.27);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--mgs-tracking-display);
   color: var(--mgs-portrait-tint);
   text-shadow: var(--mgs-codec-glow);
   text-transform: uppercase;
@@ -63,4 +64,9 @@
 }
 [data-mgs-theme='mgs3'] .mgs-avatar {
   border-color: var(--mgs-line-strong);
+}
+
+/* Pixel faces only come in fixed sizes: initials use the smallest sharp one. */
+[data-mgs-theme='mgs1'] .mgs-avatar__fallback {
+  font-size: 16px;
 }

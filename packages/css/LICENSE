@@ -22,6 +22,12 @@ SOFTWARE.
 
 ---
 
-Fonts in packages/css/fonts are licensed under the SIL Open Font License 1.1
-(see packages/css/fonts/OFL.txt). All sound effects are synthesized at runtime
-from original code; no audio, image or font is taken from any game.
+Fonts in packages/css/fonts are not covered by the MIT license above; each keeps its own
+(see packages/css/fonts/FONTS.md):
+  - SIL Open Font License 1.1 (packages/css/fonts/OFL.txt) for Goldman, Arimo, Share Tech
+    Mono, Saira Stencil One and DSEG7;
+  - Creative Commons Attribution-ShareAlike 4.0 (packages/css/fonts/MGS1-FONTS-LICENSE.txt)
+    for "MGS1 Fonts" (MGS1 Codec, MGS1 HUD, MGS1 Ammo) © 2025 Andrew Gleeson,
+    https://gleeson.itch.io/mgs1-fonts, converted here to WOFF2.
+All sound effects are synthesized at runtime from original code; no audio or image is taken
+from any game.

@@ -11,3 +11,5 @@ Both packages are always released together under the same version.
   (codec, radar, alert status, item selector, HUD, survival viewer...).
 - Synthesized sound effects (`SoundProvider`, `useSound`).
 - Themes tuned side by side against reference captures of each game's codec, HUD and menus.
+- The MGS1 theme uses "MGS1 Fonts" by Andrew Gleeson (CC BY-SA 4.0), recreations of the game's
+  bitmap fonts.

@@ -14,10 +14,10 @@
   border: var(--mgs-line-width) solid var(--mgs-line);
   color: var(--mgs-ink);
   font: inherit;
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-xs);
-  line-height: 1.6;
+  line-height: var(--mgs-leading-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   cursor: pointer;

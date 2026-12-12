@@ -101,7 +101,8 @@
 .mgs-menu__label {
   padding: var(--mgs-space-2) var(--mgs-space-3) var(--mgs-space-1);
   color: var(--mgs-label);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-xs);
   letter-spacing: var(--mgs-tracking-display);

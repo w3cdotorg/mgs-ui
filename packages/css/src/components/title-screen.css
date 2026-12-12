@@ -140,19 +140,20 @@
   text-align: center;
 }
 .mgs-title-screen__kicker {
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: clamp(9px, 1.9cqw, 13px);
-  letter-spacing: 0.32em;
+  font-size: var(--mgs-display-sm);
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   color: color-mix(in srgb, var(--mgs-ink) 80%, transparent);
 }
 .mgs-title-screen__title {
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: clamp(22px, 7vw, 54px);
-  line-height: 1;
-  letter-spacing: 0.02em;
+  font-size: var(--mgs-display-xl);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   font-style: italic;
   color: var(--mgs-ink);
@@ -163,9 +164,10 @@
   border: 0;
   background: none;
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: clamp(11px, 2.4vw, 17px);
-  letter-spacing: 0.14em;
+  font-size: var(--mgs-display-lg);
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   color: var(--_hot);
   text-shadow: 0 0 8px color-mix(in srgb, var(--_hot) 50%, transparent);
@@ -186,13 +188,19 @@ button.mgs-title-screen__prompt:focus-visible {
   }
 }
 .mgs-title-screen__footer {
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: clamp(8px, 1.5vw, 11px);
-  letter-spacing: 0.14em;
+  font-size: var(--mgs-display-sm);
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   color: var(--mgs-ink);
   text-align: center;
+}
+
+/* A pixel face cannot be slanted cleanly. */
+[data-mgs-theme='mgs1'] .mgs-title-screen__title {
+  font-style: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {

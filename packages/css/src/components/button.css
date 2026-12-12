@@ -20,8 +20,8 @@
   padding: 0 calc(var(--_edge) + var(--mgs-space-2));
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-display-sm);
-  line-height: 1;
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   color: var(--_fg);
@@ -133,11 +133,13 @@
 
 .mgs-button--sm {
   --_bh: 24px;
-  font-size: var(--mgs-display-xs);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
+  font-size: var(--mgs-display-sm);
 }
 .mgs-button--lg {
   --_bh: 38px;
-  font-size: var(--mgs-display-md);
+  font-size: var(--mgs-display-lg);
 }
 .mgs-button--icon {
   --_edge: 0px;

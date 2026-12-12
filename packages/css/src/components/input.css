@@ -69,7 +69,8 @@
   display: inline-flex;
   align-items: center;
   padding: 0 var(--mgs-space-3);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-xs);
   letter-spacing: var(--mgs-tracking-display);

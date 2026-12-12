@@ -21,9 +21,10 @@
   background: color-mix(in srgb, var(--mgs-select-bg) 55%, transparent);
   color: var(--mgs-select-ink);
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: 700;
-  font-size: var(--mgs-font-size-sm);
-  letter-spacing: 0.04em;
+  font-size: var(--mgs-display-md);
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   text-align: left;
   cursor: pointer;
@@ -56,9 +57,11 @@
 [data-mgs-theme='mgs1'] .mgs-survival-menu__row,
 [data-mgs-theme='mgs2'] .mgs-survival-menu__row {
   font-weight: var(--mgs-font-weight-display);
-  font-size: 11px;
+  font-size: var(--mgs-display-sm);
   background: color-mix(in srgb, var(--mgs-select-bg) 12%, transparent);
   color: var(--mgs-ink-dim);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
 }
 [data-mgs-theme='mgs1'] .mgs-survival-menu__bullet,
 [data-mgs-theme='mgs2'] .mgs-survival-menu__bullet {

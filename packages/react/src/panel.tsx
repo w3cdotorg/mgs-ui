@@ -55,7 +55,7 @@ export const MGS_THEMES: ReadonlyArray<{ value: MgsTheme; label: string; year: n
     value: 'mgs1',
     label: 'Metal Gear Solid',
     year: 1998,
-    description: 'PS1 · mint-on-black codec, heavy wide caps, 7-segment readouts',
+    description: "PS1 · mint-on-black codec, the game's pixel caps, 7-segment readouts",
   },
   {
     value: 'mgs2',

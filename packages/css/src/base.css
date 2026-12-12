@@ -47,6 +47,8 @@
 /* Typography helpers */
 .mgs-display {
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
+  font-size: var(--mgs-display-lg);
   font-weight: var(--mgs-font-weight-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
@@ -54,7 +56,9 @@
 }
 .mgs-label {
   color: var(--mgs-label);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
+  font-size: var(--mgs-display-sm);
   font-weight: var(--mgs-font-weight-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
@@ -131,25 +135,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* ---------- Display type scale ----------
- * The display face is very wide in MGS1/MGS2 (square extended caps) and a plain bold
- * sans in MGS3, so captions use their own scale instead of the body font sizes. */
-:root,
-[data-mgs-theme] {
-  --mgs-display-xs: 10px;
-  --mgs-display-sm: 11px;
-  --mgs-display-md: 13px;
-  --mgs-display-lg: 16px;
-  --mgs-display-xl: 22px;
-}
-[data-mgs-theme='mgs3'] {
-  --mgs-display-xs: 11px;
-  --mgs-display-sm: 13px;
-  --mgs-display-md: 15px;
-  --mgs-display-lg: 19px;
-  --mgs-display-xl: 28px;
 }
 
 /* ---------- Panel: the base window of the kit ---------- */
@@ -259,10 +244,10 @@
   color: var(--mgs-ink);
   background: color-mix(in srgb, var(--mgs-frame) 34%, transparent);
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-xs);
-  line-height: 1.5;
+  line-height: var(--mgs-leading-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
 }

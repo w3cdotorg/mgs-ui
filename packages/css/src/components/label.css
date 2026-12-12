@@ -4,10 +4,10 @@
   align-items: center;
   gap: 0.3em;
   color: var(--mgs-label);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-xs);
-  line-height: 1.5;
+  line-height: var(--mgs-leading-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   cursor: default;

@@ -20,10 +20,10 @@
   border: 0;
   color: var(--mgs-ink);
   font: inherit;
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-sm);
-  line-height: 1.5;
+  line-height: var(--mgs-leading-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);
   text-align: left;

@@ -14,8 +14,9 @@
   background: color-mix(in srgb, var(--mgs-select-bg) 62%, var(--mgs-bg));
   color: var(--mgs-select-ink);
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: 700;
-  font-size: var(--mgs-font-size-lg);
+  font-size: var(--mgs-display-lg);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
 }
@@ -28,6 +29,7 @@
   padding: 2px var(--mgs-space-4);
   background: #000;
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: 700;
   letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
@@ -47,6 +49,7 @@
   padding: 2px var(--mgs-space-4);
   background: #000;
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: 700;
   letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
@@ -72,7 +75,7 @@
 [data-mgs-theme='mgs1'] .mgs-cure__footer,
 [data-mgs-theme='mgs2'] .mgs-cure__footer {
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-font-size-sm);
+  font-size: var(--mgs-display-md);
 }
 @media (prefers-reduced-motion: reduce) {
   .mgs-cure__fill {

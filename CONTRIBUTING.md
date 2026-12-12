@@ -29,7 +29,10 @@ Pull requests run the same checks in CI (`.github/workflows/ci.yml`).
   `packages/css/src/tokens.css`; era-specific rules are scoped with `[data-mgs-theme="mgsN"]`.
 - **Accessible by default.** Components ship with roles, keyboard support and a
   `prefers-reduced-motion` fallback, and each has unit tests for that behaviour.
-- **Fonts** must be under the SIL Open Font License and listed in `packages/css/fonts/FONTS.md`.
+- **Fonts** must come with a license that allows redistribution (SIL Open Font License, or a
+  Creative Commons license such as CC BY-SA for the MGS1 pixel fonts), ship with that license
+  file, and be credited in `packages/css/fonts/FONTS.md`. Pixel fonts are only used at the sizes
+  of the display scale tokens (`--mgs-display-*`), never at arbitrary sizes.
 
 ## Releasing
 

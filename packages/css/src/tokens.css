@@ -2,7 +2,7 @@
  * Unofficial fan-made tactical-espionage UI kit. Not affiliated with Konami.
  *
  * Three era themes, switched with the data-mgs-theme attribute on any element:
- *   data-mgs-theme="mgs1"  1998 PS1: mint-on-black codec, heavy wide caps, 7-segment readouts (default)
+ *   data-mgs-theme="mgs1"  1998 PS1: mint-on-black codec, the game's pixel caps, 7-segment readouts (default)
  *   data-mgs-theme="mgs2"  2001 PS2: desaturated steel-teal frames, translucent panels, chamfered corners
  *   data-mgs-theme="mgs3"  2004 PS2: olive drab field viewer, cream selection bars, plain bold caps
  *
@@ -12,6 +12,27 @@
 @font-face {
   font-family: 'MGS Wide';
   src: url('../fonts/goldman-latin-700-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+/* MGS1 Fonts © 2025 Andrew Gleeson, CC BY-SA 4.0 (see fonts/MGS1-FONTS-LICENSE.txt): pixel
+ * recreations of the game's bitmap fonts. They are only sharp at multiples of 16px (the wide
+ * face also holds up at 24px), so the MGS1 display scale below sticks to those sizes. */
+@font-face {
+  font-family: 'MGS1 Codec';
+  src: url('../fonts/mgs1-codec.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS1 HUD';
+  src: url('../fonts/mgs1-hud.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS1 Ammo';
+  src: url('../fonts/mgs1-ammo.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -103,18 +124,28 @@
 
   /* Type */
   --mgs-font: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --mgs-font-display: 'MGS Wide', 'Goldman', 'Eurostile', 'MGS Sans', sans-serif;
+  --mgs-font-display: 'MGS1 Codec', 'MGS Wide', 'Goldman', 'MGS Sans', sans-serif; /* wide 8×6 menu caps */
+  --mgs-font-label: 'MGS1 HUD', 'MGS Wide', 'Goldman', 'MGS Sans', sans-serif; /* square 5×5 HUD captions */
+  --mgs-font-count: 'MGS1 Ammo', 'MGS1 HUD', 'MGS Wide', sans-serif; /* ammo / item counts */
   --mgs-font-mono: 'MGS Mono', 'Share Tech Mono', ui-monospace, monospace;
   --mgs-font-digits: 'MGS Segment', 'MGS Mono', ui-monospace, monospace;
   --mgs-font-stencil: 'MGS Stencil', 'MGS Wide', sans-serif;
-  --mgs-font-weight-display: 400; /* the face ships as one heavy cut (Goldman Bold) */
+  --mgs-font-weight-display: 400;
+  /* Display scale. Captions (xs, sm) use the label face, titles (md and up) the display face.
+   * Pixel faces: whole multiples of 16px only, plus 24px for the wide face. */
+  --mgs-display-xs: 32px;
+  --mgs-display-sm: 32px;
+  --mgs-display-md: 24px;
+  --mgs-display-lg: 32px;
+  --mgs-display-xl: 48px;
   --mgs-font-size: 16px;
   --mgs-font-size-sm: 13px;
   --mgs-font-size-lg: 19px;
   --mgs-font-size-xl: 28px;
   --mgs-line-height: 1.35;
-  --mgs-tracking: 0.01em;
-  --mgs-tracking-display: 0.08em;
+  --mgs-tracking: 0; /* any fractional tracking would push the pixel faces off the grid */
+  --mgs-tracking-display: 0; /* the pixel faces carry their own spacing */
+  --mgs-leading-display: 0.625; /* pixel caps fill under half of their em box */
   --mgs-text-transform: uppercase;
   --mgs-text-glow: 0 0 6px rgba(134, 220, 190, 0.35);
 
@@ -181,8 +212,17 @@
   --mgs-radar-line: #3be07a;
   --mgs-radar-cone: #6cc0d0;
 
+  --mgs-font-display: 'MGS Wide', 'Goldman', 'Eurostile', 'MGS Sans', sans-serif; /* one heavy cut */
+  --mgs-font-label: var(--mgs-font-display);
+  --mgs-font-count: var(--mgs-font-display);
   --mgs-font-weight-display: 400;
+  --mgs-display-xs: 10px;
+  --mgs-display-sm: 11px;
+  --mgs-display-md: 13px;
+  --mgs-display-lg: 16px;
+  --mgs-display-xl: 22px;
   --mgs-tracking-display: 0.1em;
+  --mgs-leading-display: 1.2;
   --mgs-text-glow: none;
 
   --mgs-radius: 0px;
@@ -243,9 +283,17 @@
   --mgs-radar-cone: #d9a441;
 
   --mgs-font-display: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mgs-font-label: var(--mgs-font-display);
+  --mgs-font-count: var(--mgs-font-display);
   --mgs-font-digits: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mgs-font-weight-display: 700;
+  --mgs-display-xs: 11px;
+  --mgs-display-sm: 13px;
+  --mgs-display-md: 15px;
+  --mgs-display-lg: 19px;
+  --mgs-display-xl: 28px;
   --mgs-tracking-display: 0.03em;
+  --mgs-leading-display: 1.2;
   --mgs-text-glow: none;
 
   --mgs-radius: 0px;

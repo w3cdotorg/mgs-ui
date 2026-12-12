@@ -16,9 +16,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  font-size: 12px;
+  font-size: var(--mgs-display-sm);
   line-height: 1.15;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -64,8 +64,9 @@
 /* earlier eras: draw it as a small boxed readout */
 [data-mgs-theme='mgs1'] .mgs-camo-index__names,
 [data-mgs-theme='mgs2'] .mgs-camo-index__names {
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: 9px;
-  letter-spacing: 0.08em;
+  font-size: var(--mgs-display-xs);
+  letter-spacing: var(--mgs-tracking-display);
 }

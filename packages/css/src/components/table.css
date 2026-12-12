@@ -15,7 +15,8 @@
   padding: var(--mgs-space-1) var(--mgs-space-3);
   text-align: left;
   color: var(--mgs-label);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
   font-size: var(--mgs-display-xs);
   letter-spacing: var(--mgs-tracking-display);
@@ -28,7 +29,8 @@
   text-align: left;
   font-weight: var(--mgs-font-weight-display);
   color: var(--mgs-label);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-size: var(--mgs-display-xs);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: var(--mgs-text-transform);

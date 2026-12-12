@@ -20,9 +20,10 @@
 }
 .mgs-pause__title {
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-font-size-xl);
-  letter-spacing: 0.06em;
+  font-size: var(--mgs-display-xl);
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   color: color-mix(in srgb, var(--mgs-ink) 88%, transparent);
 }

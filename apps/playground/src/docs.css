@@ -31,7 +31,8 @@ code {
   background: var(--mgs-select-bg);
   color: var(--mgs-select-ink);
   font-family: var(--mgs-font-display);
-  font-size: var(--mgs-font-size-sm);
+  line-height: var(--mgs-leading-display);
+  font-size: var(--mgs-display-md);
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -68,7 +69,7 @@ code {
   gap: var(--mgs-space-2);
   color: var(--mgs-ink);
   text-decoration: none;
-  font-size: var(--mgs-font-size-lg);
+  font-size: var(--mgs-display-lg);
   white-space: nowrap;
 }
 .docs-brand-mark {
@@ -102,17 +103,18 @@ code {
   min-width: 0;
 }
 .docs-control-label {
-  font-size: 11px;
+  font-size: var(--mgs-display-sm);
 }
 .docs-theme-trigger {
   min-width: 250px;
 }
 .docs-link {
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
-  font-size: 11px;
+  font-size: var(--mgs-display-sm);
 }
 .docs-search-button {
   display: inline-flex;
@@ -172,7 +174,7 @@ code {
 }
 .docs-nav-title {
   margin: 0 0 var(--mgs-space-1);
-  font-size: 11px;
+  font-size: var(--mgs-display-sm);
   font-weight: var(--mgs-font-weight-display);
 }
 .docs-nav ul {
@@ -216,11 +218,11 @@ code {
 }
 .docs-eyebrow {
   margin: 0 0 var(--mgs-space-1);
-  font-size: 11px;
+  font-size: var(--mgs-display-sm);
 }
 .docs-page-title {
   margin: 0;
-  font-size: var(--mgs-font-size-xl);
+  font-size: var(--mgs-display-xl);
   font-weight: var(--mgs-font-weight-display);
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -243,7 +245,7 @@ code {
   margin: 0 0 var(--mgs-space-3);
   padding-bottom: var(--mgs-space-1);
   border-bottom: var(--mgs-line-width) solid var(--mgs-line);
-  font-size: var(--mgs-font-size-lg);
+  font-size: var(--mgs-display-lg);
   font-weight: var(--mgs-font-weight-display);
 }
 .docs-h3 {
@@ -251,7 +253,7 @@ code {
   font-size: var(--mgs-font-size);
 }
 .docs-h3.mgs-label {
-  font-size: var(--mgs-font-size-sm);
+  font-size: var(--mgs-display-sm);
   font-weight: var(--mgs-font-weight-display);
 }
 .docs-note {
@@ -285,7 +287,7 @@ code {
 }
 .docs-era-title {
   margin: 0 0 var(--mgs-space-2);
-  font-size: var(--mgs-font-size);
+  font-size: var(--mgs-display-md);
   font-weight: var(--mgs-font-weight-display);
 }
 .docs-era-desc {
@@ -467,9 +469,10 @@ code {
 }
 .docs-table thead th {
   color: var(--mgs-label);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: 11px;
+  font-size: var(--mgs-display-sm);
   letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   white-space: nowrap;
@@ -530,7 +533,7 @@ code {
   border: var(--mgs-line-width) solid var(--mgs-line);
 }
 .docs-pager-link .mgs-label {
-  font-size: 11px;
+  font-size: var(--mgs-display-sm);
 }
 .docs-pager-link--next {
   text-align: right;
@@ -679,7 +682,7 @@ code {
     display: none;
   }
   .docs-page-title {
-    font-size: var(--mgs-font-size-lg);
+    font-size: var(--mgs-display-lg);
   }
   .docs-lead {
     font-size: var(--mgs-font-size);

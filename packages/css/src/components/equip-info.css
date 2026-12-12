@@ -11,11 +11,11 @@
   padding: 2px 14px 1px 6px;
   background: var(--mgs-surface);
   clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 100%, 0 100%);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
   font-weight: var(--mgs-font-weight-display);
-  font-size: 9px;
-  line-height: 1.3;
-  letter-spacing: 0.08em;
+  font-size: var(--mgs-display-xs);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
   text-transform: uppercase;
   vertical-align: bottom;
 }

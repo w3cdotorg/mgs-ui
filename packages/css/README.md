@@ -17,4 +17,8 @@ Every value is a CSS custom property (`--mgs-*`); see `src/tokens.css`.
 
 _Metal Gear_, _Metal Gear Solid_ and related names are trademarks of Konami Digital
 Entertainment. This project is not affiliated with or endorsed by Konami and ships no
-assets from the games. Fonts are under the SIL Open Font License 1.1.
+files taken from the games.
+
+Fonts keep their own licenses (see `dist/fonts/FONTS.md`): the MGS1 theme uses "MGS1 Fonts" by
+Andrew Gleeson (https://gleeson.itch.io/mgs1-fonts), fan recreations of the game's bitmap fonts
+under CC BY-SA 4.0; the other fonts are under the SIL Open Font License 1.1.

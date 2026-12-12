@@ -70,7 +70,7 @@
   position: absolute;
   font-family: var(--mgs-font-display);
   font-weight: var(--mgs-font-weight-display);
-  line-height: 1;
+  line-height: var(--mgs-leading-display);
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--mgs-ink);
@@ -82,8 +82,10 @@
 .mgs-item-slot__count {
   top: 3px;
   left: 4px;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: var(--mgs-display-sm);
+  letter-spacing: var(--mgs-tracking-display);
+  font-family: var(--mgs-font-count);
+  line-height: var(--mgs-leading-display);
 }
 .mgs-item-slot__count.is-low {
   color: var(--mgs-danger);
@@ -94,8 +96,10 @@
   max-width: calc(100% - 6px);
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 9px;
-  letter-spacing: 0.04em;
+  font-size: var(--mgs-display-xs);
+  letter-spacing: var(--mgs-tracking-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
 }
 .mgs-item-slot__ticks {
   position: absolute;
@@ -180,6 +184,27 @@
   background: var(--mgs-ink-dim);
 }
 
+/* MGS1: the pixel captions are drawn over a dim icon, as in the game's item boxes. */
+[data-mgs-theme='mgs1'] .mgs-item-slot {
+  --_w: 116px;
+  --_h: 48px;
+}
+[data-mgs-theme='mgs1'] .mgs-item-slot--sm {
+  --_w: 104px;
+  --_h: 44px;
+}
+[data-mgs-theme='mgs1'] .mgs-item-slot--lg {
+  --_w: 132px;
+  --_h: 56px;
+}
+[data-mgs-theme='mgs1'] .mgs-item-slot__icon {
+  opacity: 0.5;
+}
+[data-mgs-theme='mgs1'] .mgs-item-slot[aria-selected='true'] .mgs-item-slot__icon,
+[data-mgs-theme='mgs1'] .mgs-item-slot.is-selected .mgs-item-slot__icon {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mgs-item-slot__box {
     transition: none;
@@ -196,7 +221,9 @@
     --_h: 46px;
   }
   .mgs-item-slot__name {
-    font-size: 8px;
-    letter-spacing: 0;
+    font-size: var(--mgs-display-xs);
+    letter-spacing: var(--mgs-tracking-display);
+    font-family: var(--mgs-font-label);
+    line-height: var(--mgs-leading-display);
   }
 }

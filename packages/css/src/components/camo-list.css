@@ -23,8 +23,9 @@
   border: 1px solid var(--mgs-line);
   color: var(--mgs-ink);
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-font-size-sm);
+  font-size: var(--mgs-display-md);
   text-transform: uppercase;
   cursor: pointer;
   outline: none;
@@ -46,7 +47,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--mgs-tracking-display);
 }
 .mgs-camo-list__value {
   font-family: var(--mgs-font);
@@ -102,8 +103,9 @@
 }
 .mgs-camo-list__description-name {
   font-family: var(--mgs-font-display);
+  line-height: var(--mgs-leading-display);
   font-weight: 700;
-  font-size: var(--mgs-font-size-lg);
+  font-size: var(--mgs-display-lg);
   text-transform: uppercase;
   color: var(--mgs-ink);
 }
@@ -114,12 +116,14 @@
 }
 [data-mgs-theme='mgs1'] .mgs-camo-list__row,
 [data-mgs-theme='mgs2'] .mgs-camo-list__row {
-  font-size: 10px;
+  font-size: var(--mgs-display-sm);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
 }
 [data-mgs-theme='mgs1'] .mgs-camo-list__description-name,
 [data-mgs-theme='mgs2'] .mgs-camo-list__description-name {
   font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-font-size-sm);
+  font-size: var(--mgs-display-md);
 }
 [data-mgs-theme='mgs3'] .mgs-camo-list__row {
   font-size: var(--mgs-font-size);

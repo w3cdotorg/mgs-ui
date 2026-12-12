@@ -26,10 +26,10 @@
 .mgs-mission__title {
   margin: 0;
   font-family: var(--mgs-font-display);
-  font-size: 22px;
+  font-size: var(--mgs-display-xl);
   font-weight: var(--mgs-font-weight-display);
-  line-height: 1.15;
-  letter-spacing: 0.04em;
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
   overflow-wrap: anywhere;
   text-transform: var(--mgs-text-transform);
   text-shadow: var(--mgs-text-glow);
@@ -46,11 +46,12 @@
 }
 .mgs-mission__meta dt {
   color: var(--mgs-label);
-  font-family: var(--mgs-font-display);
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
   font-weight: var(--mgs-font-weight-display);
-  font-size: 0.85em;
+  font-size: var(--mgs-display-sm);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--mgs-tracking-display);
 }
 .mgs-mission__meta dd {
   margin: 0;

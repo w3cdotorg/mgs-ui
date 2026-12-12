@@ -80,9 +80,10 @@
 }
 .mgs-radar__jam-text {
   fill: var(--mgs-danger);
-  font-family: var(--mgs-font-display);
-  font-size: 9px;
-  letter-spacing: 0.12em;
+  font-family: var(--mgs-font-label);
+  line-height: var(--mgs-leading-display);
+  font-size: var(--mgs-display-xs);
+  letter-spacing: var(--mgs-tracking-display);
   animation: mgs-blink 0.8s steps(1, end) infinite;
 }
 @media (prefers-reduced-motion: reduce) {

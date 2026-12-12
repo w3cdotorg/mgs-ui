@@ -6,11 +6,11 @@ An **unofficial, fan-made** UI kit for React 19 and plain CSS, inspired by the t
 menus, codec screens and HUDs of the _Metal Gear Solid_ series. A game selector switches between
 three era themes:
 
-| Theme  | Game (inspiration)           | Look                                                     |
-| ------ | ---------------------------- | -------------------------------------------------------- |
-| `mgs1` | Metal Gear Solid (PS1, 1998) | Mint-on-black codec, heavy wide caps, 7-segment readouts |
-| `mgs2` | MGS2: Sons of Liberty (2001) | Steel-teal frames, translucent chamfered panels          |
-| `mgs3` | MGS3: Snake Eater (2004)     | Olive drab field viewer, cream selection bars            |
+| Theme  | Game (inspiration)           | Look                                                           |
+| ------ | ---------------------------- | -------------------------------------------------------------- |
+| `mgs1` | Metal Gear Solid (PS1, 1998) | Mint-on-black codec, the game's pixel caps, 7-segment readouts |
+| `mgs2` | MGS2: Sons of Liberty (2001) | Steel-teal frames, translucent chamfered panels                |
+| `mgs3` | MGS3: Snake Eater (2004)     | Olive drab field viewer, cream selection bars                  |
 
 Structure and approach follow [materia-ui](https://github.com/bruceblay/materia-ui) (the FF7 equivalent).
 
@@ -23,7 +23,7 @@ Structure and approach follow [materia-ui](https://github.com/bruceblay/materia-
 ## Packages
 
 - [`@w3cdotorg/mgs-ui`](./packages/react): React components, hooks and synthesized sound effects
-- [`@w3cdotorg/mgs-ui-css`](./packages/css): framework-free CSS, tokens and OFL fonts
+- [`@w3cdotorg/mgs-ui-css`](./packages/css): framework-free CSS, tokens and fonts
 - [`apps/playground`](./apps/playground): documentation site (deployed to GitHub Pages)
 
 ## Quick start
@@ -77,9 +77,20 @@ copyrighted and must never be committed.
 
 Unofficial fan project. _Metal Gear_, _Metal Gear Solid_, _Sons of Liberty_ and _Snake Eater_ are
 trademarks of Konami Digital Entertainment. mgs-ui is not affiliated with, sponsored or endorsed by
-Konami. It ships no logos, artwork, character likenesses, dialogue, audio or other assets from the
-games: all visuals are original CSS/SVG and all sounds are synthesized at runtime. Fonts are under
-the SIL Open Font License 1.1.
+Konami. It ships no logos, artwork, character likenesses, dialogue, audio or other files taken from
+the games: all visuals are original CSS/SVG and all sounds are synthesized at runtime.
+
+## Fonts
+
+Fonts keep their own licenses, separate from the MIT license of the code (details in
+[`packages/css/fonts/FONTS.md`](./packages/css/fonts/FONTS.md)):
+
+- The MGS1 theme uses **MGS1 Fonts** by [Andrew Gleeson](https://gleeson.itch.io/mgs1-fonts),
+  fan recreations of the game's bitmap fonts, licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you redistribute or modify
+  those three font files, keep the credit and the same license.
+- Goldman, Arimo, Share Tech Mono, Saira Stencil One and DSEG7 are under the SIL Open Font
+  License 1.1.
 
 ## License
 
