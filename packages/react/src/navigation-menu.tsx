@@ -5,7 +5,7 @@ import { useSound } from './sound'
 
 interface NavCtxValue {
   openValue: string | null
-  setOpenValue: (value: string | null) => void
+  setOpenValue: React.Dispatch<React.SetStateAction<string | null>>
   rootRef: React.RefObject<HTMLElement | null>
 }
 const NavCtx = React.createContext<NavCtxValue | null>(null)
@@ -96,8 +96,10 @@ export function NavigationMenuItem({
         onPointerLeave={(e) => {
           onPointerLeave?.(e)
           if (e.pointerType !== 'mouse') return
+          // Close only if this item is still the open one when the delay ends: the pointer may
+          // have moved on to a neighbour, whose panel must stay open.
           closeTimer.current = setTimeout(() => {
-            if (nav.openValue === v) nav.setOpenValue(null)
+            nav.setOpenValue((current) => (current === v ? null : current))
           }, 200)
         }}
         {...rest}

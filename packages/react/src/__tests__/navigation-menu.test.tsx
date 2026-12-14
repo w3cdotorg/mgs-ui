@@ -180,6 +180,23 @@ describe('NavigationMenu', () => {
     }
   })
 
+  it('keeps the next panel open when the mouse moves from one trigger to its neighbour', () => {
+    vi.useFakeTimers()
+    try {
+      render(<Fixture />)
+      pointer(trig('Missions'), 'pointerover')
+      pointer(trig('Missions').closest('li')!, 'pointerout')
+      pointer(trig('Gear'), 'pointerover')
+      expect(trig('Gear')).toHaveAttribute('aria-expanded', 'true')
+      // the close delay of the item just left must not close its neighbour
+      act(() => vi.advanceTimersByTime(1000))
+      expect(trig('Missions')).toHaveAttribute('aria-expanded', 'false')
+      expect(trig('Gear')).toHaveAttribute('aria-expanded', 'true')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('keeps a hover-opened panel open on the click that follows, then toggles normally', () => {
     render(<Fixture />)
     pointer(trig('Missions'), 'pointerover')

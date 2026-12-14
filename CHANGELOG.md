@@ -9,6 +9,8 @@ Both packages are always released together under the same version.
   between two lines of plain spaced capitals (0.3.0 used the slanted MGS1 lettering in MGS2 and
   the menu font in MGS3). MGS3 gets a CSS-only camouflage backdrop and a steady prompt.
 - `TitleScreen`: an `<em>` inside `title` is tinted with the accent colour, for a numeral.
+- `NavigationMenu`: moving the mouse from one trigger to the next no longer closes the panel that
+  just opened (the close delay of the item left behind closed its neighbour).
 
 ## 0.3.0 - 2026-12-14
 

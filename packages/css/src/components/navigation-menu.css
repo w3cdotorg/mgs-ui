@@ -74,6 +74,15 @@
 .mgs-nav-menu__content[hidden] {
   display: none;
 }
+/* bridges the gap between the trigger and its panel, so a slow pointer does not leave the item */
+.mgs-nav-menu__item:has(> .mgs-nav-menu__trigger[data-state='open'])::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 6px;
+}
 .mgs-nav-menu__content > .mgs-panel__title {
   grid-column: 1 / -1;
 }
