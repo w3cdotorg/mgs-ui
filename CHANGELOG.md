@@ -3,6 +3,13 @@
 All notable changes to `@w3cdotorg/mgs-ui` and `@w3cdotorg/mgs-ui-css` are listed here.
 Both packages are always released together under the same version.
 
+## 0.3.1 - 2026-12-14
+
+- `TitleScreen`: the MGS2 and MGS3 themes now set the title in the tall condensed title face,
+  between two lines of plain spaced capitals (0.3.0 used the slanted MGS1 lettering in MGS2 and
+  the menu font in MGS3). MGS3 gets a CSS-only camouflage backdrop and a steady prompt.
+- `TitleScreen`: an `<em>` inside `title` is tinted with the accent colour, for a numeral.
+
 ## 0.3.0 - 2026-12-14
 
 - `TitleScreen` uses the title lettering of the era in the MGS1 and MGS2 themes, with a new

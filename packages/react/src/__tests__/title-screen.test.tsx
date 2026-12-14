@@ -23,6 +23,21 @@ describe('TitleScreen', () => {
     expect(title.compareDocumentPosition(subtitle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('accepts rich content in the title, such as an accented numeral', () => {
+    render(
+      <TitleScreen
+        title={
+          <>
+            Glass Heron <em>2</em>
+          </>
+        }
+      />,
+    )
+    const accent = screen.getByText('2')
+    expect(accent.tagName).toBe('EM')
+    expect(accent.parentElement).toHaveTextContent('Glass Heron 2')
+  })
+
   it('makes the prompt a button that calls onStart on click and keyboard', async () => {
     const onStart = vi.fn()
     const user = userEvent.setup()

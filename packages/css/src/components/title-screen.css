@@ -164,6 +164,11 @@
   text-shadow: 0 3px 0 rgba(0, 0, 0, 0.65);
 }
 /* second line of the title: spaced caps in a dark bar that tucks under the lettering */
+/* <em> inside the title is an accent (e.g. a numeral), not an emphasis slant */
+.mgs-title-screen__title em {
+  font-style: normal;
+  color: var(--_hot);
+}
 .mgs-title-screen__subtitle {
   width: min(78%, 520px);
   margin-top: -0.15em;
@@ -216,26 +221,103 @@ button.mgs-title-screen__prompt:focus-visible {
   text-align: center;
 }
 
-/* MGS2: the second line is a tall condensed face set large, without the bar */
-[data-mgs-theme='mgs2'] .mgs-title-screen__subtitle {
-  width: auto;
-  margin-top: 0.1em;
-  padding: 0 0 0 0.18em;
-  background: none;
-  font-size: clamp(16px, 6cqw, 40px);
-  line-height: 1;
-  letter-spacing: 0.18em;
-  color: var(--mgs-ink);
+/* ================= MGS2 / MGS3: tall condensed title between two lines of plain spaced caps ================= */
+[data-mgs-theme='mgs2'] .mgs-title-screen {
+  background: radial-gradient(90% 80% at 50% 55%, color-mix(in srgb, var(--_hot) 20%, #16181a), #0c0e0f 80%);
 }
-/* MGS3 has no title face: fall back to the era's display type */
+[data-mgs-theme='mgs2'] .mgs-title-screen__kicker,
+[data-mgs-theme='mgs3'] .mgs-title-screen__kicker {
+  margin-bottom: 0.5em;
+  padding-left: 0.8em; /* balances the trailing letter-spacing */
+  font-weight: 400;
+  font-size: clamp(7px, 1.7cqw, 11px);
+  letter-spacing: 0.8em;
+  color: var(--mgs-ink-dim);
+}
+[data-mgs-theme='mgs2'] .mgs-title-screen__title,
 [data-mgs-theme='mgs3'] .mgs-title-screen__title {
-  font-weight: var(--mgs-font-weight-display);
-  font-size: clamp(22px, 8cqw, 52px);
-  letter-spacing: 0.04em;
+  /* condensed: about 20 characters per line at this size */
+  font-weight: 400;
+  font-size: clamp(34px, 14.5cqw, 100px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--mgs-ink) 84%, #777);
+  /* this face draws its capitals a third of an em above its line box: shift it back down */
+  padding-top: 0.35em;
+  margin-bottom: -0.3em;
+}
+[data-mgs-theme='mgs2'] .mgs-title-screen__subtitle,
+[data-mgs-theme='mgs3'] .mgs-title-screen__subtitle {
+  width: auto;
+  margin-top: 0.35em;
+  padding: 0 0 0 0.34em;
+  background: none;
+  font-weight: 700;
+  font-size: clamp(11px, 3.5cqw, 24px);
+  line-height: 1.1;
+  letter-spacing: 0.34em;
+  color: color-mix(in srgb, var(--mgs-ink) 84%, #777);
+}
+[data-mgs-theme='mgs2'] .mgs-title-screen__prompt {
+  color: var(--mgs-ink-dim);
+  text-shadow: none;
+}
+[data-mgs-theme='mgs2'] .mgs-title-screen__footer,
+[data-mgs-theme='mgs3'] .mgs-title-screen__footer {
+  font-family: var(--mgs-font);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ================= MGS3: the title sits on a dark blot over an orange camouflage ================= */
+[data-mgs-theme='mgs3'] .mgs-title-screen {
+  background: #b9611a;
+}
+[data-mgs-theme='mgs3'] .mgs-title-screen__lines,
+[data-mgs-theme='mgs3'] .mgs-title-screen__box {
+  display: none;
+}
+/* original pattern: hard-edged blobs in three tones, with a dark blot behind the text */
+[data-mgs-theme='mgs3'] .mgs-title-screen__backdrop {
+  background:
+    radial-gradient(58% 62% at 50% 50%, rgba(12, 9, 4, 0.86) 0 52%, rgba(12, 9, 4, 0) 78%),
+    radial-gradient(22% 16% at 12% 18%, #6a6424 0 98%, transparent 100%),
+    radial-gradient(18% 26% at 88% 22%, #6a6424 0 98%, transparent 100%),
+    radial-gradient(26% 14% at 78% 84%, #6a6424 0 98%, transparent 100%),
+    radial-gradient(14% 22% at 24% 82%, #6a6424 0 98%, transparent 100%),
+    radial-gradient(30% 20% at 34% 30%, #e9952c 0 98%, transparent 100%),
+    radial-gradient(20% 30% at 66% 68%, #e9952c 0 98%, transparent 100%),
+    radial-gradient(16% 12% at 92% 56%, #e9952c 0 98%, transparent 100%),
+    radial-gradient(24% 18% at 6% 54%, #c8431a 0 98%, transparent 100%),
+    radial-gradient(20% 16% at 56% 10%, #c8431a 0 98%, transparent 100%),
+    radial-gradient(18% 14% at 46% 92%, #c8431a 0 98%, transparent 100%), #d9741c;
+}
+[data-mgs-theme='mgs3'] .mgs-title-screen__title {
+  color: #f4ecef;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
 }
 [data-mgs-theme='mgs3'] .mgs-title-screen__kicker,
 [data-mgs-theme='mgs3'] .mgs-title-screen__subtitle {
-  font-weight: var(--mgs-font-weight-display);
+  color: #efe9e2;
+}
+[data-mgs-theme='mgs3'] .mgs-title-screen__prompt {
+  font-family: var(--mgs-font);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #e4e2ea;
+  text-shadow:
+    0 0 3px #000,
+    0 1px 0 #000;
+  animation: none; /* the blink would drop the outline that keeps it readable on the pattern */
+}
+[data-mgs-theme='mgs3'] .mgs-title-screen__footer {
+  color: #f4f1ea;
+  text-shadow: 0 0 3px #000;
 }
 
 @media (prefers-reduced-motion: reduce) {

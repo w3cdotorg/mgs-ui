@@ -248,7 +248,10 @@
   --mgs-font-label: var(--mgs-font-display);
   --mgs-font-digits: var(--mgs-font-display); /* readouts use the menu face, not 7 segments */
   --mgs-font-count: var(--mgs-font-display);
-  --mgs-font-title-sub: 'MGS2 Title', 'MGS Sans', sans-serif; /* tall condensed subtitle */
+  /* Title screen: tall condensed title, plain spaced caps above and below it. */
+  --mgs-font-title: 'MGS2 Title', Impact, Haettenschweiler, 'Arial Narrow Bold', 'MGS Sans', sans-serif;
+  --mgs-font-title-sub: var(--mgs-font);
+  --mgs-font-kicker: var(--mgs-font);
   --mgs-font-weight-display: 400;
   /* The menu face is twice as wide as it is tall and drawn on a 10-unit grid. */
   --mgs-display-xs: 10px;
@@ -320,9 +323,10 @@
   --mgs-font-display: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mgs-font-label: var(--mgs-font-display);
   --mgs-font-count: var(--mgs-font-display);
-  --mgs-font-title: var(--mgs-font-display); /* no title face is bundled for this era */
-  --mgs-font-title-sub: var(--mgs-font-display);
-  --mgs-font-kicker: var(--mgs-font-display);
+  /* Title screen: the same tall condensed title as MGS2, plain spaced caps around it. */
+  --mgs-font-title: 'MGS2 Title', Impact, Haettenschweiler, 'Arial Narrow Bold', 'MGS Sans', sans-serif;
+  --mgs-font-title-sub: var(--mgs-font);
+  --mgs-font-kicker: var(--mgs-font);
   --mgs-font-digits: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mgs-font-weight-display: 700;
   --mgs-display-xs: 11px;
