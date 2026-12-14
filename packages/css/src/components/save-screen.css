@@ -1,0 +1,130 @@
+/* SaveScreen — title with its bracket line, storage choice, framed file area, status plate */
+.mgs-save-screen {
+  display: grid;
+  justify-items: center;
+  gap: var(--mgs-space-4);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--mgs-space-4) var(--mgs-space-6) var(--mgs-space-6);
+  background: var(--mgs-codec-bg);
+  color: var(--mgs-label);
+}
+.mgs-save-screen__title {
+  justify-self: stretch;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mgs-space-2);
+  margin: 0;
+  color: color-mix(in srgb, var(--mgs-label) 76%, var(--mgs-codec-bg));
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+}
+/* the line that runs from the title to the right, then drops toward the content */
+.mgs-save-screen__title::after {
+  content: '';
+  flex: 0 1 34%;
+  height: 14px;
+  margin-top: 0.3em;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+.mgs-save-screen__storage {
+  display: grid;
+  justify-items: center;
+  gap: var(--mgs-space-2);
+  width: 100%;
+}
+.mgs-save-screen__prompt,
+.mgs-save-screen__storage-option {
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+}
+.mgs-save-screen__prompt {
+  color: color-mix(in srgb, var(--mgs-label) 76%, var(--mgs-codec-bg));
+}
+.mgs-save-screen__storages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: var(--mgs-space-2) var(--mgs-space-4);
+  width: 100%;
+}
+.mgs-save-screen__storage-option {
+  padding: 2px var(--mgs-space-2);
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--mgs-label) 76%, var(--mgs-codec-bg));
+  cursor: pointer;
+  outline: none;
+}
+.mgs-save-screen__storage-option.is-checked {
+  color: var(--mgs-label);
+  text-shadow: var(--mgs-text-glow);
+}
+.mgs-save-screen__storage-option:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 2px;
+}
+.mgs-save-screen__storage-option:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mgs-save-screen__file {
+  width: 100%;
+  padding: var(--mgs-space-3) var(--mgs-space-4);
+  border-left: 2px solid color-mix(in srgb, var(--mgs-label) 55%, var(--mgs-codec-bg));
+  border-right: 2px solid color-mix(in srgb, var(--mgs-label) 55%, var(--mgs-codec-bg));
+  text-align: center;
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+}
+.mgs-save-screen__file > .mgs-save-list {
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* StatusPill — lit plate for a progress message */
+.mgs-status-pill {
+  display: inline-block;
+  padding: 4px var(--mgs-space-6);
+  border-radius: 6px;
+  color: var(--mgs-select-ink);
+  background: var(--mgs-select-bg);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mgs-select-bg) 60%, #fff),
+    0 0 12px color-mix(in srgb, var(--mgs-select-bg) 75%, transparent);
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mgs-status-pill.is-busy {
+  animation: mgs-status-pill-glow 1s steps(2, end) infinite;
+}
+/* pulse the glow, not the text, so the message keeps its contrast */
+@keyframes mgs-status-pill-glow {
+  50% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mgs-select-bg) 60%, #fff);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mgs-status-pill.is-busy {
+    animation: none;
+  }
+}

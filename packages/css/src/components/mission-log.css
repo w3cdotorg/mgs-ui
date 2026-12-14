@@ -1,0 +1,108 @@
+/* MissionLog — paged reader: header, tinted reading panel, footer with page count and controls */
+.mgs-mission-log {
+  display: grid;
+  width: 100%;
+  max-width: 620px;
+  color: var(--mgs-ink);
+  background: var(--mgs-codec-bg);
+  border: var(--mgs-line-width) solid var(--mgs-line);
+}
+.mgs-mission-log__header {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--mgs-space-2) var(--mgs-space-3) var(--mgs-space-1);
+  border-bottom: 2px solid color-mix(in srgb, var(--mgs-label) 70%, transparent);
+}
+.mgs-mission-log__title,
+.mgs-mission-log__count,
+.mgs-mission-log__exit {
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+}
+.mgs-mission-log__title {
+  margin: 0;
+  color: var(--mgs-label);
+}
+.mgs-mission-log__page {
+  min-height: 9em;
+  max-height: 17em;
+  overflow: auto;
+  padding: var(--mgs-space-3) var(--mgs-space-4);
+  color: var(--mgs-ink);
+  background: color-mix(in srgb, var(--mgs-accent) 36%, #050b09);
+  font-size: var(--mgs-font-size-lg);
+  line-height: 1.7;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
+}
+.mgs-mission-log__page:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: -3px;
+}
+.mgs-mission-log__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mgs-space-3);
+  padding: var(--mgs-space-2) var(--mgs-space-3);
+}
+.mgs-mission-log__count {
+  color: var(--mgs-label);
+  white-space: nowrap;
+}
+.mgs-mission-log__nav {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--mgs-select-bg);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--mgs-select-bg) 75%, transparent);
+  cursor: pointer;
+  outline: none;
+}
+.mgs-mission-log__nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 0;
+  height: 0;
+  margin: auto;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid var(--mgs-select-ink);
+}
+.mgs-mission-log__nav--prev::before {
+  border-left: 0;
+  border-right: 9px solid var(--mgs-select-ink);
+}
+.mgs-mission-log__nav:disabled {
+  opacity: 0.35;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.mgs-mission-log__nav:focus-visible,
+.mgs-mission-log__exit:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 2px;
+}
+.mgs-mission-log__exit {
+  margin-left: var(--mgs-space-4);
+  padding: 2px var(--mgs-space-4);
+  border: 2px solid var(--mgs-label);
+  background: none;
+  color: var(--mgs-label);
+  cursor: pointer;
+  outline: none;
+}
+.mgs-mission-log__exit:hover,
+.mgs-mission-log__exit:focus-visible {
+  color: var(--mgs-select-ink);
+  background: var(--mgs-select-bg);
+  border-color: var(--mgs-select-bg);
+}

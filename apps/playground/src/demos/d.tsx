@@ -23,6 +23,11 @@ import {
   OptionRow,
   PauseOverlay,
   TitleScreen,
+  BriefingFile,
+  ChoiceList,
+  GameOver,
+  MissionLog,
+  SaveScreen,
   Radar,
   type RadarEnemy,
   SaveList,
@@ -462,6 +467,125 @@ function TitleScreenDemo() {
   )
 }
 
+function GameOverDemo() {
+  const [picked, setPicked] = React.useState<string | null>(null)
+  return (
+    <div className="demo-col" style={{ width: '100%' }}>
+      <GameOver subtitle="Mission failed: you were spotted at the cargo dock." onSelect={setPicked}>
+        <dl className="demo-stats">
+          <dt>Play time</dt>
+          <dd>03:42:17</dd>
+          <dt>Alerts</dt>
+          <dd>4</dd>
+          <dt>Rations used</dt>
+          <dd>2</dd>
+        </dl>
+      </GameOver>
+      <p className="mgs-dim" aria-live="polite">
+        {picked ? `Selected: ${picked}` : 'Arrow keys move the highlight, Enter selects.'}
+      </p>
+    </div>
+  )
+}
+
+function SaveScreenDemo() {
+  const [phase, setPhase] = React.useState<'ask' | 'saving' | 'done'>('ask')
+  const [storage, setStorage] = React.useState('s1')
+  React.useEffect(() => {
+    if (phase !== 'saving') return
+    const t = setTimeout(() => setPhase('done'), 1600)
+    return () => clearTimeout(t)
+  }, [phase])
+  return (
+    <div className="demo-col" style={{ width: '100%' }}>
+      <ChoiceList
+        aria-label="Save prompt"
+        options={[
+          { id: 'save', label: 'Save' },
+          { id: 'skip', label: 'Do not save' },
+        ]}
+        onSelect={(id) => setPhase(id === 'save' ? 'saving' : 'ask')}
+      />
+      <SaveScreen
+        storages={[
+          { id: 's1', label: 'Storage 1' },
+          { id: 's2', label: 'Storage 2' },
+        ]}
+        storage={storage}
+        onStorageChange={setStorage}
+        status={phase === 'saving' ? 'Saving...' : phase === 'done' ? 'Save completed' : undefined}
+        busy={phase === 'saving'}
+      >
+        {storage === 's1' ? 'Cargo lift B2 - 03:42:17' : 'New file [need 1 block]'}
+      </SaveScreen>
+    </div>
+  )
+}
+
+const BRIEFING_SECTIONS = [
+  { id: 'mission', label: 'mission description' },
+  { id: 'outline', label: 'operation outline', topics: [{ id: 'route', label: 'insertion route' }] },
+  {
+    id: 'members',
+    label: 'operation member',
+    topics: [
+      { id: 'kestrel', label: 'field agent' },
+      { id: 'overwatch', label: 'radio support' },
+    ],
+  },
+  {
+    id: 'details',
+    label: 'detailed information',
+    topics: [
+      { id: 'relay', label: 'the relay station' },
+      { id: 'drive', label: 'the encrypted drive' },
+      { id: 'patrols', label: 'patrol schedule' },
+      { id: 'weather', label: 'weather window' },
+    ],
+  },
+]
+
+function BriefingFileDemo() {
+  const [last, setLast] = React.useState('')
+  return (
+    <div className="demo-col" style={{ width: '100%' }}>
+      <BriefingFile
+        sections={BRIEFING_SECTIONS}
+        defaultValue="details"
+        onSelect={(section, topic) => setLast(topic ? `${section} / ${topic}` : section)}
+        onExit={() => setLast('exit')}
+      />
+      <p className="mgs-dim" aria-live="polite">
+        {last ? `Opened: ${last}` : 'Up / Down switch sections; Tab reaches the topics.'}
+      </p>
+    </div>
+  )
+}
+
+const LOG_PAGES = [
+  'A relay station on an offshore platform went silent at 02:10. Its last burst carried an encrypted drive index that should never have left the mainland.',
+  'Operation Glass Heron sends one agent in by submersible. Recover the drive before the next scheduled transmission and leave no trace of the visit.',
+]
+
+function MissionLogDemo() {
+  const [closed, setClosed] = React.useState(false)
+  return (
+    <div className="demo-col" style={{ width: '100%' }}>
+      <MissionLog
+        pages={LOG_PAGES.map((text) => (
+          <p key={text} style={{ margin: 0 }}>
+            {text}
+          </p>
+        ))}
+        onExit={() => setClosed(true)}
+      />
+      <p className="mgs-dim" aria-live="polite">
+        {closed ? 'Exit pressed.' : 'Left / Right or PageUp / PageDown turn the pages.'}
+      </p>
+    </div>
+  )
+}
+
 export const demos: Demo[] = [
   {
     id: 'codec',
@@ -594,6 +718,69 @@ export const demos: Demo[] = [
   title="Glass Heron"
   footer="Fan-made demo screen"
   onStart={() => start()}
+/>`,
+  },
+  {
+    id: 'game-over',
+    name: 'Game Over',
+    group: 'Tactical',
+    description:
+      'End-of-mission screen: a headline over a line of actions, with room for results. Outlined slanted headline in MGS1, plain results layout in MGS2, spaced letters over a dark band in MGS3.',
+    render: () => <GameOverDemo />,
+    code: `<GameOver subtitle="Mission failed" onSelect={(id) => (id === 'continue' ? retry() : quit())}>
+  <dl>
+    <dt>Play time</dt>
+    <dd>03:42:17</dd>
+  </dl>
+</GameOver>`,
+  },
+  {
+    id: 'save-screen',
+    name: 'Save Screen & Choice List',
+    group: 'Tactical',
+    description:
+      'ChoiceList is the short "SAVE / DO NOT SAVE" prompt (drop it into a Codec). SaveScreen frames a storage choice, the file area and a StatusPill for progress.',
+    render: () => <SaveScreenDemo />,
+    code: `<ChoiceList
+  aria-label="Save prompt"
+  options={[{ id: 'save', label: 'Save' }, { id: 'skip', label: 'Do not save' }]}
+  onSelect={(id) => id === 'save' && save()}
+/>
+
+<SaveScreen
+  storages={[{ id: 's1', label: 'Storage 1' }, { id: 's2', label: 'Storage 2' }]}
+  status="Saving..."
+  busy
+>
+  New file [need 1 block]
+</SaveScreen>`,
+  },
+  {
+    id: 'briefing-file',
+    name: 'Briefing File',
+    group: 'Tactical',
+    description:
+      "Two-level briefing menu: boxed sections on the left (tabs, Up / Down), the open section's topics on the right, and an exit.",
+    render: () => <BriefingFileDemo />,
+    code: `<BriefingFile
+  sections={[
+    { id: 'mission', label: 'mission description' },
+    { id: 'details', label: 'detailed information', topics: [{ id: 'relay', label: 'the relay station' }] },
+  ]}
+  onSelect={(section, topic) => open(section, topic)}
+  onExit={() => close()}
+/>`,
+  },
+  {
+    id: 'mission-log',
+    name: 'Mission Log',
+    group: 'Tactical',
+    description:
+      'Paged text reader: header, tinted reading panel, page count, previous / next and exit. Left / Right or PageUp / PageDown turn the pages.',
+    render: () => <MissionLogDemo />,
+    code: `<MissionLog
+  pages={[<p>First page.</p>, <p>Second page.</p>]}
+  onExit={() => close()}
 />`,
   },
   {

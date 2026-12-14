@@ -12,6 +12,8 @@ Both packages are always released together under the same version.
   plate with a depleting gauge, blue item windows, thin life bar, teal radar with blue vision
   cones, list-style option menu and codec readout; MGS1 alert panels and radar colours, codec
   tuning arrows; MGS3 status plate, life and stamina bars, item windows.
+- New components from the save, briefing and game-over screens: `ChoiceList` (the "SAVE / DO NOT
+  SAVE" prompt), `GameOver`, `SaveScreen` with `StatusPill`, `BriefingFile` and `MissionLog`.
 
 ## 0.1.0 - 2026-12-11
 

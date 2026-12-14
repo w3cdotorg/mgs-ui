@@ -1,0 +1,56 @@
+/* ChoiceList — a short list of actions with one highlighted (SAVE / DO NOT SAVE, CONTINUE / EXIT) */
+.mgs-choice-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mgs-space-1);
+}
+.mgs-choice-list--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--mgs-space-2) var(--mgs-space-6);
+}
+.mgs-choice-list__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 1px 2px;
+  border: 0;
+  background: none;
+  color: var(--mgs-ink);
+  font-family: var(--mgs-font);
+  font-size: var(--mgs-font-size);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+}
+/* MGS1: the highlighted choice turns green, the others stay white */
+.mgs-choice-list__item.is-active {
+  color: var(--mgs-success);
+}
+.mgs-choice-list__item:focus-visible {
+  outline: 1px solid var(--mgs-focus);
+  outline-offset: 2px;
+}
+.mgs-choice-list__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mgs-choice-list__bullet {
+  display: none;
+  width: 0.45em;
+  height: 0.45em;
+  background: currentColor;
+}
+
+/* MGS2 / MGS3: the highlighted choice is bright, the others dim */
+[data-mgs-theme='mgs2'] .mgs-choice-list__item,
+[data-mgs-theme='mgs3'] .mgs-choice-list__item {
+  color: var(--mgs-ink-muted);
+}
+[data-mgs-theme='mgs2'] .mgs-choice-list__item.is-active,
+[data-mgs-theme='mgs3'] .mgs-choice-list__item.is-active {
+  color: var(--mgs-ink);
+}

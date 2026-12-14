@@ -1,0 +1,137 @@
+/* GameOver — headline over a line of actions.
+ * mgs1: outlined slanted headline with the actions on a rule beneath it.
+ * mgs2: plain results layout, actions stacked with a square bullet.
+ * mgs3: widely spaced letters, actions in a dark band. */
+.mgs-game-over {
+  --_c: var(--mgs-info);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--mgs-space-3);
+  width: 100%;
+  max-width: 720px;
+  min-height: 300px;
+  padding: var(--mgs-space-6) var(--mgs-space-4);
+  overflow: hidden;
+  background: #000;
+  color: var(--_c);
+}
+.mgs-game-over__head {
+  display: grid;
+  justify-items: center;
+  gap: var(--mgs-space-2);
+  max-width: 100%;
+}
+.mgs-game-over__title {
+  margin: 0;
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: calc(var(--mgs-display-xl) * 4 / 3);
+  line-height: 1;
+  letter-spacing: var(--mgs-tracking-display);
+  text-transform: uppercase;
+  text-align: center;
+  /* hollow letters: only the outline is drawn */
+  color: transparent;
+  -webkit-text-stroke: 1px var(--_c);
+  transform: skewX(-16deg);
+}
+.mgs-game-over__subtitle {
+  margin: 0;
+  color: var(--mgs-ink-dim);
+  font-size: var(--mgs-font-size-sm);
+  text-align: center;
+}
+.mgs-game-over__body {
+  width: 100%;
+  color: var(--mgs-ink-dim);
+}
+.mgs-game-over__options {
+  justify-content: space-around;
+  width: min(100%, 440px);
+  padding-top: var(--mgs-space-1);
+  border-top: 1px solid var(--_c);
+  transform: skewX(-16deg);
+}
+.mgs-game-over__options .mgs-choice-list__item {
+  font-family: var(--mgs-font-display);
+  font-weight: var(--mgs-font-weight-display);
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
+  letter-spacing: 0.5em;
+  color: color-mix(in srgb, var(--_c) 66%, #000);
+}
+.mgs-game-over__options .mgs-choice-list__item.is-active {
+  letter-spacing: var(--mgs-tracking-display);
+  color: var(--_c);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--_c) 60%, transparent);
+}
+
+/* ================= MGS2: plain results layout ================= */
+[data-mgs-theme='mgs2'] .mgs-game-over {
+  justify-items: start;
+  align-content: start;
+  padding: var(--mgs-space-6);
+  background: color-mix(in srgb, var(--mgs-bg) 70%, var(--mgs-surface-2));
+}
+[data-mgs-theme='mgs2'] .mgs-game-over__head {
+  justify-items: start;
+}
+[data-mgs-theme='mgs2'] .mgs-game-over__title {
+  font-size: 20px;
+  color: var(--mgs-ink);
+  -webkit-text-stroke: 0;
+  text-align: left;
+  transform: none;
+}
+[data-mgs-theme='mgs2'] .mgs-game-over__options {
+  flex-direction: column;
+  gap: var(--mgs-space-1);
+  width: auto;
+  padding-top: 0;
+  border-top: 0;
+  transform: none;
+}
+[data-mgs-theme='mgs2'] .mgs-game-over__options .mgs-choice-list__item,
+[data-mgs-theme='mgs3'] .mgs-game-over__options .mgs-choice-list__item {
+  letter-spacing: var(--mgs-tracking-display);
+  color: var(--mgs-ink-muted);
+  text-shadow: none;
+}
+[data-mgs-theme='mgs2'] .mgs-game-over__options .mgs-choice-list__item.is-active,
+[data-mgs-theme='mgs3'] .mgs-game-over__options .mgs-choice-list__item.is-active {
+  color: var(--mgs-ink);
+}
+[data-mgs-theme='mgs2'] .mgs-game-over__options .mgs-choice-list__bullet,
+[data-mgs-theme='mgs3'] .mgs-game-over__options .mgs-choice-list__bullet {
+  display: block;
+  visibility: hidden;
+}
+[data-mgs-theme='mgs2'] .mgs-game-over__options .is-active .mgs-choice-list__bullet,
+[data-mgs-theme='mgs3'] .mgs-game-over__options .is-active .mgs-choice-list__bullet {
+  visibility: visible;
+}
+
+/* ================= MGS3: spaced letters over a dark band ================= */
+[data-mgs-theme='mgs3'] .mgs-game-over {
+  padding: var(--mgs-space-6) 0 0;
+  background: color-mix(in srgb, var(--mgs-bg) 60%, #3a3220);
+}
+[data-mgs-theme='mgs3'] .mgs-game-over__title {
+  padding-left: 0.6em; /* balances the trailing letter-spacing */
+  font-weight: 400;
+  font-size: var(--mgs-display-lg);
+  letter-spacing: 0.6em;
+  color: var(--mgs-ink-dim);
+  -webkit-text-stroke: 0;
+  transform: none;
+}
+[data-mgs-theme='mgs3'] .mgs-game-over__options {
+  justify-content: center;
+  width: 100%;
+  margin-top: var(--mgs-space-4);
+  padding: var(--mgs-space-2) var(--mgs-space-4);
+  border-top: 0;
+  background: color-mix(in srgb, var(--mgs-bg) 70%, #000);
+  transform: none;
+}

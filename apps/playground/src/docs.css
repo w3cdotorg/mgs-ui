@@ -709,3 +709,21 @@ code {
 .docs-og-era .mgs-panel {
   height: 100%;
 }
+
+/* small results list used inside demos */
+.demo-stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 2px var(--mgs-space-4);
+  margin: 0;
+  font-family: var(--mgs-font-mono);
+  font-size: 13px;
+}
+.demo-stats dt {
+  color: var(--mgs-ink-muted);
+}
+.demo-stats dd {
+  margin: 0;
+  color: var(--mgs-ink-dim);
+}
