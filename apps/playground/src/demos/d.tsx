@@ -457,6 +457,7 @@ function TitleScreenDemo() {
       <TitleScreen
         kicker="Tactical espionage UI"
         title="Glass Heron"
+        subtitle="Relay"
         footer="Fan-made demo screen"
         onStart={() => setStarted((n) => n + 1)}
       />
@@ -711,11 +712,12 @@ export const demos: Demo[] = [
     name: 'Title Screen',
     group: 'Tactical',
     description:
-      'Attract screen: your own title over a CSS-only backdrop of scrolling data lines, with a blinking prompt. Pass `onStart` to make the prompt a button.',
+      'Attract screen: your own title in the title lettering of the era (MGS1 and MGS2), with a line above and a second line below, over a CSS-only backdrop of scrolling data lines and a blinking prompt. Pass `onStart` to make the prompt a button.',
     render: () => <TitleScreenDemo />,
     code: `<TitleScreen
   kicker="Tactical espionage UI"
   title="Glass Heron"
+  subtitle="Relay"
   footer="Fan-made demo screen"
   onStart={() => start()}
 />`,

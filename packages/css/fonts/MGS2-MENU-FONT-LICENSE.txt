@@ -1,6 +1,6 @@
 "MGS2 Menu" font (mgs2-menu.woff2)
 
-Origin: "MGS2 Menu", version 1.0, distributed by Solid Snake's Game Shrine
+Origin: "MGS2 Menu", version 1.0, by Steven Snape, distributed by Solid Snake's Game Shrine
 (font metadata: "From Solid Snake's Game Shrine. http://groups.msn.com/solidsnakesgameshrine").
 It is a fan recreation of the menu lettering of Metal Gear Solid 2.
 

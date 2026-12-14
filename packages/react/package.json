@@ -1,6 +1,6 @@
 {
   "name": "@w3cdotorg/mgs-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Unofficial fan-made React component library inspired by the tactical-espionage menus of the Metal Gear Solid series, with accessible keyboard behavior and synthesized SFX.",
   "license": "MIT AND OFL-1.1 AND CC-BY-SA-4.0",
   "homepage": "https://w3cdotorg.github.io/mgs-ui/",

@@ -7,6 +7,8 @@ export interface TitleScreenProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   kicker?: React.ReactNode
   /** Your own title: text or artwork. */
   title: React.ReactNode
+  /** Second line of the title, set under it (spaced caps in a bar, or a tall condensed line). */
+  subtitle?: React.ReactNode
   /** Blinking call to action (default "Press start button"). */
   prompt?: React.ReactNode
   /** Small print at the bottom. */
@@ -17,10 +19,12 @@ export interface TitleScreenProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 
 /**
  * Attract screen: a title over a backdrop of scrolling "data" lines, with a blinking prompt.
- * The backdrop is drawn entirely with CSS gradients.
+ * In the MGS1 and MGS2 themes the title is set in the era's title lettering (`--mgs-font-title`,
+ * `--mgs-font-title-sub`, `--mgs-font-kicker`). Use it for your own title, not to reproduce the
+ * games' logos. The backdrop is drawn entirely with CSS gradients.
  */
 export const TitleScreen = React.forwardRef<HTMLDivElement, TitleScreenProps>(function TitleScreen(
-  { kicker, title, prompt = 'Press start button', footer, onStart, className, children, ...rest },
+  { kicker, title, subtitle, prompt = 'Press start button', footer, onStart, className, children, ...rest },
   ref,
 ) {
   const { play } = useSound()
@@ -36,6 +40,7 @@ export const TitleScreen = React.forwardRef<HTMLDivElement, TitleScreenProps>(fu
       <div className="mgs-title-screen__content">
         {kicker != null && <div className="mgs-title-screen__kicker">{kicker}</div>}
         <div className="mgs-title-screen__title">{title}</div>
+        {subtitle != null && <div className="mgs-title-screen__subtitle">{subtitle}</div>}
         {children}
       </div>
       {onStart ? (

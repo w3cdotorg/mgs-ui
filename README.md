@@ -96,6 +96,11 @@ Fonts keep their own licenses, separate from the MIT license of the code (detail
 - The MGS2 theme uses **MGS2 Menu**, a fan recreation of that game's menu lettering from Solid
   Snake's Game Shrine, redistributed under CC BY-SA 4.0 with the written permission of its author
   (see [`MGS2-MENU-FONT-LICENSE.txt`](./packages/css/fonts/MGS2-MENU-FONT-LICENSE.txt)).
+- The title screen uses three more fonts by the same author, Steven Snape: **Metal Gear**,
+  **Metal Gear Solid 2** and **Espionage**, also under CC BY-SA 4.0 by permission
+  (see [`MGS-TITLE-FONTS-LICENSE.txt`](./packages/css/fonts/MGS-TITLE-FONTS-LICENSE.txt)). They
+  imitate the lettering of the games' logos: use them for your own titles, not to reproduce
+  those logos.
 - Bruno Ace, Arimo, Share Tech Mono, Saira Stencil One and DSEG7 are under the SIL Open Font
   License 1.1.
 

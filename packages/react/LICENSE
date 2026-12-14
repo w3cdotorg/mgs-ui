@@ -30,7 +30,11 @@ Fonts in packages/css/fonts are not covered by the MIT license above; each keeps
     for "MGS1 Fonts" (MGS1 Codec, MGS1 HUD, MGS1 Ammo) © 2025 Andrew Gleeson,
     https://gleeson.itch.io/mgs1-fonts, converted here to WOFF2;
   - Creative Commons Attribution-ShareAlike 4.0, by written permission of its author
-    (packages/css/fonts/MGS2-MENU-FONT-LICENSE.txt), for "MGS2 Menu" from Solid Snake's
-    Game Shrine, converted here to WOFF2.
+    (packages/css/fonts/MGS2-MENU-FONT-LICENSE.txt), for "MGS2 Menu" by Steven Snape
+    (Solid Snake's Game Shrine), converted here to WOFF2;
+  - Creative Commons Attribution-ShareAlike 4.0, by permission of their author
+    (packages/css/fonts/MGS-TITLE-FONTS-LICENSE.txt), for the title fonts "Metal Gear",
+    "Metal Gear Solid 2" and "Espionage" by Steven Snape, converted here to WOFF2. They
+    imitate lettering used in trademarked logos: do not use them to reproduce those logos.
 All sound effects are synthesized at runtime from original code; no audio or image is taken
 from any game.

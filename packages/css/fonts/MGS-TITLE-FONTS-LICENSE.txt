@@ -1,0 +1,25 @@
+Title fonts by Steven Snape (Solid Snake's Game Shrine)
+
+  metal-gear-title.woff2   "Metal Gear", version 1.0 (24 May 2002)
+                           font metadata: "Created by Steve Snape, 2002."
+  mgs2-title.woff2         "Metal Gear Solid 2", version 1.0
+                           font metadata: "Created by Steven Snape, Solid Snake's Game Shrine 2002"
+  espionage-kicker.woff2   "Espionage"
+                           font metadata: "Created by Steven Snape. To be distributed with the
+                           "Metal Gear" font."
+
+They are fan recreations of the lettering of the games' title screens.
+
+License: the author gave the maintainers of mgs-ui permission (by e-mail, December 2026) to use
+and redistribute his fonts under the Creative Commons Attribution-ShareAlike 4.0 International
+license (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+You are free to share and adapt these fonts for any purpose, even commercially, as long as you
+give appropriate credit, link to the license, indicate if changes were made, and distribute your
+contributions under the same license.
+
+Changes made here: the original TrueType files (METAG___.TTF, MGS2.ttf,
+Tactical_Espionage_Action.ttf) were converted to WOFF2 and renamed; the glyphs are untouched.
+
+These files are not covered by the MIT license of the mgs-ui code. The fonts imitate lettering
+used in trademarked logos: use them for your own titles, not to reproduce those logos.

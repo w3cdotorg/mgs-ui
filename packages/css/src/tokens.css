@@ -44,6 +44,26 @@
   font-weight: 400;
   font-display: swap;
 }
+/* Title lettering by Steven Snape, CC BY-SA 4.0 by permission (see
+ * fonts/MGS-TITLE-FONTS-LICENSE.txt). For your own titles: do not reproduce the games' logos. */
+@font-face {
+  font-family: 'MGS Title';
+  src: url('../fonts/metal-gear-title.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS2 Title';
+  src: url('../fonts/mgs2-title.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'MGS Kicker';
+  src: url('../fonts/espionage-kicker.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
 @font-face {
   font-family: 'MGS Sans';
   src: url('../fonts/arimo-latin-400-normal.woff2') format('woff2');
@@ -135,6 +155,10 @@
   --mgs-font-display: 'MGS1 Codec', 'MGS Wide', 'MGS Sans', sans-serif; /* wide 8×6 menu caps */
   --mgs-font-label: 'MGS1 HUD', 'MGS Wide', 'MGS Sans', sans-serif; /* square 5×5 HUD captions */
   --mgs-font-count: 'MGS1 Ammo', 'MGS1 HUD', 'MGS Wide', sans-serif; /* ammo / item counts */
+  /* Title screen: slanted title lettering, a spaced line under it, a wide italic line above. */
+  --mgs-font-title: 'MGS Title', 'MGS Wide', 'MGS Sans', sans-serif;
+  --mgs-font-title-sub: var(--mgs-font);
+  --mgs-font-kicker: 'MGS Kicker', 'MGS Wide', 'MGS Sans', sans-serif;
   --mgs-font-mono: 'MGS Mono', 'Share Tech Mono', ui-monospace, monospace;
   --mgs-font-digits: 'MGS Segment', 'MGS Mono', ui-monospace, monospace;
   --mgs-font-stencil: 'MGS Stencil', 'MGS Wide', sans-serif;
@@ -224,6 +248,7 @@
   --mgs-font-label: var(--mgs-font-display);
   --mgs-font-digits: var(--mgs-font-display); /* readouts use the menu face, not 7 segments */
   --mgs-font-count: var(--mgs-font-display);
+  --mgs-font-title-sub: 'MGS2 Title', 'MGS Sans', sans-serif; /* tall condensed subtitle */
   --mgs-font-weight-display: 400;
   /* The menu face is twice as wide as it is tall and drawn on a 10-unit grid. */
   --mgs-display-xs: 10px;
@@ -295,6 +320,9 @@
   --mgs-font-display: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mgs-font-label: var(--mgs-font-display);
   --mgs-font-count: var(--mgs-font-display);
+  --mgs-font-title: var(--mgs-font-display); /* no title face is bundled for this era */
+  --mgs-font-title-sub: var(--mgs-font-display);
+  --mgs-font-kicker: var(--mgs-font-display);
   --mgs-font-digits: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mgs-font-weight-display: 700;
   --mgs-display-xs: 11px;

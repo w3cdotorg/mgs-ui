@@ -17,7 +17,10 @@
 | `mgs1-codec.woff2` | MGS1 Codec | MGS1 Fonts © 2025 Andrew Gleeson |
 | `mgs1-hud.woff2` | MGS1 HUD | MGS1 Fonts © 2025 Andrew Gleeson |
 | `mgs1-ammo.woff2` | MGS1 Ammo | MGS1 Fonts © 2025 Andrew Gleeson |
-| `mgs2-menu.woff2` | MGS2 Menu | Solid Snake's Game Shrine (see `MGS2-MENU-FONT-LICENSE.txt`) |
+| `mgs2-menu.woff2` | MGS2 Menu | Steven Snape, Solid Snake's Game Shrine (see `MGS2-MENU-FONT-LICENSE.txt`) |
+| `metal-gear-title.woff2` | Metal Gear | Steven Snape, 2002 (see `MGS-TITLE-FONTS-LICENSE.txt`) |
+| `mgs2-title.woff2` | Metal Gear Solid 2 | Steven Snape, Solid Snake's Game Shrine, 2002 (same file) |
+| `espionage-kicker.woff2` | Espionage | Steven Snape (same file) |
 
 "MGS1 Fonts" by Andrew Gleeson (https://gleeson.itch.io/mgs1-fonts) are licensed under
 CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Changes made here: the original
@@ -25,6 +28,9 @@ TrueType files were converted to WOFF2 and renamed; the glyphs are untouched. Th
 stay under CC BY-SA 4.0: if you redistribute or modify them, keep this credit and that license.
 They are not covered by the MIT license of the code.
 
-"MGS2 Menu" comes from Solid Snake's Game Shrine. Its author gave this project written permission
-to use and redistribute it under CC BY-SA 4.0 (details in `MGS2-MENU-FONT-LICENSE.txt`). Changes
-made here: the original TrueType file was converted to WOFF2 and renamed; the glyphs are untouched.
+"MGS2 Menu", "Metal Gear", "Metal Gear Solid 2" and "Espionage" are by Steven Snape (Solid Snake's
+Game Shrine). He gave this project permission to use and redistribute them under CC BY-SA 4.0
+(details in `MGS2-MENU-FONT-LICENSE.txt` and `MGS-TITLE-FONTS-LICENSE.txt`). Changes made here: the
+original TrueType files were converted to WOFF2 and renamed; the glyphs are untouched. The three
+title fonts imitate lettering used in trademarked logos: use them for your own titles, not to
+reproduce those logos.

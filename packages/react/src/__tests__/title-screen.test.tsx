@@ -14,6 +14,15 @@ describe('TitleScreen', () => {
     expect(screen.queryByRole('button')).toBeNull()
   })
 
+  it('renders the optional second title line after the title', () => {
+    const { rerender } = render(<TitleScreen title="Glass Heron" />)
+    expect(screen.queryByText('Relay')).toBeNull()
+    rerender(<TitleScreen title="Glass Heron" subtitle="Relay" />)
+    const title = screen.getByText('Glass Heron')
+    const subtitle = screen.getByText('Relay')
+    expect(title.compareDocumentPosition(subtitle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('makes the prompt a button that calls onStart on click and keyboard', async () => {
     const onStart = vi.fn()
     const user = userEvent.setup()

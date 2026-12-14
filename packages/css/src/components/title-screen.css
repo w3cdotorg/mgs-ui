@@ -14,6 +14,7 @@
   padding: var(--mgs-space-6) var(--mgs-space-4) var(--mgs-space-3);
   overflow: hidden;
   isolation: isolate;
+  container-type: inline-size;
   color: var(--mgs-ink);
   background: radial-gradient(90% 80% at 50% 45%, color-mix(in srgb, var(--_hot) 14%, #000), #000 78%);
 }
@@ -136,28 +137,45 @@
   align-self: center;
   display: grid;
   justify-items: center;
-  gap: var(--mgs-space-2);
+  gap: 0;
+  width: 100%;
   text-align: center;
 }
 .mgs-title-screen__kicker {
-  font-family: var(--mgs-font-label);
-  line-height: var(--mgs-leading-display);
-  font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-display-sm);
-  letter-spacing: var(--mgs-tracking-display);
+  font-family: var(--mgs-font-kicker);
+  font-weight: 400;
+  font-size: clamp(9px, 2.3cqw, 15px);
+  line-height: 1.2;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--mgs-ink) 80%, transparent);
+  color: color-mix(in srgb, var(--mgs-ink) 82%, var(--_hot));
+  margin-bottom: 0.4em;
 }
 .mgs-title-screen__title {
-  font-family: var(--mgs-font-display);
-  font-weight: var(--mgs-font-weight-display);
-  font-size: var(--mgs-display-xl);
-  line-height: var(--mgs-leading-display);
-  letter-spacing: var(--mgs-tracking-display);
+  max-width: 100%;
+  font-family: var(--mgs-font-title);
+  font-weight: 400;
+  /* about 12 characters per line at this size; longer titles wrap */
+  font-size: clamp(26px, 9.6cqw, 68px);
+  line-height: 0.95;
   text-transform: uppercase;
-  font-style: italic;
-  color: var(--mgs-ink);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  text-wrap: balance;
+  color: color-mix(in srgb, var(--mgs-ink) 86%, var(--_hot));
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.65);
+}
+/* second line of the title: spaced caps in a dark bar that tucks under the lettering */
+.mgs-title-screen__subtitle {
+  width: min(78%, 520px);
+  margin-top: -0.15em;
+  padding: 2px 0 2px 0.9em; /* balances the trailing letter-spacing */
+  background: color-mix(in srgb, var(--mgs-ink) 22%, #000);
+  font-family: var(--mgs-font-title-sub);
+  font-weight: 400;
+  font-size: clamp(9px, 2.2cqw, 15px);
+  line-height: 1.3;
+  letter-spacing: 0.9em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--mgs-ink) 70%, var(--_hot));
 }
 .mgs-title-screen__prompt {
   padding: 2px var(--mgs-space-3);
@@ -198,9 +216,26 @@ button.mgs-title-screen__prompt:focus-visible {
   text-align: center;
 }
 
-/* A pixel face cannot be slanted cleanly. */
-[data-mgs-theme='mgs1'] .mgs-title-screen__title {
-  font-style: normal;
+/* MGS2: the second line is a tall condensed face set large, without the bar */
+[data-mgs-theme='mgs2'] .mgs-title-screen__subtitle {
+  width: auto;
+  margin-top: 0.1em;
+  padding: 0 0 0 0.18em;
+  background: none;
+  font-size: clamp(16px, 6cqw, 40px);
+  line-height: 1;
+  letter-spacing: 0.18em;
+  color: var(--mgs-ink);
+}
+/* MGS3 has no title face: fall back to the era's display type */
+[data-mgs-theme='mgs3'] .mgs-title-screen__title {
+  font-weight: var(--mgs-font-weight-display);
+  font-size: clamp(22px, 8cqw, 52px);
+  letter-spacing: 0.04em;
+}
+[data-mgs-theme='mgs3'] .mgs-title-screen__kicker,
+[data-mgs-theme='mgs3'] .mgs-title-screen__subtitle {
+  font-weight: var(--mgs-font-weight-display);
 }
 
 @media (prefers-reduced-motion: reduce) {

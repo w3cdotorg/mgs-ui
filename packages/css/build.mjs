@@ -21,7 +21,7 @@ const parts = [
   ...components.map((f) => [`components/${f}`, readFileSync(join(componentsDir, f), 'utf8')]),
 ]
 const banner =
-  '/*! @w3cdotorg/mgs-ui-css | MIT | Unofficial fan project, not affiliated with or endorsed by Konami. Fonts keep their own licenses (OFL 1.1; MGS1 Fonts by Andrew Gleeson and MGS2 Menu, CC BY-SA 4.0): see fonts/FONTS.md */\n'
+  '/*! @w3cdotorg/mgs-ui-css | MIT | Unofficial fan project, not affiliated with or endorsed by Konami. Fonts keep their own licenses (OFL 1.1; MGS1 Fonts by Andrew Gleeson and fonts by Steven Snape, CC BY-SA 4.0): see fonts/FONTS.md */\n'
 // Sources reference ../fonts (from src/); dist sits next to fonts/.
 const full =
   banner +

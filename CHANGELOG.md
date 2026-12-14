@@ -3,6 +3,14 @@
 All notable changes to `@w3cdotorg/mgs-ui` and `@w3cdotorg/mgs-ui-css` are listed here.
 Both packages are always released together under the same version.
 
+## 0.3.0 - 2026-12-14
+
+- `TitleScreen` uses the title lettering of the era in the MGS1 and MGS2 themes, with a new
+  `subtitle` prop for the second line of the title. New tokens: `--mgs-font-title`,
+  `--mgs-font-title-sub` and `--mgs-font-kicker`.
+- Bundles three more fonts by Steven Snape ("Metal Gear", "Metal Gear Solid 2", "Espionage")
+  under CC BY-SA 4.0 by permission of their author.
+
 ## 0.2.0 - 2026-12-14
 
 - New components from the save, briefing and game-over screens: `ChoiceList` (the "SAVE / DO NOT
