@@ -1,6 +1,10 @@
 # mgs-ui
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-3cf07a?style=flat-square)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/@w3cdotorg/mgs-ui?style=flat-square&color=357a69)](https://www.npmjs.com/package/@w3cdotorg/mgs-ui)
+[![Docs](https://img.shields.io/badge/docs-w3cdotorg.github.io%2Fmgs--ui-357a69?style=flat-square)](https://w3cdotorg.github.io/mgs-ui/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-357a69?style=flat-square)](./LICENSE)
+
+[![mgs-ui: tactical espionage UI kit, three eras](./docs/social-preview.png)](https://w3cdotorg.github.io/mgs-ui/)
 
 An **unofficial, fan-made** UI kit for React 19 and plain CSS, inspired by the tactical-espionage
 menus, codec screens and HUDs of the _Metal Gear Solid_ series. A game selector switches between

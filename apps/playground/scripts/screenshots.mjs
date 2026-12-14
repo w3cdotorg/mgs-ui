@@ -4,7 +4,8 @@
 //
 // Without a URL it starts a temporary Vite dev server. Writes:
 //   docs/screenshots/{mgs1,mgs2,mgs3}.png   1280x800 @2x, home page in each era
-//   apps/playground/public/og.png           1200x630, the #/og composition
+//   apps/playground/public/og.png           1200x630, the #/og composition (Open Graph)
+//   docs/social-preview.png                 1280x640, same composition (GitHub social preview)
 //
 // Needs Playwright with a Chromium build (not a dependency of this repo):
 // it is resolved from the playground, or from a global install via NODE_PATH.
@@ -18,6 +19,7 @@ const appRoot = join(here, '..')
 const repoRoot = join(appRoot, '../..')
 const shotsDir = join(repoRoot, 'docs/screenshots')
 const ogFile = join(appRoot, 'public/og.png')
+const socialFile = join(repoRoot, 'docs/social-preview.png')
 const THEMES = ['mgs1', 'mgs2', 'mgs3']
 
 const require = createRequire(import.meta.url)
@@ -67,11 +69,18 @@ try {
   }
   await context.close()
 
-  const og = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
-  await og.goto(`${baseUrl}#/og?theme=mgs1`)
-  await ready(og)
-  await og.screenshot({ path: ogFile, clip: { x: 0, y: 0, width: 1200, height: 630 } })
-  console.log('[screenshots] apps/playground/public/og.png')
+  // The card fills the viewport, so each target is just a viewport size.
+  for (const [file, width, height, label] of [
+    [ogFile, 1200, 630, 'apps/playground/public/og.png'],
+    [socialFile, 1280, 640, 'docs/social-preview.png'],
+  ]) {
+    const og = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
+    await og.goto(`${baseUrl}#/og?theme=mgs1`)
+    await ready(og)
+    await og.screenshot({ path: file, clip: { x: 0, y: 0, width, height } })
+    await og.close()
+    console.log(`[screenshots] ${label}`)
+  }
 } finally {
   await browser.close()
   await server?.close()

@@ -3,17 +3,21 @@
 All notable changes to `@w3cdotorg/mgs-ui` and `@w3cdotorg/mgs-ui-css` are listed here.
 Both packages are always released together under the same version.
 
+## 0.2.0 - 2026-12-14
+
+- New components from the save, briefing and game-over screens: `ChoiceList` (the "SAVE / DO NOT
+  SAVE" prompt), `GameOver`, `SaveScreen` with `StatusPill`, `BriefingFile` and `MissionLog`.
+- HUD details corrected against the official online manuals of the three games: MGS2 status
+  plate with a depleting gauge, blue item windows, thin life bar, teal radar with blue vision
+  cones, list-style option menu and codec readout; MGS1 alert panels and radar colours, codec
+  tuning arrows; MGS3 status plate, life and stamina bars, item windows.
+- `AlertStatus` panel colours now come from each game's HUD art instead of the UI state tokens.
+
 ## 0.1.1 - 2026-12-12
 
 - The MGS2 theme uses the "MGS2 Menu" font (Solid Snake's Game Shrine), redistributed under
   CC BY-SA 4.0 with the written permission of its author. Its display scale is snapped to the
   sizes where that face is sharpest.
-- HUD details corrected against the official online manuals of the three games: MGS2 status
-  plate with a depleting gauge, blue item windows, thin life bar, teal radar with blue vision
-  cones, list-style option menu and codec readout; MGS1 alert panels and radar colours, codec
-  tuning arrows; MGS3 status plate, life and stamina bars, item windows.
-- New components from the save, briefing and game-over screens: `ChoiceList` (the "SAVE / DO NOT
-  SAVE" prompt), `GameOver`, `SaveScreen` with `StatusPill`, `BriefingFile` and `MissionLog`.
 
 ## 0.1.0 - 2026-12-11
 

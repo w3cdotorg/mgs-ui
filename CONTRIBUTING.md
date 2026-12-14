@@ -34,6 +34,17 @@ Pull requests run the same checks in CI (`.github/workflows/ci.yml`).
   file, and be credited in `packages/css/fonts/FONTS.md`. Pixel fonts are only used at the sizes
   of the display scale tokens (`--mgs-display-*`), never at arbitrary sizes.
 
+## Screenshots and social banner
+
+```bash
+pnpm --filter playground screenshots
+```
+
+regenerates, from the docs site itself, the README screenshots (`docs/screenshots/`), the Open
+Graph card (`apps/playground/public/og.png`) and the GitHub social banner
+(`docs/social-preview.png`, 1280×640). GitHub has no API for the banner: upload that file by hand
+in **Settings → General → Social preview** when it changes.
+
 ## Releasing
 
 Both packages (`@w3cdotorg/mgs-ui-css` and `@w3cdotorg/mgs-ui`) share one version.
