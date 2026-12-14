@@ -44,7 +44,7 @@
   grid-template-rows: auto 1fr auto;
   gap: var(--mgs-space-2);
   z-index: 1;
-  margin: 6% -3px 0;
+  margin: 6% 26px 0;
   padding: var(--mgs-space-2);
   border: 3px solid color-mix(in srgb, var(--mgs-frame) 90%, transparent);
   box-shadow:
@@ -125,7 +125,7 @@
   bottom: 10%;
   font-family: var(--mgs-font-digits);
   font-weight: 700;
-  font-size: clamp(16px, 4.7cqw, 29px);
+  font-size: clamp(16px, 4cqw, 24px);
   line-height: 1;
   letter-spacing: 0;
   white-space: nowrap;
@@ -640,6 +640,52 @@
   .mgs-codec {
     padding: var(--mgs-space-2);
   }
+}
+
+/* MGS2 details from the manual captures: readout in the menu face, CALL as a filled plate */
+[data-mgs-theme='mgs2'] .mgs-codec__freq {
+  font-family: var(--mgs-font-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+[data-mgs-theme='mgs2'] .mgs-codec__ptt {
+  -webkit-text-stroke: 0.5px currentColor;
+}
+[data-mgs-theme='mgs2'] .mgs-codec__call {
+  padding: 1px 8px;
+  color: var(--mgs-accent-ink);
+  background: color-mix(in srgb, var(--mgs-accent) 75%, #fff);
+}
+
+/* tuning arrows in the gaps either side of the tuner (MGS1) */
+.mgs-codec__center::before,
+.mgs-codec__center::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  margin-top: -6px;
+  border: 6px solid transparent;
+}
+.mgs-codec__center::before {
+  right: calc(100% + 9px);
+  border-left: 0;
+  border-right: 9px solid color-mix(in srgb, var(--mgs-codec-ink) 32%, var(--mgs-codec-bg));
+}
+.mgs-codec__center::after {
+  left: calc(100% + 9px);
+  border-right: 0;
+  border-left: 9px solid color-mix(in srgb, var(--mgs-codec-ink) 32%, var(--mgs-codec-bg));
+}
+[data-mgs-theme='mgs2'] .mgs-codec__center::before,
+[data-mgs-theme='mgs2'] .mgs-codec__center::after,
+[data-mgs-theme='mgs3'] .mgs-codec__center::before,
+[data-mgs-theme='mgs3'] .mgs-codec__center::after {
+  content: none;
+}
+[data-mgs-theme='mgs1'] .mgs-codec__subtitles {
+  text-align: left;
+  padding-left: 26%;
 }
 
 @media (prefers-reduced-motion: reduce) {

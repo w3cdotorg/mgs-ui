@@ -84,6 +84,12 @@ export function AlertStatus({
       <div className="mgs-alert-status__header">
         <span className="mgs-alert-status__label">{text}</span>
       </div>
+      {/* MGS2 plate: radar availability line (decorative; the theme decides whether it shows) */}
+      {mode !== 'clear' && (
+        <div className="mgs-alert-status__radar" aria-hidden="true">
+          Radar : {mode === 'caution' ? 'normal' : 'no use'}
+        </div>
+      )}
       {mode !== 'clear' && (
         <>
           <div className="mgs-alert-status__data" aria-hidden="true">
@@ -95,6 +101,13 @@ export function AlertStatus({
               <i />
             </span>
           </div>
+          <div
+            className="mgs-alert-status__gauge"
+            aria-hidden="true"
+            style={
+              { '--_ratio': seconds > 0 ? Math.max(0, Math.min(1, remaining / seconds)) : 0 } as React.CSSProperties
+            }
+          />
           <div className="mgs-alert-status__timer" role="timer" aria-label={`${Math.ceil(remaining)} seconds`}>
             <span className="mgs-alert-status__ghost" aria-hidden="true">
               88.88

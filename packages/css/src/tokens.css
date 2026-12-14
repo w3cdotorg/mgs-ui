@@ -126,9 +126,9 @@
   --mgs-portrait-tint: #79c8a3; /* monochrome portrait phosphor */
 
   /* Radar */
-  --mgs-radar-bg: rgba(6, 20, 22, 0.82);
-  --mgs-radar-line: #2ee06a;
-  --mgs-radar-cone: #e2d04a;
+  --mgs-radar-bg: rgba(0, 4, 3, 0.86);
+  --mgs-radar-line: #25b87a; /* teal wireframe */
+  --mgs-radar-cone: #7cc8f0; /* light-blue vision cones */
 
   /* Type */
   --mgs-font: 'MGS Sans', 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -216,12 +216,13 @@
   --mgs-codec-glow: 0 0 6px rgba(160, 220, 205, 0.4);
   --mgs-portrait-tint: #86b085; /* olive-green portraits */
 
-  --mgs-radar-bg: rgba(8, 26, 24, 0.7);
-  --mgs-radar-line: #3be07a;
-  --mgs-radar-cone: #6cc0d0;
+  --mgs-radar-bg: rgba(2, 20, 16, 0.88);
+  --mgs-radar-line: #22e3a8; /* teal wireframe */
+  --mgs-radar-cone: #2aa6e0; /* blue vision cones */
 
   --mgs-font-display: 'MGS2 Menu', 'MGS Wide', 'Bruno Ace', 'MGS Sans', sans-serif; /* thin, very extended menu caps */
   --mgs-font-label: var(--mgs-font-display);
+  --mgs-font-digits: var(--mgs-font-display); /* readouts use the menu face, not 7 segments */
   --mgs-font-count: var(--mgs-font-display);
   --mgs-font-weight-display: 400;
   /* The menu face is twice as wide as it is tall and drawn on a 10-unit grid. */

@@ -1,31 +1,22 @@
 /* AlertStatus — boxed HUD panel: mode header, data lines, big countdown */
 .mgs-alert-status {
-  --_c: var(--mgs-danger);
-  --_ink: color-mix(in srgb, #000 76%, var(--mgs-o2));
-  --_band: color-mix(in srgb, #000 84%, var(--mgs-o2));
+  --_c: #e8400f; /* panel colours come from the HUD art, not from the UI state tokens */
+  --_ink: #0a0806;
+  --_band: #050403;
   display: inline-grid;
   width: 200px;
   max-width: 100%;
   color: var(--_ink);
-  background:
-    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, 0.07) 3px 4px),
-    color-mix(in srgb, var(--_c) 62%, transparent);
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, 0.07) 3px 4px), var(--_c);
   border: 3px solid var(--_band);
   box-shadow: 0 0 0 1px #000;
   overflow: hidden;
 }
 .mgs-alert-status--evasion {
-  --_c: var(--mgs-warning);
-  --_ink: color-mix(in srgb, #000 74%, var(--mgs-success));
-  --_band: color-mix(in srgb, #000 62%, var(--mgs-success));
-}
-.mgs-alert-status--evasion .mgs-alert-status__label {
-  color: color-mix(in srgb, var(--mgs-warning) 70%, #fff);
+  --_c: #e9bb00;
 }
 .mgs-alert-status--caution {
-  --_c: color-mix(in srgb, var(--mgs-warning) 55%, var(--mgs-info));
-  --_ink: color-mix(in srgb, var(--mgs-bg) 80%, #000);
-  --_band: color-mix(in srgb, var(--mgs-bg) 75%, var(--mgs-info));
+  --_c: #00a85a;
 }
 .mgs-alert-status--clear {
   width: auto;
@@ -39,6 +30,22 @@
   background: var(--_band);
   border-bottom: 2px solid color-mix(in srgb, var(--_c) 80%, #000);
   text-align: center;
+}
+.mgs-alert-status__header::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin: 1px 12% 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--_c) 0 12px,
+    transparent 12px 15px,
+    var(--_c) 15px 20px,
+    transparent 20px 23px
+  );
+}
+.mgs-alert-status--clear .mgs-alert-status__header::after {
+  content: none;
 }
 .mgs-alert-status--clear .mgs-alert-status__header {
   background: none;
@@ -137,11 +144,127 @@
   inset: 4px 0;
   text-align: center;
 }
+/* ================= MGS3: mode word on black over a grey band with plain bold digits ================= */
+[data-mgs-theme='mgs3'] .mgs-alert-status {
+  --_c: #d8482e;
+  width: 170px;
+  background: #4d4d46;
+  border: 2px solid #8a8a80;
+  color: #d6d6ca;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status--evasion {
+  --_c: #e07a1c;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status--caution {
+  --_c: #e0b01c;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status__header {
+  padding: 5px var(--mgs-space-2);
+  border-bottom: 0;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status__header::after {
+  content: none;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status__label {
+  letter-spacing: 0.14em;
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status__data {
+  display: none;
+}
 [data-mgs-theme='mgs3'] .mgs-alert-status__ghost {
   visibility: hidden;
 }
 [data-mgs-theme='mgs3'] .mgs-alert-status__timer {
-  font-size: 28px;
+  margin: 0;
+  padding: 6px 0 8px;
+  border: 0;
+  font-size: 30px;
+  color: #d6d6ca;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+[data-mgs-theme='mgs3'] .mgs-alert-status__value {
+  inset: 6px 0 8px;
+}
+
+.mgs-alert-status__radar,
+.mgs-alert-status__gauge {
+  display: none;
+}
+
+/* ================= MGS2: status plate (mode word over a radar line) with a depleting gauge ================= */
+[data-mgs-theme='mgs2'] .mgs-alert-status {
+  --_band: color-mix(in srgb, var(--_c) 16%, #000);
+  width: 210px;
+  background: none;
+  border: 1px solid #000;
+  box-shadow: none;
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status--evasion {
+  --_c: color-mix(in srgb, var(--mgs-danger) 45%, var(--mgs-warning));
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status--caution {
+  --_c: color-mix(in srgb, var(--mgs-warning) 70%, var(--mgs-success));
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status__header::after {
+  content: none;
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status__header {
+  padding: 3px var(--mgs-space-2);
+  border-bottom: 0;
+  text-align: left;
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status__label {
+  color: var(--_c);
+  -webkit-text-stroke: 0.7px currentColor; /* the HUD uses the heavy cut of the menu face */
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status__label::before {
+  content: '';
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.3em;
+  background: color-mix(in srgb, var(--_c) 60%, #000);
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status__radar {
+  display: block;
+  padding: 3px var(--mgs-space-2);
+  text-align: center;
+  font-family: var(--mgs-font-display);
+  font-size: var(--mgs-display-md);
+  line-height: var(--mgs-leading-display);
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.5px currentColor;
+  color: color-mix(in srgb, var(--_c) 45%, #fff);
+  background: color-mix(in srgb, var(--_c) 36%, #000);
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status__gauge {
+  display: block;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--_c) 0 calc(var(--_ratio) * 100%),
+    color-mix(in srgb, var(--_c) 18%, #000) 0
+  );
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status__data {
+  display: none;
+}
+/* the countdown stays available to assistive tech; the gauge replaces the digits */
+[data-mgs-theme='mgs2'] .mgs-alert-status__timer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status--clear .mgs-alert-status__label::before {
+  content: none;
+}
+[data-mgs-theme='mgs2'] .mgs-alert-status--clear .mgs-alert-status__label {
+  -webkit-text-stroke: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

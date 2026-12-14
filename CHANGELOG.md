@@ -8,6 +8,10 @@ Both packages are always released together under the same version.
 - The MGS2 theme uses the "MGS2 Menu" font (Solid Snake's Game Shrine), redistributed under
   CC BY-SA 4.0 with the written permission of its author. Its display scale is snapped to the
   sizes where that face is sharpest.
+- HUD details corrected against the official online manuals of the three games: MGS2 status
+  plate with a depleting gauge, blue item windows, thin life bar, teal radar with blue vision
+  cones, list-style option menu and codec readout; MGS1 alert panels and radar colours, codec
+  tuning arrows; MGS3 status plate, life and stamina bars, item windows.
 
 ## 0.1.0 - 2026-12-11
 

@@ -114,6 +114,19 @@
   letter-spacing: var(--mgs-tracking-display);
   color: var(--mgs-ink-dim);
 }
+/* MGS2: readouts use the menu face (one weight, sharp at 20px), not 7 segments */
+[data-mgs-theme='mgs2'] .mgs-otp--frequency .mgs-otp__slot,
+[data-mgs-theme='mgs2'] .mgs-otp--frequency .mgs-otp__separator {
+  font-weight: 400;
+  font-size: 20px;
+}
+[data-mgs-theme='mgs2'] .mgs-otp--frequency .mgs-otp__slot {
+  width: 1.6em; /* the menu face is twice as wide as it is tall */
+}
+[data-mgs-theme='mgs2'] .mgs-otp--frequency .mgs-otp__slot::before {
+  content: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mgs-otp__caret {
     animation: none;

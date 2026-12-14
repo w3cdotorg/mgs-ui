@@ -117,11 +117,15 @@
   background: none;
   font-size: 11px;
   letter-spacing: 0.04em;
-  text-shadow: 0 1px 0 #000;
+  text-shadow:
+    1px 1px 0 #2a2a22,
+    -1px 1px 0 #2a2a22,
+    1px -1px 0 #2a2a22,
+    -1px -1px 0 #2a2a22;
 }
 [data-mgs-theme='mgs3'] .mgs-life-bar__track {
   grid-area: track;
-  height: 5px;
+  height: 8px;
   border: 0;
   box-shadow: none;
   background: color-mix(in srgb, var(--mgs-ink) 22%, transparent);
@@ -130,10 +134,34 @@
   background: linear-gradient(to bottom, var(--_end), var(--_start));
 }
 [data-mgs-theme='mgs3'] .mgs-life-bar--stamina .mgs-life-bar__track {
-  height: 3px;
+  height: 4px;
 }
 [data-mgs-theme='mgs3'] .mgs-life-bar__value {
   grid-area: value;
+}
+
+/* MGS2: a thin bar with the caption under its start */
+[data-mgs-theme='mgs2'] .mgs-life-bar {
+  padding-bottom: 11px;
+}
+[data-mgs-theme='mgs2'] .mgs-life-bar--no-label {
+  padding-bottom: 0;
+}
+[data-mgs-theme='mgs2'] .mgs-life-bar__track {
+  height: 4px;
+  border: 0;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--mgs-ink) 16%, transparent);
+}
+[data-mgs-theme='mgs2'] .mgs-life-bar__fill {
+  background: linear-gradient(to right, var(--_start), var(--_end));
+}
+[data-mgs-theme='mgs2'] .mgs-life-bar__label {
+  top: 7px;
+  left: 0;
+  padding: 0;
+  background: none;
+  -webkit-text-stroke: 0.4px currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
